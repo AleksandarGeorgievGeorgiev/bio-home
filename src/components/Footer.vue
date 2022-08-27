@@ -1,0 +1,54 @@
+<script setup>
+function backToTop() {
+  window.scrollTo(0, 0);
+}
+</script>
+
+<template>
+  <footer class="footer-wrapper">
+    <div class="rights">
+      <div class="left-side">© 2022 Био-Хоум-Инжинеринг ООД &nbsp;</div>
+      <div>
+        Работно време&nbsp;:&nbsp; Понеделник - Петък&nbsp;:&nbsp;09:00 ч - 17:00 ч
+      </div>
+      <div class="icon-wrapper" @click="backToTop">
+        <i class="material-icons" style="font-size: 32px">expand_less</i>
+      </div>
+    </div>
+  </footer>
+</template>
+
+<style lang="scss" scoped>
+footer {
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 99;
+  width: 100%;
+  color: #fff;
+  transition: 0.5s ease all;
+
+  .rights {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 32px;
+
+    .icon-wrapper {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      text-align: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      background-color: rgba(255, 80, 80, 0.7);
+      margin: 10px 0;
+      cursor: pointer;
+
+      i {
+        justify-self: center;
+      }
+    }
+  }
+}
+</style>
