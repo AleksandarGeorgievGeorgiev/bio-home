@@ -18,7 +18,7 @@ const router = createRouter({
       component: () => import("../views/AboutView.vue"),
     },
     {
-      path: "/airco/gree",
+      path: "/gree",
       name: "gree",
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route
@@ -26,7 +26,7 @@ const router = createRouter({
       component: () => import("../views/AircoGreeView.vue"),
     },
     {
-      path: "/airco/crystal",
+      path: "/crystal",
       name: "crystal",
       // route level code-splitting
       // this generates a separate chunk (About.[hash].js) for this route

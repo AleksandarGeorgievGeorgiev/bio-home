@@ -50,8 +50,8 @@ onMounted(() => {
         <li class="dropdown">
           <a class="link">Услуги</a>
           <div class="dropdown-content">
-            <a href="/airco/gree">Климатици Gree</a>
-            <a href="/airco/crystal">Климатици Crystal</a>
+            <a href="/gree">Климатици Gree</a>
+            <a href="/crystal">Климатици Crystal</a>
           </div>
         </li>
         <li>
