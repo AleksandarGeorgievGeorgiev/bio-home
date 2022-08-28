@@ -13,6 +13,4 @@ import FooterElement from "@/components/Footer.vue";
   <FooterElement />
 </template>
 
-<style scoped>
-
-</style>
+<style scoped></style>

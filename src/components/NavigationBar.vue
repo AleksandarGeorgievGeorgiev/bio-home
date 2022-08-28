@@ -51,9 +51,9 @@ onMounted(() => {
           <a class="link">Услуги</a>
           <div class="dropdown-content">
             <RouterLink class="link" to="/gree">Климатици Gree</RouterLink>
-            <RouterLink class="link" to="/crystal">Климатици Crystal</RouterLink>
-            <!-- <a href="/gree">Климатици Gree</a> -->
-            <!-- <a href="/crystal">Климатици Crystal</a> -->
+            <RouterLink class="link" to="/crystal"
+              >Климатици Crystal</RouterLink
+            >
           </div>
         </li>
         <li>
@@ -74,12 +74,14 @@ onMounted(() => {
           <li>
             <RouterLink class="link" to="/">Начало</RouterLink>
           </li>
-          <li>
-            <RouterLink class="link" to="/"
-              >Услуги<i class="material-icons" style="font-size: 32px"
-                >expand_less</i
-              ></RouterLink
-            >
+          <li class="dropdown">
+            <a class="link">Услуги</a>
+            <div class="dropdown-content">
+              <RouterLink class="link" to="/gree">Климатици Gree</RouterLink>
+              <RouterLink class="link" to="/crystal"
+                >Климатици Crystal</RouterLink
+              >
+            </div>
           </li>
           <li>
             <RouterLink class="link" to="/about">За нас</RouterLink>
@@ -92,12 +94,15 @@ onMounted(() => {
 
 <style lang="scss" scoped>
 header {
+  position: fixed;
+  top: 0;
+  left: 0;
   background-color: rgba(0, 0, 0, 0.7);
   z-index: 99;
   width: 100%;
-  position: fixed;
   color: #fff;
   transition: 0.5s ease all;
+  /* margin-bottom: 80px; */
 
   nav {
     display: flex;
@@ -210,7 +215,7 @@ header {
         background-color: #f1f1f1;
         min-width: 160px;
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-        z-index: 100000;
+        z-index: 1000000;
 
         a {
           color: black;

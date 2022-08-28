@@ -4,7 +4,14 @@ import aircos from "../shop.data";
 </script>
 
 <template>
-  <section style="display: flex; flex-direction: column; justify-content: center; margin-top: 100px">
+  <section
+    style="
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-top: 80px;
+    "
+  >
     <div class="hero-text">
       <h1>Климатици Gree</h1>
     </div>

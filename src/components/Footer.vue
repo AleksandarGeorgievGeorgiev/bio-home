@@ -5,13 +5,20 @@ function backToTop() {
 </script>
 
 <template>
-  <footer class="footer-wrapper">
-    <div class="rights">
-      <div class="left-side">© 2022 Био-Хоум-Инжинеринг ООД &nbsp;</div>
-      <div>
-        Работно време&nbsp;:&nbsp; Понеделник - Петък&nbsp;:&nbsp;09:00 ч - 17:00 ч
+  <footer class="footer-wrapper" style="bottom: 0px">
+    <div class="rights" style="display: flex; flex-direction: row; width: 100%">
+      <div class="left-side" style="flex: 5 0">
+        © 2022 Био-Хоум-Инжинеринг ООД &nbsp;
       </div>
-      <div class="icon-wrapper" @click="backToTop">
+      <div style="flex: 6 0">
+        Работно време&nbsp;:&nbsp; Понеделник - Петък&nbsp;:&nbsp;09:00 ч -
+        17:00 ч
+      </div>
+      <div
+        class="icon-wrapper"
+        style="flex: 1 0; width: 80%"
+        @click="backToTop"
+      >
         <i class="material-icons" style="font-size: 32px">expand_less</i>
       </div>
     </div>
