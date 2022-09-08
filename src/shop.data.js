@@ -169,51 +169,30 @@ const SHOP_DATA = [
   },
   {
     id: 4,
-    title: 'Womens',
-    routeName: 'womens',
+    title: 'Maintanance',
+    routeName: 'maintanance',
     items: [
       {
-        id: 23,
-        name: 'Blue Tanktop',
-        imageUrl: 'https://i.ibb.co/7CQVJNm/blue-tank.png',
-        price: 25
+        id: 0,
+        name: 'До 14 000 BTU Годишна профилактика',
+        desc: 'Преглед и почистване на вътрешно тяло на климатик. Преглед на външно тяло. Проверка на работните параметри. Почистване на филтърна секция. Проверка на електрически връзки. Преглед и почистване на дренажна система. Допълнително почистване на турбина (+20 лв.).',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/maintanace-airco.jpg?alt=media&token=6ef2ccd6-8518-4835-b5c0-fc485ef50669',
+        price: 50
       },
       {
-        id: 24,
-        name: 'Floral Blouse',
-        imageUrl: 'https://i.ibb.co/4W2DGKm/floral-blouse.png',
-        price: 20
+        id: 1,
+        name: '15 - 24 000 BTU Годишна профилактика',
+        desc: 'Преглед и почистване на вътрешно тяло на климатик. Преглед на външно тяло. Проверка на работните параметри. Почистване на филтърна секция. Проверка на електрически връзки. Преглед и почистване на дренажна система. Допълнително почистване на турбина (+20 лв.).',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/maintanace-airco.jpg?alt=media&token=6ef2ccd6-8518-4835-b5c0-fc485ef50669',
+        price: 60
       },
       {
-        id: 25,
-        name: 'Floral Dress',
-        imageUrl: 'https://i.ibb.co/KV18Ysr/floral-skirt.png',
-        price: 80
+        id: 2,
+        name: 'Над 24 000 BTU Годишна профилактика',
+        desc: 'Преглед и почистване на вътрешно тяло на климатик. Преглед на външно тяло. Проверка на работните параметри. Почистване на филтърна секция. Проверка на електрически връзки. Преглед и почистване на дренажна система. Допълнително почистване на турбина (+20 лв.).',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/maintanace-airco.jpg?alt=media&token=6ef2ccd6-8518-4835-b5c0-fc485ef50669',
+        price: 70
       },
-      {
-        id: 26,
-        name: 'Red Dots Dress',
-        imageUrl: 'https://i.ibb.co/N3BN1bh/red-polka-dot-dress.png',
-        price: 80
-      },
-      {
-        id: 27,
-        name: 'Striped Sweater',
-        imageUrl: 'https://i.ibb.co/KmSkMbH/striped-sweater.png',
-        price: 45
-      },
-      {
-        id: 28,
-        name: 'Yellow Track Suit',
-        imageUrl: 'https://i.ibb.co/v1cvwNf/yellow-track-suit.png',
-        price: 135
-      },
-      {
-        id: 29,
-        name: 'White Blouse',
-        imageUrl: 'https://i.ibb.co/qBcrsJg/white-vest.png',
-        price: 20
-      }
     ]
   },
   {

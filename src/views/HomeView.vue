@@ -23,7 +23,7 @@ aircos[1].items.map((item) => {
       <p>Изпълнител на вентилационни, климатични и отоплителни системи</p>
     </div>
   </section>
-  <section style="display: flex; justify-content: center">
+  <section style="display: flex; justify-content: center; margin-bottom: 80px">
     <ItemCardContainer :aircoArray="temp" />
   </section>
 </template>

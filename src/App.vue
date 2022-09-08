@@ -13,4 +13,8 @@ import FooterElement from "@/components/Footer.vue";
   <FooterElement />
 </template>
 
-<style scoped></style>
+<style scoped>
+html {
+  height: 100vh;
+}
+</style>

@@ -5,7 +5,7 @@ function backToTop() {
 </script>
 
 <template>
-  <footer class="footer-wrapper" style="bottom: 0px">
+  <footer class="footer-wrapper" style="position: fixed; left: 0; bottom: 0">
     <div class="rights" style="display: flex; flex-direction: row; width: 100%">
       <div class="left-side" style="flex: 5 0">
         © 2022 Био-Хоум-Инжинеринг ООД &nbsp;
@@ -16,7 +16,6 @@ function backToTop() {
       </div>
       <div
         class="icon-wrapper"
-        style="flex: 1 0; width: 80%"
         @click="backToTop"
       >
         <i class="material-icons" style="font-size: 32px">expand_less</i>
@@ -51,6 +50,7 @@ footer {
       background-color: rgba(255, 80, 80, 0.7);
       margin: 10px 0;
       cursor: pointer;
+      border-radius: 50%;
 
       i {
         justify-self: center;

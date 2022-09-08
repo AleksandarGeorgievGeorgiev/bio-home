@@ -54,6 +54,9 @@ onMounted(() => {
             <RouterLink class="link" to="/crystal"
               >Климатици Crystal</RouterLink
             >
+            <RouterLink class="link" to="/maintanance"
+              >Профилактика</RouterLink
+            >
           </div>
         </li>
         <li>

@@ -17,6 +17,7 @@
         display: flex;
         flex-direction: row;
         justify-content: around;
+        margin-bottom: 80px;
       "
     >
       <div style="flex: 6; margin: 16px 16px; text-align: center">
