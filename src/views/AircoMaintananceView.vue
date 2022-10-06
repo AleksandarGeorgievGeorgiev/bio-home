@@ -10,6 +10,7 @@ import aircos from "../shop.data";
       flex-direction: column;
       justify-content: center;
       height: 100vh;
+      margin: 4rem 0;
     "
   >
     <div class="hero-text">
