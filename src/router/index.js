@@ -12,25 +12,16 @@ const router = createRouter({
     {
       path: "/gree",
       name: "gree",
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
       component: () => import("../views/AircoGreeView.vue"),
     },
     {
       path: "/crystal",
       name: "crystal",
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
       component: () => import("../views/AircoCrystalView.vue"),
     },
     {
       path: "/maintanance",
       name: "maintanance",
-      // route level code-splitting
-      // this generates a separate chunk (About.[hash].js) for this route
-      // which is lazy-loaded when the route is visited.
       component: () => import("../views/AircoMaintananceView.vue"),
     },
     {
