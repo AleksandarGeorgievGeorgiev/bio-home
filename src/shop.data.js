@@ -169,6 +169,41 @@ const SHOP_DATA = [
   },
   {
     id: 4,
+    title: 'Williams',
+    routeName: 'williams',
+    items: [
+      {
+        id: 1,
+        name: 'Williams Aurora WSAM-09HRF8N/WOB30-09HF8N',
+        desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 260лв.',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        price: 1199
+      },
+      {
+        id: 2,
+        name: 'Williams Aurora WSAM-12HRF8N/WOB30-12HF8N',
+        desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 260лв.',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        price: 1299
+      },
+      {
+        id: 3,
+        name: 'Williams Aurora WSAM-18HRF8N/WOB30-18HF8N',
+        desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 290лв.',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        price: 1849
+      },
+      {
+        id: 4,
+        name: 'Williams Aurora WSAM-24HRF8N/WOB30-24HF8N',
+        desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 320лв.',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        price: 2249
+      },
+    ]
+  },
+  {
+    id: 5,
     title: 'Maintanance',
     routeName: 'maintanance',
     items: [

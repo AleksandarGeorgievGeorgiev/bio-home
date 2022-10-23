@@ -16,7 +16,7 @@ import aircos from "../shop.data";
     <div class="hero-text">
       <h1>Профилактика на климатици</h1>
     </div>
-    <ItemCardContainer :aircoArray="aircos[3].items" />
+    <ItemCardContainer :aircoArray="aircos[4].items" />
   </section>
 </template>
 

@@ -10,14 +10,19 @@ const router = createRouter({
       component: HomeView,
     },
     {
-      path: "/gree",
+      path: "/gree/klimatici",
       name: "gree",
       component: () => import("../views/AircoGreeView.vue"),
     },
     {
-      path: "/crystal",
+      path: "/crystal/klimatici",
       name: "crystal",
       component: () => import("../views/AircoCrystalView.vue"),
+    },
+    {
+      path: "/williams/klimatici",
+      name: "williams",
+      component: () => import("../views/AircoWilliams.vue"),
     },
     {
       path: "/maintanance",
