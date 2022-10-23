@@ -50,13 +50,16 @@ onMounted(() => {
         <li class="dropdown">
           <a class="link">Услуги</a>
           <div class="dropdown-content">
-            <RouterLink class="link" to="/gree">Климатици Gree</RouterLink>
-            <RouterLink class="link" to="/crystal"
+            <RouterLink class="link" to="/gree/klimatici"
+              >Климатици Gree</RouterLink
+            >
+            <RouterLink class="link" to="/crystal/klimatici"
               >Климатици Crystal</RouterLink
             >
-            <RouterLink class="link" to="/maintanance"
-              >Профилактика</RouterLink
+            <RouterLink class="link" to="/williams/klimatici"
+              >Климатици Crystal</RouterLink
             >
+            <RouterLink class="link" to="/maintanance">Профилактика</RouterLink>
           </div>
         </li>
         <li>
