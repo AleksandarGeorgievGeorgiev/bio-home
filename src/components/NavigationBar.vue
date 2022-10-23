@@ -57,7 +57,7 @@ onMounted(() => {
               >Климатици Crystal</RouterLink
             >
             <RouterLink class="link" to="/williams/klimatici"
-              >Климатици Crystal</RouterLink
+              >Климатици Williams</RouterLink
             >
             <RouterLink class="link" to="/maintanance">Профилактика</RouterLink>
           </div>
