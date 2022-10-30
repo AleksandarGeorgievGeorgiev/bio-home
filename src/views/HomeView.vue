@@ -14,6 +14,12 @@ aircos[1].items.map((item) => {
     temp.push(item);
   }
 });
+
+aircos[3].items.map((item) => {
+  if (item.id == 1 || item.id == 2) {
+    temp.push(item);
+  }
+});
 </script>
 
 <template>

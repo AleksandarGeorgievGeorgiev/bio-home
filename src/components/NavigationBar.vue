@@ -35,13 +35,14 @@ onMounted(() => {
   <header :class="{ 'scrolled-nav': scrollPosition }">
     <nav>
       <div class="branding">
-        <img
-          alt="Vue logo"
-          class="logo"
-          src="@/assets/Bio_logo-1024x603.png"
-          width="90"
-          height="56"
-        />
+        <a href="/"
+          ><img
+            alt="Vue logo"
+            class="logo"
+            src="@/assets/Bio_logo-1024x603.png"
+            width="90"
+            height="56"
+        /></a>
       </div>
       <ul v-show="!mobile" class="navigation">
         <li>
