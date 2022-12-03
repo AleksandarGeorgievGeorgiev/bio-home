@@ -1,21 +1,21 @@
 <script setup>
-import aircos from "../shop.data";
+import { SHOP_DATA } from "../shop.data";
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
 
 const temp = [];
-aircos[0].items.map((item) => {
+SHOP_DATA[0].items.map((item) => {
   if (item.id == 1 || item.id == 2 || item.id == 12 || item.id == 13) {
     temp.push(item);
   }
 });
 
-aircos[1].items.map((item) => {
+SHOP_DATA[1].items.map((item) => {
   if (item.id == 1 || item.id == 2) {
     temp.push(item);
   }
 });
 
-aircos[3].items.map((item) => {
+SHOP_DATA[3].items.map((item) => {
   if (item.id == 1 || item.id == 2) {
     temp.push(item);
   }
