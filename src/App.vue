@@ -8,7 +8,9 @@ import FooterElement from "@/components/Footer.vue";
 <template>
   <Navbar />
 
-  <RouterView />
+  <main>
+    <RouterView />
+  </main>
 
   <FooterElement />
 </template>

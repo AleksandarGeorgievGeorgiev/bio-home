@@ -1,6 +1,6 @@
 <script setup>
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
-import aircos from "../shop.data";
+import { SHOP_DATA } from "../shop.data";
 </script>
 
 <template>
@@ -9,14 +9,13 @@ import aircos from "../shop.data";
       display: flex;
       flex-direction: column;
       justify-content: center;
-      height: 100vh;
       margin: 4rem 0;
     "
   >
     <div class="hero-text">
       <h1>Профилактика на климатици</h1>
     </div>
-    <ItemCardContainer :aircoArray="aircos[4].items" />
+    <ItemCardContainer :aircoArray="SHOP_DATA[4].items" />
   </section>
 </template>
 

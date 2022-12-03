@@ -49,7 +49,7 @@ onMounted(() => {
           <RouterLink class="link" to="/">Начало</RouterLink>
         </li>
         <li class="dropdown">
-          <a class="link">Услуги</a>
+          <a class="link">Климатици</a>
           <div class="dropdown-content">
             <RouterLink class="link" to="/gree/klimatici"
               >Климатици Gree</RouterLink
@@ -60,9 +60,9 @@ onMounted(() => {
             <RouterLink class="link" to="/williams/klimatici"
               >Климатици Williams</RouterLink
             >
-            <RouterLink class="link" to="/maintanance">Профилактика</RouterLink>
           </div>
         </li>
+        <li><RouterLink class="link" to="/services">Услуги</RouterLink></li>
         <li>
           <RouterLink class="link" to="/about">За нас</RouterLink>
         </li>
@@ -82,14 +82,22 @@ onMounted(() => {
             <RouterLink class="link" to="/">Начало</RouterLink>
           </li>
           <li class="dropdown">
-            <a class="link">Услуги</a>
+            <a class="link">Климатици</a>
             <div class="dropdown-content">
-              <RouterLink class="link" to="/gree">Климатици Gree</RouterLink>
-              <RouterLink class="link" to="/crystal"
-                >Климатици Crystal</RouterLink
-              >
+              <div class="dropdown-content">
+                <RouterLink class="link" to="/gree/klimatici"
+                  >Климатици Gree</RouterLink
+                >
+                <RouterLink class="link" to="/crystal/klimatici"
+                  >Климатици Crystal</RouterLink
+                >
+                <RouterLink class="link" to="/williams/klimatici"
+                  >Климатици Williams</RouterLink
+                >
+              </div>
             </div>
           </li>
+          <li><RouterLink class="link" to="/services">Услуги</RouterLink></li>
           <li>
             <RouterLink class="link" to="/about">За нас</RouterLink>
           </li>
@@ -104,7 +112,7 @@ header {
   position: fixed;
   top: 0;
   left: 0;
-  background-color: rgba(0, 0, 0, 0.7);
+  background-color: var(--vt-c-green-mute);
   z-index: 99;
   width: 100%;
   color: #fff;

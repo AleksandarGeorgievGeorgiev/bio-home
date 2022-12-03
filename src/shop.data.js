@@ -1,4 +1,17 @@
-const SHOP_DATA = [
+export const SITE_CONTENT = {
+  standardMounting: `<li>
+      Тръбен път + изолация до 3 л.м. - връзка между вътрешно и външно
+      тяло.
+    </li>
+    <li>Комуникационен и захранващ кабел до 3 л.м.</li>
+    <li>Дренажен маркуч до 3 л.м.</li>
+    <li>Стойки – Г – образни – 1 комплект.</li>
+    <li>Крепежни елементи.</li>
+    <li>Един отвор в стена за тръбен път</li>`
+};
+
+
+export const SHOP_DATA = [
   {
     id: 1,
     title: 'Gree',
@@ -176,28 +189,28 @@ const SHOP_DATA = [
         id: 1,
         name: 'Williams Aurora WSAM-09HRF8N/WOB30-09HF8N',
         desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 260лв.',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/williams.png?alt=media&token=07143184-453b-4840-848a-a9929eec5610',
         price: 1199
       },
       {
         id: 2,
         name: 'Williams Aurora WSAM-12HRF8N/WOB30-12HF8N',
         desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 260лв.',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/williams.png?alt=media&token=07143184-453b-4840-848a-a9929eec5610',
         price: 1299
       },
       {
         id: 3,
         name: 'Williams Aurora WSAM-18HRF8N/WOB30-18HF8N',
         desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 290лв.',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/williams.png?alt=media&token=07143184-453b-4840-848a-a9929eec5610',
         price: 1849
       },
       {
         id: 4,
         name: 'Williams Aurora WSAM-24HRF8N/WOB30-24HF8N',
         desc: 'Инверторен климатик. Енергиен клас на отопление А+ и А++ на охлаждане. Стандартен монтаж + 320лв.',
-        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/invertoren-klimatik-stenen-williams-aurora-n-wsam-18hrf8nwob30-18hf8n.png?alt=media&token=e04c11ec-df06-4f74-9c21-2df4898f5012',
+        imageUrl: 'https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/williams.png?alt=media&token=07143184-453b-4840-848a-a9929eec5610',
         price: 2249
       },
     ]
@@ -230,49 +243,7 @@ const SHOP_DATA = [
       },
     ]
   },
-  {
-    id: 5,
-    title: 'Mens',
-    routeName: 'mens',
-    items: [
-      {
-        id: 30,
-        name: 'Camo Down Vest',
-        imageUrl: 'https://i.ibb.co/xJS0T3Y/camo-vest.png',
-        price: 325
-      },
-      {
-        id: 31,
-        name: 'Floral T-shirt',
-        imageUrl: 'https://i.ibb.co/qMQ75QZ/floral-shirt.png',
-        price: 20
-      },
-      {
-        id: 32,
-        name: 'Black & White Longsleeve',
-        imageUrl: 'https://i.ibb.co/55z32tw/long-sleeve.png',
-        price: 25
-      },
-      {
-        id: 33,
-        name: 'Pink T-shirt',
-        imageUrl: 'https://i.ibb.co/RvwnBL8/pink-shirt.png',
-        price: 25
-      },
-      {
-        id: 34,
-        name: 'Jean Long Sleeve',
-        imageUrl: 'https://i.ibb.co/VpW4x5t/roll-up-jean-shirt.png',
-        price: 40
-      },
-      {
-        id: 35,
-        name: 'Burgundy T-shirt',
-        imageUrl: 'https://i.ibb.co/mh3VM1f/polka-dot-shirt.png',
-        price: 25
-      }
-    ]
-  }
 ];
 
-export default SHOP_DATA;
+export default { SITE_CONTENT, SHOP_DATA };
+

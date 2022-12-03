@@ -2,7 +2,6 @@
 import { ref, toRefs } from "vue";
 
 import ItemCard from "../components/ItemCard.vue";
-import data from "../shop.data.js";
 
 const props = defineProps({
   aircoArray: [],
@@ -10,7 +9,6 @@ const props = defineProps({
 
 const { aircoArray } = toRefs(props);
 
-console.log("shop data: ", data);
 </script>
 
 <template>

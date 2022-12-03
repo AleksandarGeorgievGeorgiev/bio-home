@@ -21,29 +21,15 @@ defineProps({
 
 <template>
   <div class="card">
-    <img :src="imgUrl" alt="" />
+    <img :src="imgUrl" style="width: 245px; height: 245px" alt="" />
     <div class="container">
       <div>
         <h4>{{ cardTitle }}</h4>
         <div>{{ cardDesc }}</div>
-        <div
-          v-if="cardPrice > 0"
-          style="
-            float: right;
-            font-family: 'Anton', sans-serif;
-            font-size: 16px;
-          "
-        >
+        <div v-if="cardPrice > 0" style="float: right; font-size: 16px">
           Цена: {{ cardPrice }} лв
         </div>
-        <div
-          v-else
-          style="
-            float: right;
-            font-family: 'Anton', sans-serif;
-            font-size: 16px;
-          "
-        >
+        <div v-else style="float: right; font-size: 16px">
           Цена: {{ cardPrice }}
         </div>
       </div>
@@ -53,6 +39,10 @@ defineProps({
 
 <style lang="scss" scoped>
 .card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
   background-color: rgba(255, 255, 255, 0.8) !important;
   /* Add shadows to create the "card" effect */
   box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2);
@@ -62,6 +52,7 @@ defineProps({
   max-width: 350px;
 
   img {
+    transition: 0.3s;
     border-top-left-radius: 5px;
     border-top-right-radius: 5px;
     width: 100%;
@@ -72,6 +63,10 @@ defineProps({
 /* On mouse-over, add a deeper shadow */
 .card:hover {
   box-shadow: 0 8px 8px 0 rgba(0, 0, 0, 0.2);
+
+  img{
+    transform: rotate(3deg);
+  }
 }
 
 /* Add some padding inside the card container */
