@@ -245,5 +245,117 @@ export const SHOP_DATA = [
   },
 ];
 
-export default { SITE_CONTENT, SHOP_DATA };
+export const TERMAL_PUMPS = [
+  {
+    name: "Atlantic",
+    data: [
+      {
+        name: "Atlantic ALFEA EXCELLIA 11kW",
+        desc: `<ul>
+        <li>COP до 4.3 (+7&deg;C / +35&deg;C)</li>
+        <li>Контролер Navistem 400S, Вътрешни компоненти от Fujitsu General</li>
+        <li>Вграден буферен съд 16 л</li>
+        <li>Патентован коаксиален топлообменник</li>
+        <li>Инверторно управление</li>
+        <li>Дистанционно управление от смарт телефон или таблет, благодарение на съвместимост с Cozytouch</li>
+        </ul>`,
+        price: 13290,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termopompa-atlantic-alfea.png?alt=media&token=5fad3533-3d87-4972-a728-0910eb2977b8"
+      },
+      {
+        name: "Atlantic ALFEA EXCELLIA 14kW",
+        desc: `<ul>
+        <li>COP до 4.3 (+7&deg;C / +35&deg;C)</li>
+        <li>Контролер Navistem 400S, Вътрешни компоненти от Fujitsu General</li>
+        <li>Вграден буферен съд 16 л</li>
+        <li>Патентован коаксиален топлообменник</li>
+        <li>Инверторно управление</li>
+        <li>Дистанционно управление от смарт телефон или таблет, благодарение на съвместимост с Cozytouch</li>
+        </ul>`,
+        price: 14290,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termopompa-atlantic-alfea.png?alt=media&token=5fad3533-3d87-4972-a728-0910eb2977b8"
+      },
+      {
+        name: "Atlantic ALFEA EXCELLIA 16kW",
+        desc: `<ul>
+        <li>COP до 4.3 (+7&deg;C / +35&deg;C)</li>
+        <li>Контролер Navistem 400S, Вътрешни компоненти от Fujitsu General</li>
+        <li>Вграден буферен съд 16 л</li>
+        <li>Патентован коаксиален топлообменник</li>
+        <li>Инверторно управление</li>
+        <li>Дистанционно управление от смарт телефон или таблет, благодарение на съвместимост с Cozytouch</li>
+        </ul>`,
+        price: 15490,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termopompa-atlantic-alfea.png?alt=media&token=5fad3533-3d87-4972-a728-0910eb2977b8"
+      }
+    ]
+  },
+  {
+    name: "Williams",
+    data: [
+      {
+        name: "Термопомпа Williams Arctic 10kW",
+        desc: `<ul>
+        <li>Висока ефективност, SCOP 5.00 A+++</li>
+        <li>Инверторно управление и фукция за контрол при върхово натоварване</li>
+        <li>Екологосъобразен хладилен агент R32</li>
+        <li>WiFi управление с интуитивни функции</li>
+        </ul>`,
+        price: 9890,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termopompa-williams-arctic.png?alt=media&token=5e91a626-6e90-4a45-95ae-425164688f4d"
+      },
+      {
+        name: "Термопомпа Williams Arctic 16kW",
+        desc: `<ul>
+        <li>Висока ефективност, SCOP 4.62 A+++</li>
+        <li>Инверторно управление и фукция за контрол при върхово натоварване</li>
+        <li>Екологосъобразен хладилен агент R32</li>
+        <li>WiFi управление с интуитивни функции</li>
+        </ul>`,
+        price: 11980,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termopompa-williams-arctic.png?alt=media&token=5e91a626-6e90-4a45-95ae-425164688f4d"
+      }
+    ]
+  },
+  {
+    name: "Crystal",
+    data: [
+      {
+        name: "Crystal Aqua Aura II 9S 9kW",
+        desc: `<ul>
+        <li>Вграден 3-пътен вентил за БГВ</li>
+        <li>Вграден ел. нагревател с опция за приоритет (2 степени &ndash; 2кВ или 6кВ)</li>
+        <li>WiFi модул за отдалечен достъп и контрол на отоплителната система</li>
+        <li>5 температурни датчика за контрол на хидравличните кръгове</li>
+        </ul>`,
+        price: 9650,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termpompma-crystal-aqua-aura.png?alt=media&token=636ab852-5619-4d00-8ab7-7e56855d289e"
+      },
+      {
+        name: "Crystal Aqua Aura II 12S 12kW",
+        desc: `<ul>
+        <li>Вграден 3-пътен вентил за БГВ</li>
+        <li>Вграден ел. нагревател с опция за приоритет (2 степени &ndash; 2кВ или 6кВ)</li>
+        <li>WiFi модул за отдалечен достъп и контрол на отоплителната система</li>
+        <li>5 температурни датчика за контрол на хидравличните кръгове</li>
+        </ul>`,
+        price: 10090,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termpompma-crystal-aqua-aura.png?alt=media&token=636ab852-5619-4d00-8ab7-7e56855d289e"
+      },
+      {
+        name: "Crystal Aqua Aura II 15S 15kW",
+        desc: `<ul>
+        <li>Вграден 3-пътен вентил за БГВ</li>
+        <li>Вграден ел. нагревател с опция за приоритет (2 степени &ndash; 2кВ или 6кВ)</li>
+        <li>WiFi модул за отдалечен достъп и контрол на отоплителната система</li>
+        <li>5 температурни датчика за контрол на хидравличните кръгове</li>
+        </ul>`,
+        price: 12990,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termpompma-crystal-aqua-aura.png?alt=media&token=636ab852-5619-4d00-8ab7-7e56855d289e"
+      }
+    ]
+  }
+]
+
+export default { SITE_CONTENT, SHOP_DATA, TERMAL_PUMPS };
 

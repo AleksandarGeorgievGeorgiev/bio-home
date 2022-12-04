@@ -25,7 +25,7 @@ defineProps({
     <div class="container">
       <div>
         <h4>{{ cardTitle }}</h4>
-        <div>{{ cardDesc }}</div>
+        <p v-html="cardDesc"></p>
         <div v-if="cardPrice > 0" style="float: right; font-size: 16px">
           Цена: {{ cardPrice }} лв
         </div>
@@ -64,7 +64,7 @@ defineProps({
 .card:hover {
   box-shadow: 0 8px 8px 0 rgba(0, 0, 0, 0.2);
 
-  img{
+  img {
     transform: rotate(3deg);
   }
 }

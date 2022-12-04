@@ -62,6 +62,12 @@ onMounted(() => {
             >
           </div>
         </li>
+        <li class="dropdown">
+          <a class="link">Други продукти</a>
+          <div class="dropdown-content">
+            <RouterLink class="link" to="/termopompi">Термопомпи</RouterLink>
+          </div>
+        </li>
         <li><RouterLink class="link" to="/services">Услуги</RouterLink></li>
         <li>
           <RouterLink class="link" to="/about">За нас</RouterLink>
@@ -95,6 +101,12 @@ onMounted(() => {
                   >Климатици Williams</RouterLink
                 >
               </div>
+            </div>
+          </li>
+          <li class="dropdown">
+            <a class="link">Други продукти</a>
+            <div class="dropdown-content">
+              <RouterLink class="link" to="/termopompi">Термопомпи</RouterLink>
             </div>
           </li>
           <li><RouterLink class="link" to="/services">Услуги</RouterLink></li>
