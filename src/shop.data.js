@@ -352,6 +352,48 @@ export const TERMAL_PUMPS = [
         </ul>`,
         price: 12990,
         imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/termpompma-crystal-aqua-aura.png?alt=media&token=636ab852-5619-4d00-8ab7-7e56855d289e"
+      },
+      {
+        name: "Моноблок Crystal LAVA 06AM",
+        desc: `<ul>
+        <li>Висока енергийна ефективност (A+++)</li>
+        <li>Широк работен диапазон (-25~43&ordm;C)</li>
+        <li>Тиха работа</li>
+        <li>Иновативен компресор</li>
+        <li>Лесно управление</li>
+        <li>Функция WiFi</li>
+        <li>Управление на 2 температури</li>
+        </ul>`,
+        price: 5900,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/crystal-termopompa-monoblok-lava-03.jpg?alt=media&token=8d99bd7d-2181-423d-b3b8-9e7cc81ec507"
+      },
+      {
+        name: "Моноблок Crystal LAVA 09AM",
+        desc: `<ul>
+        <li>Висока енергийна ефективност (A+++)</li>
+        <li>Широк работен диапазон (-25~43&ordm;C)</li>
+        <li>Тиха работа</li>
+        <li>Иновативен компресор</li>
+        <li>Лесно управление</li>
+        <li>Функция WiFi</li>
+        <li>Управление на 2 температури</li>
+        </ul>`,
+        price: 6900,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/crystal-termopompa-monoblok-lava-03.jpg?alt=media&token=8d99bd7d-2181-423d-b3b8-9e7cc81ec507"
+      },
+      {
+        name: "Моноблок Crystal LAVA 12AM",
+        desc: `<ul>
+        <li>Висока енергийна ефективност (A+++)</li>
+        <li>Широк работен диапазон (-25~43&ordm;C)</li>
+        <li>Тиха работа</li>
+        <li>Иновативен компресор</li>
+        <li>Лесно управление</li>
+        <li>Функция WiFi</li>
+        <li>Управление на 2 температури</li>
+        </ul>`,
+        price: 7500,
+        imageUrl: "https://firebasestorage.googleapis.com/v0/b/e-commerce-app-69feb.appspot.com/o/crystal-termopompa-monoblok-lava-03.jpg?alt=media&token=8d99bd7d-2181-423d-b3b8-9e7cc81ec507"
       }
     ]
   }
