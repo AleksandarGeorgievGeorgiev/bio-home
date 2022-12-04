@@ -25,6 +25,11 @@ const router = createRouter({
       component: () => import("../views/AircoWilliams.vue"),
     },
     {
+      path: "/termopompi",
+      name: "termopompi",
+      component: () => import("../views/Termalpumps.vue"),
+    },
+    {
       path: "/maintanance",
       name: "maintanance",
       component: () => import("../views/AircoMaintananceView.vue"),
