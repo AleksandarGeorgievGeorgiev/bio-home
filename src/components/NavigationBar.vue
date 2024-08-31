@@ -124,7 +124,7 @@ header {
   position: fixed;
   top: 0;
   left: 0;
-  background-color: var(--vt-c-green-mute);
+  background-color: #2e3e44;
   z-index: 99;
   width: 100%;
   color: #fff;

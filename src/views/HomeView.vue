@@ -1,36 +1,34 @@
 <script setup>
-import { SHOP_DATA } from "../shop.data";
+import { onMounted, computed } from "vue";
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
+import { useStrapiStore } from "@/store/strapi";
 
-const temp = [];
-SHOP_DATA[0].items.map((item) => {
-  if (item.id == 1 || item.id == 2 || item.id == 12 || item.id == 13) {
-    temp.push(item);
-  }
-});
+const strapiStore = useStrapiStore();
+const homepageContent = computed(() => strapiStore.homepageContent);
 
-SHOP_DATA[1].items.map((item) => {
-  if (item.id == 1 || item.id == 2) {
-    temp.push(item);
-  }
-});
-
-SHOP_DATA[3].items.map((item) => {
-  if (item.id == 1 || item.id == 2) {
-    temp.push(item);
-  }
+onMounted(() => {
+  strapiStore.getHomePageContent();
 });
 </script>
 
 <template>
   <section class="hero">
+    <div class="overlay"></div>
     <div class="hero-text">
-      <h1>Био-Хоум-Инжинеринг ООД</h1>
-      <p>Изпълнител на вентилационни, климатични и отоплителни системи</p>
+      <h1>{{ homepageContent?.pageTitle }}</h1>
+      <p>{{ homepageContent?.companySlogan }}</p>
     </div>
   </section>
-  <section style="display: flex; justify-content: center; margin-bottom: 80px">
-    <ItemCardContainer :aircoArray="temp" />
+  <section
+    style="
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      margin-bottom: 80px;
+    "
+  >
+    <h1 class="sub-heading-popular-content">Популярен избор</h1>
+    <ItemCardContainer :aircoArray="homepageContent?.popularProducts" />
   </section>
 </template>
 
@@ -38,11 +36,21 @@ SHOP_DATA[3].items.map((item) => {
 .hero {
   background-image: url("../assets/hero-bg.jpg");
   background-attachment: fixed;
-  background-position: center;
+  background-position: top;
   background-repeat: no-repeat;
-  background-size: cover;
+  background-size: contain;
   position: relative;
-  height: 100vh;
+  height: 50vh;
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
 }
 
 .hero-text {
@@ -51,17 +59,52 @@ SHOP_DATA[3].items.map((item) => {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
+  min-width: 80%;
+  z-index: 2;
 
   h1 {
     font-size: 40px;
     font-weight: 800;
-    color: rgba(0, 0, 0, 0.4);
+    color: #e5e7db;
   }
 
   p {
     font-size: 28px;
-    font-weight: 400;
-    color: rgba(0, 0, 0, 0.4);
+    font-weight: 600;
+    color: #e5e7db;
+  }
+}
+
+.sub-heading-popular-content {
+  text-align: center;
+  width: 100%;
+  font-size: 28px;
+  font-weight: 600;
+  color: #6f6e3a;
+  margin-top: 80px;
+}
+
+@media (max-width: 600px) {
+  .hero {
+    height: 60vh;
+    background-size: cover;
+  }
+
+  .hero-text {
+    min-width: 90%;
+
+    h1 {
+      font-size: 22px;
+    }
+
+    p {
+      font-size: 18px;
+    }
+  }
+
+  .sub-heading-popular-content {
+    font-size: 28px;
+    margin-top: 40px;
   }
 }
 </style>

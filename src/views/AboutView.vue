@@ -1,90 +1,115 @@
 <script>
-import { GoogleMap, Marker } from "vue3-google-map";
+import { GoogleMap } from "vue3-google-map";
 export default {
-  components: { GoogleMap, Marker },
+  components: { GoogleMap },
   setup() {
     const center = { lat: 43.9850903716677, lng: 22.87732768270928 };
 
     return { center };
   },
+
+  mounted() {
+    var map = L.map("map").setView([43.9850903716677, 22.87732768270928], 18);
+
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      maxZoom: 19,
+      attribution:
+        '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+    }).addTo(map);
+
+    L.marker([43.98511352249798, 22.877402783274416]).addTo(map);
+  },
 };
 </script>
 <template>
-  <section
-    class="about"
-    style="
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      margin-top: 80px;
-      margin-bottom: 4.25rem;
-    "
-  >
-    <div class="hero-text">
-      <h1>За нас</h1>
-    </div>
-    <div class="content-section" style="">
-      <div style="margin: 16px 16px; text-align: center">
-        <div class="sub-heading-about" style="margin-bottom: 24px">
-          Контакти
-        </div>
-        <p style="line-height: 40px; font-size: 18px">
-          ул. “Цар Александър II” 3, ET3, Стая 40, 3700 гр.Видин <br />
-          Тел: (+359) 888 765 249 <br />
-          Тел: (+359) 888 515 069
-        </p>
+  <section class="container">
+    <div class="left-column">
+      <div class="">
+        <div class="hero-text">Био-Хоум-Инжинеринг Контакти</div>
       </div>
-      <div
-        style="
-          display: flex;
-          flex-direction: column;
-          text-align: center;
-          margin: 16px 16px;
-        "
+      <div class="content-section">
+        <div class="contact-section">
+          <div class="sub-heading-about">Централен офис Видин</div>
+          <p>
+            ул. “Цар Александър II” 3, ET3, Стая 40, 3700 гр.Видин <br />
+            Тел: (+359) 888 765 249 <br />
+            Тел: (+359) 888 515 069
+          </p>
+        </div>
+        <div class="partners-section">
+          <div class="sub-heading-about">Партньори</div>
+          <a href="https://gree-bulgaria.com/" target="_blank">Gree България</a>
+          <a href="https://www.bnpparibas-pf.bg/" target="_blank"
+            >БНП Париба лични финанси</a
+          >
+          <a href="https://bgr.bg/en/" target="_blank">BGR Group</a>
+          <a href="https://bulclima.com/" target="_blank">Bulclima</a>
+        </div>
+      </div>
+    </div>
+    <div class="right-column">
+      <!-- <GoogleMap
+        api-key="YOUR_API_KEY"
+        style="width: 100%; height: 500px"
+        :center="center"
+        :zoom="15"
       >
-        <div class="sub-heading-about" style="margin-bottom: 24px; width: 100%">
-          Партньори
-        </div>
-        <a href="https://gree-bulgaria.com/" target="_blank">Gree България</a>
-        <a href="https://www.bnpparibas-pf.bg/" target="_blank"
-          >БНП Париба лични финанси</a
-        >
-        <a href="https://bgr.bg/en/" target="_blank">BGR Group</a>
-        <a href="https://bulclima.com/" target="_blank">Bulclima</a>
-      </div>
+        <Marker :options="{ position: center }" />
+      </GoogleMap> -->
+      <div id="map"></div>
     </div>
-    <GoogleMap
-      api-key="***REMOVED***"
-      style="width: 100%; height: 500px"
-      :center="center"
-      :zoom="15"
-    >
-      <Marker :options="{ position: center }" />
-    </GoogleMap>
   </section>
 </template>
 
 <style scoped>
-.content-section {
+.container {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(1, 1fr);
-  margin-bottom: 80px;
+  justify-content: center;
+  align-items: flex-start;
 }
+
+.left-column,
+.right-column {
+  flex: 1;
+  padding: 24px;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.content-section {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-section,
+.partners-section {
+  display: flex;
+  flex-direction: column;
+  margin: 16px 0;
+  text-align: left;
+}
+
 .hero-text {
-  text-align: center;
+  text-align: left;
   width: 100%;
-  font-size: 40px;
+  font-size: 28px;
   font-weight: 800;
-  color: rgba(0, 0, 0, 0.4);
+  color: #2e3e44;
 }
 
 .sub-heading-about {
-  text-align: center;
+  text-align: left;
   width: 100%;
-  font-size: 28px;
-  font-weight: 400;
-  color: rgba(0, 0, 0, 0.4);
+  font-size: 20px;
+  font-weight: 600;
+  color: #2e3e44;
 }
 
 a {
@@ -95,12 +120,24 @@ a {
 }
 
 a:hover {
-  background-color: #fff !important;
+  background-color: transparent !important;
 }
 
-@media (min-width: 600px) {
-  .content-section {
-    grid-template-columns: repeat(2, 1fr);
+#map {
+  width: 100%;
+  height: 500px;
+  z-index: 0;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .container {
+    flex-direction: column;
+    margin-top: 80px;
+    height: 100%;
+  }
+  .right-column {
+    width: 100%;
   }
 }
 </style>

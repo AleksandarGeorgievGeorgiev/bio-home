@@ -1,5 +1,5 @@
 <script setup>
-import { ref, toRefs } from "vue";
+import { computed } from "vue";
 
 import ItemCard from "../components/ItemCard.vue";
 
@@ -7,18 +7,20 @@ const props = defineProps({
   aircoArray: [],
 });
 
-const { aircoArray } = toRefs(props);
+const baseUrl = import.meta.env.VITE_STRAPI_BASE_URL;
 
+const aircoArray = computed(() => props.aircoArray);
 </script>
 
 <template>
   <div class="card-container">
     <ItemCard
       v-for="object in aircoArray"
-      :cardTitle="object.name"
-      :cardDesc="object.desc"
-      :imgUrl="object.imageUrl"
+      :key="object.id"
+      :cardTitle="object.title"
+      :cardDesc="object.description"
       :cardPrice="object.price"
+      :imgUrl="`${baseUrl}${object.productImage?.data?.attributes?.url}`"
     />
   </div>
 </template>
