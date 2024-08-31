@@ -1,6 +1,17 @@
 <script setup>
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
-import { SHOP_DATA } from "../shop.data";
+import { useStrapiStore } from "@/store/strapi";
+import { onMounted, computed } from "vue";
+
+const strapiStore = useStrapiStore();
+
+const content = computed(() => strapiStore.greeAircoContent);
+
+onMounted(() => {
+  console.log("AircoGreeView.vue: onMounted()");
+
+  strapiStore.getGreeAircoContent();
+});
 </script>
 
 <template>
@@ -14,9 +25,9 @@ import { SHOP_DATA } from "../shop.data";
     "
   >
     <div class="hero-text">
-      <h1>Климатици Gree</h1>
+      <h1>{{ content?.pageTitle }}</h1>
     </div>
-    <ItemCardContainer :aircoArray="SHOP_DATA[0].items" />
+    <ItemCardContainer :aircoArray="content?.greeProduct" />
   </section>
 </template>
 
@@ -28,13 +39,13 @@ import { SHOP_DATA } from "../shop.data";
   h1 {
     font-size: 40px;
     font-weight: 800;
-    color: rgba(0, 0, 0, 0.4);
+    color: #6f6e3a;
   }
 
   p {
     font-size: 28px;
     font-weight: 400;
-    color: rgba(0, 0, 0, 0.4);
+    color: #6f6e3a;
   }
 }
 </style>
