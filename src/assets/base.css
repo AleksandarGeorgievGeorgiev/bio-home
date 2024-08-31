@@ -83,5 +83,5 @@ body {
 
 main {
   min-height: calc(100vh - 68px);
-  margin: 90px 0 0 0 !important; /* Add a top margin to avoid content overlay */
+  margin: 87px 0 0 0 !important; /* Add a top margin to avoid content overlay */
 }

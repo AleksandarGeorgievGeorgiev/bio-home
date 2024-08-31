@@ -27,10 +27,10 @@ defineProps({
         <h4>{{ cardTitle }}</h4>
         <p v-html="cardDesc"></p>
         <div v-if="cardPrice > 0" style="float: right; font-size: 16px">
-          Цена: {{ cardPrice }} лв
+          {{ cardPrice }} лв
         </div>
         <div v-else style="float: right; font-size: 16px">
-          Цена: {{ cardPrice }}
+          {{ cardPrice }}
         </div>
       </div>
     </div>

@@ -1,6 +1,15 @@
 <script setup>
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
-import { SHOP_DATA } from "../shop.data";
+import { useStrapiStore } from "@/store/strapi";
+import { computed, onMounted } from "vue";
+
+const strapiStore = useStrapiStore();
+
+const content = computed(() => strapiStore.crystalAircoContent);
+
+onMounted(() => {
+  strapiStore.getCrystalAircoContent();
+});
 </script>
 
 <template>
@@ -14,12 +23,12 @@ import { SHOP_DATA } from "../shop.data";
     "
   >
     <div class="hero-text">
-      <h1>Климатици Crystal</h1>
+      <h1>{{ content?.pageTitle }}</h1>
     </div>
-    <span class="sub-heading-crystal">Високостенни</span>
-    <ItemCardContainer :aircoArray="SHOP_DATA[1].items" />
-    <span class="sub-heading-crystal">Конзолни</span>
-    <ItemCardContainer :aircoArray="SHOP_DATA[2].items" />
+    <span class="sub-heading-crystal">{{ content?.splitSystemTitle }}</span>
+    <ItemCardContainer :aircoArray="content?.crystalProduct" />
+    <span class="sub-heading-crystal">{{ content?.consoleSystemTitle }}</span>
+    <ItemCardContainer :aircoArray="content?.crystalFloorAirco" />
   </section>
 </template>
 
@@ -31,13 +40,7 @@ import { SHOP_DATA } from "../shop.data";
   h1 {
     font-size: 40px;
     font-weight: 800;
-    color: rgba(0, 0, 0, 0.4);
-  }
-
-  p {
-    font-size: 28px;
-    font-weight: 400;
-    color: rgba(0, 0, 0, 0.4);
+    color: #6f6e3a;
   }
 }
 
@@ -46,6 +49,7 @@ import { SHOP_DATA } from "../shop.data";
   width: 100%;
   font-size: 28px;
   font-weight: 400;
-  color: rgba(0, 0, 0, 0.4);
+  color: #6f6e3a;
+  text-decoration: underline;
 }
 </style>
