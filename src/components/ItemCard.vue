@@ -1,5 +1,11 @@
 <script setup>
-defineProps({
+import { Modal } from "flowbite";
+import { onMounted } from "vue";
+import { useStrapiStore } from "../store/strapi";
+
+const strapiStore = useStrapiStore();
+
+const props = defineProps({
   cardTitle: {
     type: String,
     required: true,
@@ -16,6 +22,22 @@ defineProps({
     type: String,
     required: true,
   },
+  product: {
+    type: Object,
+    required: true,
+  },
+});
+
+let modalInstance;
+
+const openProducDetailsModal = () => {
+  modalInstance.show();
+  strapiStore.selectedProduct = props.product;
+};
+
+onMounted(() => {
+  const myModal = document.getElementById("product-details-modal");
+  modalInstance = new Modal(myModal);
 });
 </script>
 
@@ -26,11 +48,22 @@ defineProps({
       <div>
         <h4>{{ cardTitle }}</h4>
         <p v-html="cardDesc"></p>
-        <div v-if="cardPrice > 0" style="float: right; font-size: 16px">
-          {{ cardPrice }} лв
-        </div>
-        <div v-else style="float: right; font-size: 16px">
-          {{ cardPrice }}
+        <div class="flex justify-between items-center mt-2">
+          <div v-if="cardPrice > 0" style="float: right; font-size: 16px">
+            {{ cardPrice }} лв
+          </div>
+          <div v-else style="float: right; font-size: 16px">
+            {{ cardPrice }}
+          </div>
+
+          <button
+            class="text-white bg-teal-300 focus:outline-none rounded-lg px-5 py-2.5 text-center"
+            data-modal-toggle="product-details-modal"
+            type="button"
+            @click="openProducDetailsModal"
+          >
+            Повече
+          </button>
         </div>
       </div>
     </div>
