@@ -1,8 +1,8 @@
 export function removeBackdrop() {
-  const backdrop = document.querySelector(".fixed.inset-0.z-40");
-  if (backdrop) {
+  const backdrops = document.querySelectorAll(".fixed.inset-0.z-40");
+  backdrops.forEach((backdrop) => {
     backdrop.remove();
-  }
+  });
 }
 
 export default {
