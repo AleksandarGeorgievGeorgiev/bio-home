@@ -61,6 +61,7 @@ onMounted(() => {
             data-modal-toggle="product-details-modal"
             type="button"
             @click="openProducDetailsModal"
+            style="background-color: #7899a0"
           >
             Повече
           </button>
