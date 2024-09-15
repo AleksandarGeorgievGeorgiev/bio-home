@@ -8,7 +8,11 @@
 
       <!-- Check if the current item has a nested list -->
       <div v-if="item.type === 'list'">
-        <p v-for="(subItem, indexSubitem) in item.children" :key="indexSubitem">
+        <p
+          v-for="(subItem, indexSubitem) in item.children"
+          :key="indexSubitem"
+          style="font-weight: 500"
+        >
           {{ subItem.children[0].text }}
         </p>
       </div>
@@ -46,7 +50,7 @@ export default {
   background-color: #7899a0;
   color: white;
   padding: 10px 20px;
-  border-radius: 50px;
+  border-radius: 10px;
   display: inline-block;
   font-size: 14px;
   cursor: pointer;
