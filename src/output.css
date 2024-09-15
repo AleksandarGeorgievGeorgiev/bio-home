@@ -77,11 +77,6 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-main {
-  min-height: calc(100vh - 68px);
-  margin: 87px 0 0 0 !important;
-  /* Add a top margin to avoid content overlay */
-}
 
 /* ! tailwindcss v3.4.10 | MIT License | https://tailwindcss.com */
 

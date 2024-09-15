@@ -2,6 +2,7 @@
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
 import { useStrapiStore } from "@/store/strapi";
 import { computed, onMounted } from "vue";
+import ProductDetails from "../components/modals/ProductDetails.vue";
 
 const strapiStore = useStrapiStore();
 
@@ -26,6 +27,8 @@ onMounted(() => {
       <h1>{{ content?.pageTitle }}</h1>
     </div>
     <ItemCardContainer :aircoArray="content?.williamsProduct" />
+
+    <ProductDetails />
   </section>
 </template>
 

@@ -1,7 +1,5 @@
 <script>
-import { GoogleMap } from "vue3-google-map";
 export default {
-  components: { GoogleMap },
   setup() {
     const center = { lat: 43.9850903716677, lng: 22.87732768270928 };
 
@@ -48,14 +46,6 @@ export default {
       </div>
     </div>
     <div class="right-column">
-      <!-- <GoogleMap
-        api-key="YOUR_API_KEY"
-        style="width: 100%; height: 500px"
-        :center="center"
-        :zoom="15"
-      >
-        <Marker :options="{ position: center }" />
-      </GoogleMap> -->
       <div id="map"></div>
     </div>
   </section>
