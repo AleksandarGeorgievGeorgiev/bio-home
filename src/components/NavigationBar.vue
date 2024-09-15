@@ -125,7 +125,7 @@ header {
   top: 0;
   left: 0;
   background-color: #2e3e44;
-  z-index: 99;
+  z-index: 4;
   width: 100%;
   color: #fff;
   transition: 0.5s ease all;
@@ -242,7 +242,7 @@ header {
         background-color: #f1f1f1;
         min-width: 160px;
         box-shadow: 0px 8px 16px 0px rgba(0, 0, 0, 0.2);
-        z-index: 1000000;
+        z-index: 3;
 
         a {
           color: black;

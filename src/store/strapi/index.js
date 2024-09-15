@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import axios from "../../config/axios";
+import { ref } from "vue";
 
 export const useStrapiStore = defineStore("strapiStore", {
   state: () => ({
@@ -9,8 +10,12 @@ export const useStrapiStore = defineStore("strapiStore", {
     williamsAircoContent: null,
     servicePageContent: null,
     heatingPumpsPageContent: null,
+    selectedProduct: ref(null),
   }),
   actions: {
+    setSelectedProduct(product) {
+      this.selectedProduct = product;
+    },
     async getHomePageContent() {
       try {
         const response = await axios().get(
