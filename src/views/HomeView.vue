@@ -1,13 +1,27 @@
 <script setup>
-import { onMounted, computed } from "vue";
+import { onMounted, computed, onUnmounted } from "vue";
 import ItemCardContainer from "@/components/ItemsCardContainer.vue";
 import { useStrapiStore } from "@/store/strapi";
+import { Modal } from "flowbite";
+import ProductDetails from "../components/modals/ProductDetails.vue";
+import { removeBackdrop } from "../utils/modalHelper";
 
 const strapiStore = useStrapiStore();
 const homepageContent = computed(() => strapiStore.homepageContent);
+let modalInstance;
 
 onMounted(() => {
   strapiStore.getHomePageContent();
+
+  const productModal = document.getElementById("product-details-modal");
+  modalInstance = new Modal(productModal);
+  productModal.addEventListener("hidden.bs.modal", removeBackdrop);
+});
+
+onUnmounted(() => {
+  if (modalInstance) {
+    modalInstance.hide();
+  }
 });
 </script>
 
@@ -29,6 +43,9 @@ onMounted(() => {
   >
     <h1 class="sub-heading-popular-content">Популярен избор</h1>
     <ItemCardContainer :aircoArray="homepageContent?.popularProducts" />
+
+    <!-- Modals -->
+    <ProductDetails />
   </section>
 </template>
 
