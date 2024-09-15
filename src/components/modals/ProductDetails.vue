@@ -92,6 +92,7 @@ onMounted(() => {
             v-if="selectedItem?.videoPath"
             type="button"
             class="w-40 text-white bg-teal-300 focus:outline-none rounded-lg px-5 py-2.5 text-center self-end"
+            style="background-color: #7899a0"
           >
             <a
               :href="selectedItem?.videoPath"
