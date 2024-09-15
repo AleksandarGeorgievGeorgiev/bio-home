@@ -37,9 +37,6 @@ export default {
         <div class="partners-section">
           <div class="sub-heading-about">Партньори</div>
           <a href="https://gree-bulgaria.com/" target="_blank">Gree България</a>
-          <a href="https://www.bnpparibas-pf.bg/" target="_blank"
-            >БНП Париба лични финанси</a
-          >
           <a href="https://bgr.bg/en/" target="_blank">BGR Group</a>
           <a href="https://bulclima.com/" target="_blank">Bulclima</a>
         </div>
