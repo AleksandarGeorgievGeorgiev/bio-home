@@ -18,6 +18,7 @@ const imageUrl = computed(
 
 const closeModal = () => {
   modalInstance.hide();
+  modalInstance.destroy();
   removeBackdrop();
 };
 
