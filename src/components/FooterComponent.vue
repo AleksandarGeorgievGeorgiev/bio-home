@@ -24,7 +24,7 @@ function backToTop() {
 <style lang="scss" scoped>
 footer {
   background-color: #2e3e44;
-  z-index: 99;
+  z-index: 2;
   width: 100%;
   color: #fff;
   transition: 0.5s ease all;
