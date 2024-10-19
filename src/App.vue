@@ -6,17 +6,20 @@ import FooterElement from "@/components/Footer.vue";
 </script>
 
 <template>
-  <Navbar />
+  <div class="flex flex-col min-h-screen">
+    <Navbar />
 
-  <main>
-    <RouterView />
-  </main>
+    <main class="flex-grow">
+      <RouterView />
+    </main>
 
-  <FooterElement />
+    <FooterElement />
+  </div>
 </template>
 
 <style scoped>
-html {
+html,
+body {
   height: 100vh;
 }
 </style>
