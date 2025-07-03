@@ -1,1 +1,5 @@
+# Let Let's Encrypt access the ACME challenge path
+/.well-known/acme-challenge/*  - 200
+
+# Fallback to SPA index.html for all other routes
 /* /index.html 200
