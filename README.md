@@ -35,7 +35,7 @@ npm run build    # проверка на типовете + build в dist/
 ### Настройка в Cloudflare (еднократно)
 
 1. Домейнът да е в Cloudflare и да е включен **Email Routing**; адресът на получателя да е потвърден (Destination address).
-2. Turnstile → нов widget за домейна → `PUBLIC_TURNSTILE_SITE_KEY` (build променлива) и `TURNSTILE_SECRET` (`npx wrangler secret put TURNSTILE_SECRET`).
+2. Turnstile: публичният ключ е в `src/lib/turnstile.ts`. Тайният ключ се задава с `npx wrangler secret put TURNSTILE_SECRET`, а разрешените домейни – с `TURNSTILE_HOSTNAMES=biohomebg.com,www.biohomebg.com`.
 3. Променливи на Worker-а: `QUOTE_FROM` (адрес от домейна) и `QUOTE_TO` (потвърденият получател).
 4. `npm run deploy` или Workers Builds, свързан с GitHub репото.
 

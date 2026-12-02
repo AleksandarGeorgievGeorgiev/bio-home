@@ -2,26 +2,9 @@ import type { APIRoute } from "astro";
 import { getEntry } from "astro:content";
 import { env } from "cloudflare:workers";
 import { quoteSchema, quoteEmail } from "../../lib/quote";
+import { verifyTurnstile } from "../../lib/turnstile";
 
 export const prerender = false;
-
-const TURNSTILE_TEST_SECRET = "1x0000000000000000000000000000000AA";
-
-async function verifyTurnstile(token: string | null, ip: string | null) {
-  const secret = env.TURNSTILE_SECRET || (import.meta.env.DEV ? TURNSTILE_TEST_SECRET : "");
-  if (!secret) {
-    console.warn("TURNSTILE_SECRET не е зададен – проверката срещу ботове е пропусната.");
-    return true;
-  }
-  if (!token) return false;
-  const body = new FormData();
-  body.append("secret", secret);
-  body.append("response", token);
-  if (ip) body.append("remoteip", ip);
-  const res = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body });
-  const data = (await res.json()) as { success: boolean };
-  return data.success;
-}
 
 export const POST: APIRoute = async ({ request, redirect }) => {
   const wantsJson = request.headers.get("accept")?.includes("application/json");
@@ -40,10 +23,13 @@ export const POST: APIRoute = async ({ request, redirect }) => {
   // Капан за ботове: попълнено скрито поле → тихо „успех“
   if (String(form.get("website") ?? "").trim()) return reply(200, { ok: true });
 
-  const human = await verifyTurnstile(
-    form.get("cf-turnstile-response")?.toString() ?? null,
-    request.headers.get("cf-connecting-ip"),
-  );
+  const human = await verifyTurnstile({
+    token: form.get("cf-turnstile-response"),
+    secret: env.TURNSTILE_SECRET,
+    hostnames: env.TURNSTILE_HOSTNAMES,
+    ip: request.headers.get("cf-connecting-ip"),
+    dev: import.meta.env.DEV,
+  });
   if (!human) {
     return reply(400, { ok: false, error: "Проверката срещу ботове не е успешна. Моля, опитайте отново." });
   }

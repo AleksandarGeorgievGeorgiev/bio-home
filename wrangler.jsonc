@@ -15,5 +15,6 @@
   // Променливи (задават се в Cloudflare → Settings → Variables, локално в .dev.vars):
   //   QUOTE_FROM        – подател, адрес от домейна (напр. sait@biohomebg.com)
   //   QUOTE_TO          – получател, потвърден адрес в Email Routing
+  //   TURNSTILE_HOSTNAMES – разрешени домейни за Turnstile, напр. biohomebg.com,www.biohomebg.com
   //   TURNSTILE_SECRET  – тайна: npx wrangler secret put TURNSTILE_SECRET
 }

@@ -4,11 +4,11 @@ import site from "../data/site.json";
 import { telHref } from "../lib/format";
 import { getProducts } from "../lib/catalog";
 import { interests } from "../lib/quote";
+import { TURNSTILE_ACTION, TURNSTILE_SITE_KEY, TURNSTILE_TEST_SITE_KEY } from "../lib/turnstile";
 
 const products = await getProducts();
-// Cloudflare Turnstile – в разработка се ползва официалният тестов ключ (винаги минава).
-const turnstileSiteKey =
-  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
+// Cloudflare Turnstile – локално се ползва тестовият ключ на Cloudflare (винаги минава).
+const turnstileSiteKey = import.meta.env.DEV ? TURNSTILE_TEST_SITE_KEY : TURNSTILE_SITE_KEY;
 const field =
   "mt-1.5 block w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-300 focus:border-ink-700 focus:outline-none focus:ring-4 focus:ring-ink-100 aria-[invalid=true]:border-brand-500";
 const label = "text-sm font-medium text-ink-800";
@@ -58,14 +58,10 @@ const label = "text-sm font-medium text-ink-800";
   <div class="hidden" aria-hidden="true">
     <label>Не попълвайте <input name="website" tabindex="-1" autocomplete="off" /></label>
   </div>
-  {
-    turnstileSiteKey && (
-      <div class="sm:col-span-2">
-        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="bg" data-size="flexible" />
-        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
-      </div>
-    )
-  }
+  <div class="sm:col-span-2">
+    <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-action={TURNSTILE_ACTION} data-language="bg" data-size="flexible"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </div>
   <label class="flex items-start gap-3 text-sm text-ink-600 sm:col-span-2">
     <input type="checkbox" name="consent" required class="mt-0.5 size-4 rounded border-ink-300 accent-brand-600" />
     <span>Съгласен/на съм данните ми да бъдат използвани единствено за отговор на запитването. <span class="text-brand-600">*</span></span>
