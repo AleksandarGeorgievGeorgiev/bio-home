@@ -1,0 +1,75 @@
+---
+import Logo from "../assets/brand/logo.svg";
+import Icon from "./Icon.astro";
+import site from "../data/site.json";
+import { telHref } from "../lib/format";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 bg-ink-950 text-ink-300">
+  <div class="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
+    <div class="lg:col-span-1">
+      <div class="inline-block rounded-2xl bg-white p-3">
+        <Logo class="h-10 w-auto" />
+      </div>
+      <p class="mt-5 max-w-xs text-sm leading-relaxed">{site.description}</p>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide text-white">Продукти и услуги</h2>
+      <ul class="mt-4 space-y-2.5 text-sm">
+        <li><a class="hover:text-white" href="/klimatici">Климатици</a></li>
+        <li><a class="hover:text-white" href="/termopompi">Термопомпи</a></li>
+        <li><a class="hover:text-white" href="/uslugi">Монтаж и профилактика</a></li>
+        <li><a class="hover:text-white" href="/kontakti#zapitvane">Запитване за оферта</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide text-white">Контакти</h2>
+      <ul class="mt-4 space-y-3 text-sm">
+        <li class="flex gap-3">
+          <Icon name="pin" class="mt-0.5 size-4 shrink-0" />
+          <span>{site.address.street}<br />{site.address.postalCode} гр. {site.address.city}</span>
+        </li>
+        {
+          site.phones.map((p) => (
+            <li class="flex gap-3">
+              <Icon name="phone" class="mt-0.5 size-4 shrink-0" />
+              <a class="hover:text-white" href={telHref(p)}>{p}</a>
+            </li>
+          ))
+        }
+        {
+          site.email && (
+            <li class="flex gap-3">
+              <Icon name="mail" class="mt-0.5 size-4 shrink-0" />
+              <a class="hover:text-white" href={`mailto:${site.email}`}>{site.email}</a>
+            </li>
+          )
+        }
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-sm font-semibold tracking-wide text-white">Работно време</h2>
+      <ul class="mt-4 space-y-2 text-sm">
+        {
+          site.hours.map((h) => (
+            <li class="flex gap-3">
+              <Icon name="clock" class="mt-0.5 size-4 shrink-0" />
+              <span>{h.days}<br /><span class="text-white">{h.time}</span></span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="container-page flex flex-col gap-2 py-6 text-xs text-ink-500 sm:flex-row sm:justify-between">
+      <p>© {year} {site.legalName}. Всички права запазени.</p>
+      <p>Всички цени са в евро.</p>
+    </div>
+  </div>
+</footer>

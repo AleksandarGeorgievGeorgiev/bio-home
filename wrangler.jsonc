@@ -1,0 +1,19 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bio-home",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+
+  // Домейнът се закача автоматично към Worker-а при deploy
+  "routes": [{ "pattern": "biohomebg.com", "custom_domain": true }],
+
+  // Изпращане на запитванията по имейл чрез Cloudflare Email Routing.
+  // Получателят трябва да е потвърден адрес в Email Routing на домейна.
+  "send_email": [{ "name": "QUOTE_EMAIL" }]
+
+  // Променливи (задават се в Cloudflare → Settings → Variables, локално в .dev.vars):
+  //   QUOTE_FROM        – подател, адрес от домейна (напр. sait@biohomebg.com)
+  //   QUOTE_TO          – получател, потвърден адрес в Email Routing
+  //   TURNSTILE_SECRET  – тайна: npx wrangler secret put TURNSTILE_SECRET
+}

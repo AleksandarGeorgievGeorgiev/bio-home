@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+import site from "../data/site.json";
+import { telHref } from "../lib/format";
+---
+
+<section class="container-page mt-24">
+  <div class="relative overflow-hidden rounded-[2rem] bg-ink-950 px-6 py-14 text-white sm:px-12 lg:px-16">
+    <svg class="pointer-events-none absolute -right-10 -top-10 h-[140%] text-white/10" viewBox="0 0 500 400" fill="none" aria-hidden="true">
+      <path d="M0 300C100 200 200 340 300 240S440 80 500 110" stroke="currentColor" stroke-width="2" />
+      <path d="M0 340C110 240 210 380 310 280S450 120 500 150" stroke="currentColor" stroke-width="1.5" />
+      <path d="M0 260C90 160 190 300 290 200S430 40 500 70" stroke="currentColor" stroke-width="1" />
+    </svg>
+    <div class="relative grid items-center gap-8 lg:grid-cols-[1.4fr_1fr]">
+      <div>
+        <h2 class="text-3xl font-bold tracking-tight text-balance sm:text-4xl">Не сте сигурни кой модел е подходящ?</h2>
+        <p class="mt-4 max-w-xl text-lg text-ink-300">
+          Разкажете ни за помещението и ще ви предложим най-доброто решение – с ясна цена за техника и монтаж.
+        </p>
+      </div>
+      <div class="flex flex-col gap-3 sm:flex-row lg:justify-end">
+        <a href="/kontakti#zapitvane" class="inline-flex items-center justify-center gap-2 rounded-full bg-brand-600 px-6 py-3.5 font-semibold hover:bg-brand-500">
+          Поискай оферта <Icon name="arrow" class="size-4" />
+        </a>
+        <a href={telHref(site.phones[0])} class="inline-flex items-center justify-center gap-2 rounded-full border border-white/20 px-6 py-3.5 font-semibold hover:bg-white/10">
+          <Icon name="phone" class="size-4" /> {site.phones[0]}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

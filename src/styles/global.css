@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "@fontsource-variable/onest";
+
+@theme {
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+
+  /* Бранд: червено и зелено от логото, дълбоко синьо за текст */
+  --color-ink-950: #0b1620;
+  --color-ink-900: #11212e;
+  --color-ink-800: #1c3142;
+  --color-ink-700: #2e4659;
+  --color-ink-600: #4a6175;
+  --color-ink-500: #6b7f91;
+  --color-ink-300: #b4c1cc;
+  --color-ink-200: #d6dee5;
+  --color-ink-100: #e9eef2;
+  --color-ink-50: #f4f7f9;
+
+  --color-brand-700: #b30f15;
+  --color-brand-600: #d4151c;
+  --color-brand-500: #e8262d;
+  --color-brand-50: #fdeeee;
+
+  --color-leaf-700: #067a2c;
+  --color-leaf-600: #0a9a3a;
+  --color-leaf-50: #e8f7ee;
+
+  --color-frost-600: #1f78b4;
+  --color-frost-200: #cfe6f5;
+  --color-frost-100: #e6f2fa;
+  --color-frost-50: #f2f8fc;
+
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth bg-white text-ink-900 antialiased;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-600;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+@utility prose-bg {
+  @apply text-ink-700 leading-relaxed [&_ul]:mt-3 [&_ul]:space-y-2 [&_ul]:pl-0 [&_li]:relative [&_li]:pl-6 [&_li]:before:absolute [&_li]:before:left-0 [&_li]:before:top-[0.6em] [&_li]:before:size-2 [&_li]:before:rounded-full [&_li]:before:bg-leaf-600 [&_p+p]:mt-3 [&_p+ul]:mt-3 [&_ul+p]:mt-4;
+}
