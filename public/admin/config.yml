@@ -4,8 +4,8 @@ backend:
   name: github
   repo: AleksandarGeorgievGeorgiev/bio-home
   branch: dev
-  # След deploy на OAuth worker-а (https://github.com/sveltia/sveltia-cms-auth) попълнете адреса му:
-  # base_url: https://sveltia-cms-auth.<account>.workers.dev
+  # Вход за редакторите през GitHub App (https://github.com/sveltia/sveltia-cms-auth)
+  base_url: https://sveltia-cms-auth.bulsoft24.workers.dev
   commit_messages:
     create: "Добавяне на {{collection}} „{{slug}}“"
     update: "Редакция на {{collection}} „{{slug}}“"
