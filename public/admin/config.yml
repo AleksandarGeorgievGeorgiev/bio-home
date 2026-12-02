@@ -3,7 +3,7 @@
 backend:
   name: github
   repo: AleksandarGeorgievGeorgiev/bio-home
-  branch: main
+  branch: dev
   # След deploy на OAuth worker-а (https://github.com/sveltia/sveltia-cms-auth) попълнете адреса му:
   # base_url: https://sveltia-cms-auth.<account>.workers.dev
   commit_messages:
