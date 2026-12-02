@@ -4,7 +4,7 @@ import Base from "../../layouts/Base.astro";
 import PageHeader from "../../components/PageHeader.astro";
 import BrandFilter from "../../components/BrandFilter.astro";
 import CatalogGrid from "../../components/CatalogGrid.astro";
-import CtaBand from "../../components/CtaBand.astro";
+import ContactBand from "../../components/ContactBand.astro";
 import { getProducts, getBrands } from "../../lib/catalog";
 
 export const getStaticPaths = (async () => {
@@ -28,5 +28,5 @@ const title = `Климатици ${brand.data.name}`;
   <section class="container-page mt-10">
     <CatalogGrid products={products} />
   </section>
-  <CtaBand />
+  <ContactBand />
 </Base>

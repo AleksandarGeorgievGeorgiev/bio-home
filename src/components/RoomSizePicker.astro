@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import { getProducts, getBrandMap } from "../lib/catalog";
+import { formatPrice } from "../lib/format";
+
+/** Ориентировъчна мощност според площта на стаята (нормална изолация). */
+const tiers = [
+  { id: "do-20", label: "до 20 м²", btu: "9 000 BTU" },
+  { id: "20-30", label: "20–30 м²", btu: "12 000 BTU" },
+  { id: "30-45", label: "30–45 м²", btu: "18 000 BTU" },
+  { id: "45-60", label: "45–60 м²", btu: "24 000 BTU" },
+];
+const initial = 1;
+
+const products = await getProducts((p) => p.data.category === "klimatik");
+const brands = await getBrandMap();
+const options = tiers.map((tier) =>
+  products
+    .flatMap((p) =>
+      p.data.variants
+        .filter((v) => v.capacity === tier.btu && typeof v.price === "number")
+        .map((v) => ({ product: p, variant: v, brand: brands.get(p.data.brand.id)?.data.name ?? "" })),
+    )
+    // Първо моделите с включен монтаж (крайна цена), после по цена
+    .sort(
+      (a, b) =>
+        Number(b.product.data.installationIncluded) - Number(a.product.data.installationIncluded) ||
+        a.variant.price! - b.variant.price!,
+    )
+    .slice(0, 3),
+);
+---
+
+<section class="bg-frost-100" aria-labelledby="room-size-title">
+  <div class="container-page py-12 lg:py-16">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 id="room-size-title" class="text-3xl font-bold tracking-tight text-ink-950">Колко голяма е стаята?</h2>
+        <p class="mt-2 text-ink-600">Изберете площта и ще видите подходящите модели с крайна цена.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" role="group" aria-label="Площ на стаята" data-room-tabs>
+        {
+          tiers.map((t, i) => (
+            <button
+              type="button"
+              data-tier={t.id}
+              aria-pressed={i === initial ? "true" : "false"}
+              class="min-h-11 rounded-full border border-frost-400/50 bg-white px-4 text-[15px] font-medium text-ink-900 transition hover:border-river-900 aria-pressed:border-river-900 aria-pressed:bg-river-900 aria-pressed:text-white"
+            >
+              {t.label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    {
+      tiers.map((t, i) => (
+        <div data-panel={t.id} hidden={i !== initial} class="mt-8">
+          <p class="text-sm font-semibold text-frost-600">
+            Препоръчителна мощност: <span class="text-2xl font-bold text-river-900">{t.btu}</span>
+          </p>
+          <ul class="mt-4 divide-y divide-ink-100 overflow-hidden rounded-[var(--radius-card)] bg-white">
+            {options[i].map(({ product, variant, brand }) => (
+              <li>
+                <a href={`/produkti/${product.id}`} class="grid grid-cols-[72px_minmax(0,1fr)_auto] items-center gap-4 px-4 py-3 hover:bg-frost-50 sm:grid-cols-[96px_minmax(0,1fr)_auto]">
+                  {product.data.image ? (
+                    <Image src={product.data.image} alt="" widths={[96, 192]} sizes="96px" class="h-14 w-full object-contain sm:h-16" />
+                  ) : (
+                    <span />
+                  )}
+                  <span>
+                    <span class="block font-semibold text-ink-950">
+                      {brand} {variant.name}
+                    </span>
+                    <span class="block text-sm text-ink-600">
+                      {product.data.type}
+                      {product.data.warrantyYears && ` · ${product.data.warrantyYears} г. гаранция`}
+                    </span>
+                  </span>
+                  <span class="text-right">
+                    <span class="block whitespace-nowrap text-xl font-bold text-ink-950">{formatPrice(variant.price)}</span>
+                    <span class:list={["block text-sm", product.data.installationIncluded ? "text-leaf-700" : "text-ink-600"]}>
+                      {product.data.installationIncluded ? "с монтаж" : (variant.note ?? "без монтаж")}
+                    </span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+    <p class="mt-4 text-sm text-ink-600">
+      Ориентировъчно за стая с нормална изолация и височина до 2,7 м. Точната мощност уточняваме при оглед.
+    </p>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-room-tabs] button");
+  tabs.forEach((tab) =>
+    tab.addEventListener("click", () => {
+      tabs.forEach((t) => t.setAttribute("aria-pressed", String(t === tab)));
+      document.querySelectorAll<HTMLElement>("[data-panel]").forEach((panel) => {
+        panel.hidden = panel.dataset.panel !== tab.dataset.tier;
+      });
+    }),
+  );
+</script>

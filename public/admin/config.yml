@@ -150,6 +150,7 @@ collections:
               - { name: days, label: Дни, widget: string }
               - { name: time, label: Часове, widget: string }
           - { name: serviceArea, label: Район на обслужване, widget: string }
+          - { name: serviceTowns, label: Населени места (първото е седалището), widget: list, field: { name: town, label: Населено място, widget: string } }
           - name: partners
             label: Партньори
             widget: list

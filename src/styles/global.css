@@ -1,20 +1,32 @@
 @import "tailwindcss";
-@import "@fontsource-variable/onest";
+@import "@fontsource-variable/rubik";
 
 @theme {
-  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
 
-  /* Бранд: червено и зелено от логото, дълбоко синьо за текст */
-  --color-ink-950: #0b1620;
-  --color-ink-900: #11212e;
-  --color-ink-800: #1c3142;
-  --color-ink-700: #2e4659;
-  --color-ink-600: #4a6175;
-  --color-ink-500: #6b7f91;
-  --color-ink-300: #b4c1cc;
-  --color-ink-200: #d6dee5;
-  --color-ink-100: #e9eef2;
+  /* Видин: нощният Дунав, червено и зелено от логото, топла светлина от прозорците на Баба Вида */
+  --color-ink-950: #0b1d2a;
+  --color-ink-900: #142838;
+  --color-ink-800: #1f3646;
+  --color-ink-700: #33495a;
+  --color-ink-600: #4d6273;
+  --color-ink-500: #6b7d8c;
+  --color-ink-300: #b3c0ca;
+  --color-ink-200: #d5dde3;
+  --color-ink-100: #e8edf1;
   --color-ink-50: #f4f7f9;
+
+  --color-river-950: #0b2c40;
+  --color-river-900: #103d57;
+  --color-river-800: #164c6c;
+  --color-river-700: #1d5677;
+  --color-river-300: #7fb3d1;
+  --color-river-200: #cfe2ee;
+
+  --color-frost-600: #3d7fb0;
+  --color-frost-400: #5b9fd0;
+  --color-frost-100: #e9f4fb;
+  --color-frost-50: #f4f9fd;
 
   --color-brand-700: #b30f15;
   --color-brand-600: #d4151c;
@@ -22,15 +34,12 @@
   --color-brand-50: #fdeeee;
 
   --color-leaf-700: #067a2c;
-  --color-leaf-600: #0a9a3a;
-  --color-leaf-50: #e8f7ee;
+  --color-leaf-600: #0a8f37;
+  --color-leaf-50: #e8f3ec;
 
-  --color-frost-600: #1f78b4;
-  --color-frost-200: #cfe6f5;
-  --color-frost-100: #e6f2fa;
-  --color-frost-50: #f2f8fc;
+  --color-lamp: #f2d36b;
 
-  --radius-card: 1.25rem;
+  --radius-card: 0.5rem;
 }
 
 @layer base {

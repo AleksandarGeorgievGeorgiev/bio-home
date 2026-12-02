@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import CatalogGrid from "../components/CatalogGrid.astro";
-import CtaBand from "../components/CtaBand.astro";
+import ContactBand from "../components/ContactBand.astro";
 import { getProducts, getBrands } from "../lib/catalog";
 
 const products = await getProducts((p) => p.data.category === "termopompa");
@@ -18,7 +18,7 @@ const groups = (await getBrands())
     lead="Ефективно отопление, охлаждане и битова гореща вода. Всяка система се оразмерява след оглед – свържете се с нас за точна оферта."
   >
     <nav aria-label="Марки" class="mt-8 flex flex-wrap gap-2">
-      {groups.map((g) => <a href={`#${g.brand.id}`} class="rounded-full bg-white px-4 py-2 text-sm font-medium text-ink-700 ring-1 ring-ink-200 hover:ring-ink-300">{g.brand.data.name}</a>)}
+      {groups.map((g) => <a href={`#${g.brand.id}`} class="inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-medium text-white ring-1 ring-white/30 hover:bg-white/10">{g.brand.data.name}</a>)}
     </nav>
   </PageHeader>
   {
@@ -32,5 +32,5 @@ const groups = (await getBrands())
       </section>
     ))
   }
-  <CtaBand />
+  <ContactBand />
 </Base>

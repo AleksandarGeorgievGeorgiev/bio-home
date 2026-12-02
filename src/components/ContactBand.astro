@@ -1,0 +1,24 @@
+---
+import Icon from "./Icon.astro";
+import site from "../data/site.json";
+import { telHref } from "../lib/format";
+---
+
+<section class="mt-20 bg-leaf-50" aria-label="Контакти">
+  <div class="container-page flex flex-col gap-6 py-10 lg:flex-row lg:items-center lg:justify-between">
+    <div>
+      <h2 class="text-2xl font-bold tracking-tight text-ink-950">Не сте сигурни кой модел е подходящ?</h2>
+      <p class="mt-1 text-ink-700">Обадете се или ни пишете – ще ви предложим решение с ясна крайна цена.</p>
+    </div>
+    <div class="flex flex-col gap-x-8 gap-y-3 sm:flex-row sm:items-center">
+      <a href={telHref(site.phones[0])} class="inline-flex items-center gap-3 text-2xl font-bold whitespace-nowrap text-ink-950 hover:text-brand-600">
+        <Icon name="phone" class="size-6 text-leaf-700" />
+        {site.phones[0].replace("+359 ", "0")}
+      </a>
+      <div class="text-sm text-ink-700">
+        {site.hours.map((h) => <p>{h.days}, {h.time}</p>)}
+        <a href="/kontakti#zapitvane" class="font-semibold text-river-900 underline underline-offset-4 hover:text-brand-600">или изпратете запитване</a>
+      </div>
+    </div>
+  </div>
+</section>

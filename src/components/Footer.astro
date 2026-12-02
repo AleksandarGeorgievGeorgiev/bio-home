@@ -7,10 +7,10 @@ import { telHref } from "../lib/format";
 const year = new Date().getFullYear();
 ---
 
-<footer class="mt-24 bg-ink-950 text-ink-300">
+<footer class="bg-river-950 text-river-200">
   <div class="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
     <div class="lg:col-span-1">
-      <div class="inline-block rounded-2xl bg-white p-3">
+      <div class="inline-block rounded-md bg-white px-3 py-2">
         <Logo class="h-10 w-auto" />
       </div>
       <p class="mt-5 max-w-xs text-sm leading-relaxed">{site.description}</p>
@@ -67,8 +67,8 @@ const year = new Date().getFullYear();
     </div>
   </div>
   <div class="border-t border-white/10">
-    <div class="container-page flex flex-col gap-2 py-6 text-xs text-ink-500 sm:flex-row sm:justify-between">
-      <p>© {year} {site.legalName}. Всички права запазени.</p>
+    <div class="container-page flex flex-col gap-2 py-6 text-xs text-river-300 sm:flex-row sm:justify-between">
+      <p>© {year} {site.legalName}. Всички права запазени. <a href="/poveritelnost" class="underline hover:text-white">Поверителност</a></p>
       <p>Всички цени са в евро.</p>
     </div>
   </div>
