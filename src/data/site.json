@@ -1,0 +1,22 @@
+{
+  "name": "Био Хоум Инжинеринг",
+  "legalName": "Био-Хоум-Инжинеринг ООД",
+  "tagline": "Климатици, термопомпи и професионален монтаж във Видин",
+  "description": "Продажба, доставка, монтаж и профилактика на климатици и термопомпи Gree, Crystal, Williams и Atlantic във Видин и региона.",
+  "phones": ["+359 888 765 249", "+359 888 515 069"],
+  "email": "",
+  "address": {
+    "street": "ул. „Цар Александър II“ 3, ет. 3, стая 40",
+    "city": "Видин",
+    "postalCode": "3700",
+    "lat": 43.985113,
+    "lng": 22.877403
+  },
+  "hours": [{ "days": "Понеделник – Петък", "time": "08:30 – 17:00" }],
+  "serviceArea": "Видин и областта",
+  "partners": [
+    { "name": "Gree България", "url": "https://gree-bulgaria.com/" },
+    { "name": "BGR Group", "url": "https://bgr.bg/" },
+    { "name": "Bulclima", "url": "https://bulclima.com/" }
+  ]
+}

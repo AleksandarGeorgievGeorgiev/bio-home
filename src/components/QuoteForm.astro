@@ -1,0 +1,154 @@
+---
+import Icon from "./Icon.astro";
+import site from "../data/site.json";
+import { telHref } from "../lib/format";
+import { getProducts } from "../lib/catalog";
+import { interests } from "../lib/quote";
+
+const products = await getProducts();
+// Cloudflare Turnstile – в разработка се ползва официалният тестов ключ (винаги минава).
+const turnstileSiteKey =
+  import.meta.env.PUBLIC_TURNSTILE_SITE_KEY || (import.meta.env.DEV ? "1x00000000000000000000AA" : "");
+const field =
+  "mt-1.5 block w-full rounded-xl border border-ink-200 bg-white px-4 py-3 text-ink-900 placeholder:text-ink-300 focus:border-ink-700 focus:outline-none focus:ring-4 focus:ring-ink-100 aria-[invalid=true]:border-brand-500";
+const label = "text-sm font-medium text-ink-800";
+---
+
+<form
+  method="post"
+  action="/api/quote"
+  class="grid gap-5 sm:grid-cols-2"
+  data-quote-form
+  novalidate
+>
+  <div>
+    <label for="q-name" class={label}>Име <span class="text-brand-600">*</span></label>
+    <input id="q-name" name="name" required autocomplete="name" class={field} />
+  </div>
+  <div>
+    <label for="q-phone" class={label}>Телефон <span class="text-brand-600">*</span></label>
+    <input id="q-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="08XX XXX XXX" class={field} />
+  </div>
+  <div>
+    <label for="q-email" class={label}>Имейл</label>
+    <input id="q-email" name="email" type="email" autocomplete="email" class={field} />
+  </div>
+  <div>
+    <label for="q-city" class={label}>Населено място</label>
+    <input id="q-city" name="city" autocomplete="address-level2" placeholder="Видин" class={field} />
+  </div>
+  <div>
+    <label for="q-interest" class={label}>Интересувам се от</label>
+    <select id="q-interest" name="interest" class={field}>
+      {interests.map((i) => <option>{i}</option>)}
+    </select>
+  </div>
+  <div>
+    <label for="q-product" class={label}>Продукт</label>
+    <select id="q-product" name="product" class={field}>
+      <option value="">Не съм решил/а</option>
+      {products.map((p) => <option value={p.id}>{p.data.title}</option>)}
+    </select>
+  </div>
+  <div class="sm:col-span-2">
+    <label for="q-message" class={label}>Съобщение</label>
+    <textarea id="q-message" name="message" rows="4" placeholder="Напр. площ на помещението, брой стаи, удобно време за оглед…" class={field}></textarea>
+  </div>
+  <!-- Капан за ботове – полето е скрито за хората -->
+  <div class="hidden" aria-hidden="true">
+    <label>Не попълвайте <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  {
+    turnstileSiteKey && (
+      <div class="sm:col-span-2">
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language="bg" data-size="flexible" />
+        <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />
+      </div>
+    )
+  }
+  <label class="flex items-start gap-3 text-sm text-ink-600 sm:col-span-2">
+    <input type="checkbox" name="consent" required class="mt-0.5 size-4 rounded border-ink-300 accent-brand-600" />
+    <span>Съгласен/на съм данните ми да бъдат използвани единствено за отговор на запитването. <span class="text-brand-600">*</span></span>
+  </label>
+
+  <div class="flex flex-col gap-4 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+    <button
+      type="submit"
+      class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60"
+    >
+      Изпрати запитване
+      <Icon name="arrow" class="size-4" />
+    </button>
+    <p class="text-sm text-ink-500">
+      или се обадете на <a class="font-semibold text-ink-900 hover:text-brand-600" href={telHref(site.phones[0])}>{site.phones[0]}</a>
+    </p>
+  </div>
+
+  <p role="status" aria-live="polite" class="hidden rounded-xl px-4 py-3 text-sm sm:col-span-2" data-form-status></p>
+</form>
+
+<script>
+  type Turnstile = { reset: () => void };
+  const form = document.querySelector<HTMLFormElement>("[data-quote-form]");
+  const status = form?.querySelector<HTMLElement>("[data-form-status]");
+  const params = new URLSearchParams(location.search);
+
+  // Попълва продукта, ако идваме от продуктова страница (?produkt=gree-amber)
+  const preset = params.get("produkt");
+  const productSelect = form?.querySelector<HTMLSelectElement>("#q-product");
+  if (preset && productSelect?.querySelector(`option[value="${CSS.escape(preset)}"]`)) {
+    productSelect.value = preset;
+  }
+
+  const messages = {
+    ok: "Благодарим ви! Получихме запитването и ще се свържем с вас до един работен ден.",
+    error: "Запитването не можа да бъде изпратено. Моля, опитайте отново или ни се обадете по телефона.",
+  };
+
+  function show(kind: "ok" | "error", text: string) {
+    if (!status) return;
+    status.textContent = text;
+    status.className = `rounded-xl px-4 py-3 text-sm sm:col-span-2 ${
+      kind === "ok" ? "bg-leaf-50 text-leaf-700" : "bg-brand-50 text-brand-700"
+    }`;
+  }
+
+  function markInvalid(fields: Record<string, string> = {}) {
+    form?.querySelectorAll<HTMLElement>("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
+    for (const name of Object.keys(fields)) {
+      form?.querySelector<HTMLElement>(`[name="${CSS.escape(name)}"]`)?.setAttribute("aria-invalid", "true");
+    }
+  }
+
+  // Резултат при изпращане без JavaScript (сървърът пренасочва обратно)
+  if (params.has("izprateno")) show("ok", messages.ok);
+  if (params.has("greshka")) show("error", messages.error);
+
+  form?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]");
+    if (button) button.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" },
+      });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; error?: string; fields?: Record<string, string> };
+      markInvalid(data.fields);
+      if (!res.ok || !data.ok) {
+        const details = data.fields ? Object.values(data.fields).join(" ") : "";
+        show("error", [data.error ?? messages.error, details].filter(Boolean).join(" "));
+        return;
+      }
+      form.reset();
+      show("ok", messages.ok);
+    } catch {
+      show("error", messages.error);
+    } finally {
+      (window as unknown as { turnstile?: Turnstile }).turnstile?.reset();
+      if (button) button.disabled = false;
+    }
+  });
+</script>

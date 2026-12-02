@@ -1,0 +1,28 @@
+---
+import type { Brand } from "../lib/catalog";
+
+interface Props {
+  base: string;
+  brands: Brand[];
+  active?: string;
+}
+const { base, brands, active } = Astro.props;
+const chip = "rounded-full px-4 py-2 text-sm font-medium transition";
+---
+
+<nav aria-label="Филтър по марка" class="mt-8 flex flex-wrap gap-2">
+  <a href={base} class:list={[chip, !active ? "bg-ink-950 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:ring-ink-300"]} aria-current={!active ? "page" : undefined}>
+    Всички
+  </a>
+  {
+    brands.map((b) => (
+      <a
+        href={`${base}/${b.id}`}
+        class:list={[chip, active === b.id ? "bg-ink-950 text-white" : "bg-white text-ink-700 ring-1 ring-ink-200 hover:ring-ink-300"]}
+        aria-current={active === b.id ? "page" : undefined}
+      >
+        {b.data.name}
+      </a>
+    ))
+  }
+</nav>
