@@ -1,0 +1,57 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import Icon from "../components/Icon.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { formatPrice } from "../lib/format";
+
+const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (await render(s)).Content })));
+---
+
+<Base title="Услуги" description="Доставка, монтаж, годишна профилактика и сервиз на климатици и термопомпи във Видин и областта.">
+  <PageHeader
+    eyebrow="Услуги"
+    title="Доставка, монтаж и грижа за вашата система"
+    lead="От избора на модел до годишната профилактика – поемаме всичко, за да работи климатикът или термопомпата ви безупречно."
+  >
+    <nav aria-label="Услуги" class="mt-8 flex flex-wrap gap-2">
+      {services.map((s) => <a href={`#${s.id}`} class="rounded-full bg-white px-4 py-2 text-sm font-medium text-ink-700 ring-1 ring-ink-200 hover:ring-ink-300">{s.data.title}</a>)}
+    </nav>
+  </PageHeader>
+
+  <div class="container-page mt-10 space-y-6">
+    {
+      rendered.map(({ s, Content }) => (
+        <section id={s.id} class="grid scroll-mt-28 gap-8 rounded-[2rem] border border-ink-100 p-6 sm:p-10 lg:grid-cols-[1fr_1.2fr]">
+          <div>
+            <span class="flex size-12 items-center justify-center rounded-2xl bg-ink-50 text-brand-600">
+              <Icon name={s.data.icon} class="size-6" />
+            </span>
+            <h2 class="mt-5 text-2xl font-bold tracking-tight text-ink-950">{s.data.title}</h2>
+            <p class="mt-3 text-ink-600">{s.data.summary}</p>
+            {s.data.prices.length > 0 && (
+              <dl class="mt-6 divide-y divide-ink-100 rounded-2xl bg-ink-50 px-5">
+                {s.data.prices.map((p) => (
+                  <div class="flex items-baseline justify-between gap-4 py-3.5">
+                    <dt class="text-sm text-ink-700">
+                      {p.label}
+                      {p.note && <span class="block text-xs text-ink-500">{p.note}</span>}
+                    </dt>
+                    <dd class="shrink-0 font-semibold text-ink-950">{p.note ? "+ " : ""}{formatPrice(p.price)}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+          <div class="prose-bg">
+            <Content />
+          </div>
+        </section>
+      ))
+    }
+  </div>
+
+  <CtaBand />
+</Base>

@@ -1,35 +1,46 @@
-# bio-home
+# Био Хоум Инжинеринг – уебсайт
 
-This template should help get you started developing with Vue 3 in Vite.
+Статичен сайт на [Astro](https://astro.build) + Tailwind CSS 4. Съдържанието е в Markdown/JSON файлове в репото и се редактира от клиента през [Sveltia CMS](https://github.com/sveltia/sveltia-cms) на адрес `/admin`.
 
-## Recommended IDE Setup
+## Разработка
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur) + [TypeScript Vue Plugin (Volar)](https://marketplace.visualstudio.com/items?itemName=Vue.vscode-typescript-vue-plugin).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vitejs.dev/config/).
-
-## Project Setup
+Изисква Node.js ≥ 22.23 (`nvm use`).
 
 ```sh
 npm install
+npm run dev      # http://localhost:4321
+npm run build    # проверка на типовете + build в dist/
 ```
 
-### Compile and Hot-Reload for Development
+Сайтът е на https://biohomebg.com (може да се смени с `SITE_URL` при build).
 
-```sh
-npm run dev
-```
+## Съдържание
 
-### Compile and Minify for Production
+| Какво | Къде |
+| --- | --- |
+| Продукти (серии с варианти и цени в €) | `src/content/products/*.md` |
+| Марки | `src/content/brands/*.json` |
+| Услуги | `src/content/services/*.md` |
+| Фирмени данни, телефони, адрес, работно време | `src/data/site.json` |
+| Снимки на продукти | `src/assets/products/` |
 
-```sh
-npm run build
-```
+Схемата е в `src/content.config.ts`, а полетата за CMS-а – в `public/admin/config.yml`.
 
-### Lint with [ESLint](https://eslint.org/)
+## Форма за запитване
 
-```sh
-npm run lint
-```
+Всички страници са статични; само `POST /api/quote` (`src/pages/api/quote.ts`) работи като Cloudflare Worker. Запитването се валидира, проверява се с Cloudflare Turnstile и се изпраща по имейл чрез Email Routing (`send_email` binding в `wrangler.jsonc`).
+
+Локално: `cp .dev.vars.example .dev.vars`. Имейлите не се изпращат реално – записват се в `.wrangler/tmp/email/` и се виждат в лога на `npm run dev`.
+
+### Настройка в Cloudflare (еднократно)
+
+1. Домейнът да е в Cloudflare и да е включен **Email Routing**; адресът на получателя да е потвърден (Destination address).
+2. Turnstile → нов widget за домейна → `PUBLIC_TURNSTILE_SITE_KEY` (build променлива) и `TURNSTILE_SECRET` (`npx wrangler secret put TURNSTILE_SECRET`).
+3. Променливи на Worker-а: `QUOTE_FROM` (адрес от домейна) и `QUOTE_TO` (потвърденият получател).
+4. `npm run deploy` или Workers Builds, свързан с GitHub репото.
+
+След промяна в `wrangler.jsonc`: `npm run cf-typegen`.
+
+## Стари адреси
+
+`public/_redirects` пренасочва (301) адресите от предишната Vue версия към новите.

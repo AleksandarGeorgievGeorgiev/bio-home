@@ -1,0 +1,158 @@
+# Sveltia CMS – редактиране на съдържанието през браузъра (/admin).
+# Промените се записват като commit-и в GitHub и сайтът се публикува автоматично.
+backend:
+  name: github
+  repo: AleksandarGeorgievGeorgiev/bio-home
+  branch: main
+  # След deploy на OAuth worker-а (https://github.com/sveltia/sveltia-cms-auth) попълнете адреса му:
+  # base_url: https://sveltia-cms-auth.<account>.workers.dev
+  commit_messages:
+    create: "Добавяне на {{collection}} „{{slug}}“"
+    update: "Редакция на {{collection}} „{{slug}}“"
+    delete: "Изтриване на {{collection}} „{{slug}}“"
+
+media_folder: /src/assets/uploads
+public_folder: /src/assets/uploads
+
+slug:
+  encoding: ascii
+  clean_accents: true
+
+collections:
+  - name: products
+    label: Продукти
+    label_singular: Продукт
+    folder: src/content/products
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    summary: "{{title}} · {{category}}"
+    sortable_fields: [title, order, category]
+    media_folder: /src/assets/products
+    public_folder: ../../assets/products
+    fields:
+      - { name: title, label: Име, widget: string }
+      - name: brand
+        label: Марка
+        widget: relation
+        collection: brands
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+      - name: category
+        label: Категория
+        widget: select
+        options:
+          - { label: Климатик, value: klimatik }
+          - { label: Термопомпа, value: termopompa }
+      - { name: type, label: "Тип (напр. Стенен, Конзолен, Моноблок)", widget: string, required: false }
+      - { name: summary, label: Кратко описание, widget: text, hint: "Показва се в картата на продукта (1–2 изречения)." }
+      - { name: image, label: Снимка, widget: image, required: false, hint: "За най-добър резултат – продукт на бял фон, поне 800×800 px." }
+      - { name: features, label: Предимства, widget: list, field: { name: feature, label: Предимство, widget: string }, required: false }
+      - { name: energyClassCooling, label: Енергиен клас – охлаждане, widget: string, required: false }
+      - { name: energyClassHeating, label: Енергиен клас – отопление, widget: string, required: false }
+      - { name: warrantyYears, label: Гаранция (години), widget: number, value_type: int, required: false }
+      - { name: installationIncluded, label: Монтажът е включен в цената, widget: boolean, default: false }
+      - name: variants
+        label: Варианти и цени
+        label_singular: Вариант
+        widget: list
+        summary: "{{fields.name}} – {{fields.price}} €"
+        fields:
+          - { name: name, label: Име на варианта, widget: string }
+          - { name: capacity, label: "Мощност (напр. 9 000 BTU или 11 kW)", widget: string, required: false }
+          - { name: model, label: Модел / код, widget: string, required: false }
+          - { name: price, label: Цена в евро, widget: number, value_type: float, required: false, hint: "Оставете празно за „По запитване“." }
+          - { name: note, label: Бележка, widget: string, required: false }
+      - { name: featured, label: Показвай в „Популярен избор“, widget: boolean, default: false }
+      - { name: order, label: Подредба, widget: number, value_type: int, default: 100, hint: "По-малко число = по-напред." }
+      - { name: draft, label: Скрий от сайта (чернова), widget: boolean, default: false }
+      - { name: body, label: Подробно описание, widget: markdown, required: false }
+
+  - name: services
+    label: Услуги
+    label_singular: Услуга
+    folder: src/content/services
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: title
+    fields:
+      - { name: title, label: Заглавие, widget: string }
+      - { name: summary, label: Кратко описание, widget: text }
+      - name: icon
+        label: Иконка
+        widget: select
+        options:
+          - { label: Камион, value: truck }
+          - { label: Гаечен ключ, value: wrench }
+          - { label: Почистване, value: sparkles }
+          - { label: Щит (гаранция), value: shield }
+          - { label: Пламък (отопление), value: flame }
+          - { label: Снежинка (охлаждане), value: snowflake }
+      - name: prices
+        label: Цени
+        label_singular: Цена
+        widget: list
+        required: false
+        fields:
+          - { name: label, label: Описание, widget: string }
+          - { name: price, label: Цена в евро, widget: number, value_type: float, required: false }
+          - { name: note, label: Бележка, widget: string, required: false }
+      - { name: order, label: Подредба, widget: number, value_type: int, default: 100 }
+      - { name: body, label: Съдържание, widget: markdown }
+
+  - name: brands
+    label: Марки
+    label_singular: Марка
+    folder: src/content/brands
+    extension: json
+    format: json
+    create: true
+    slug: "{{slug}}"
+    identifier_field: name
+    fields:
+      - { name: name, label: Име, widget: string }
+      - { name: tagline, label: Кратко описание, widget: string, required: false }
+      - { name: website, label: Уебсайт, widget: string, required: false }
+      - { name: order, label: Подредба, widget: number, value_type: int, default: 100 }
+
+  - name: settings
+    label: Настройки
+    files:
+      - name: site
+        label: Фирмени данни и контакти
+        file: src/data/site.json
+        format: json
+        fields:
+          - { name: name, label: Име на сайта, widget: string }
+          - { name: legalName, label: Юридическо име, widget: string }
+          - { name: tagline, label: Слоган, widget: string }
+          - { name: description, label: Описание (SEO), widget: text }
+          - { name: phones, label: Телефони, widget: list, field: { name: phone, label: Телефон, widget: string } }
+          - { name: email, label: Имейл, widget: string, required: false }
+          - name: address
+            label: Адрес
+            widget: object
+            fields:
+              - { name: street, label: Улица, widget: string }
+              - { name: city, label: Град, widget: string }
+              - { name: postalCode, label: Пощенски код, widget: string }
+              - { name: lat, label: Географска ширина, widget: number, value_type: float }
+              - { name: lng, label: Географска дължина, widget: number, value_type: float }
+          - name: hours
+            label: Работно време
+            widget: list
+            fields:
+              - { name: days, label: Дни, widget: string }
+              - { name: time, label: Часове, widget: string }
+          - { name: serviceArea, label: Район на обслужване, widget: string }
+          - name: partners
+            label: Партньори
+            widget: list
+            fields:
+              - { name: name, label: Име, widget: string }
+              - { name: url, label: Уебсайт, widget: string }

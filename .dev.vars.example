@@ -1,0 +1,5 @@
+# Копирайте като .dev.vars за локална разработка (файлът не се commit-ва).
+QUOTE_FROM=sait@example.com
+QUOTE_TO=office@example.com
+# Тестов ключ на Cloudflare Turnstile – винаги минава успешно
+TURNSTILE_SECRET=1x0000000000000000000000000000000AA

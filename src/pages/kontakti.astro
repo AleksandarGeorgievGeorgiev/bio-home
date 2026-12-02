@@ -1,0 +1,71 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import QuoteForm from "../components/QuoteForm.astro";
+import Icon from "../components/Icon.astro";
+import site from "../data/site.json";
+import { telHref } from "../lib/format";
+
+const { lat, lng } = site.address;
+const d = 0.004;
+const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - d}%2C${lat - d / 2}%2C${lng + d}%2C${lat + d / 2}&layer=mapnik&marker=${lat}%2C${lng}`;
+const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/${lat}/${lng}`;
+---
+
+<Base title="Контакти и запитване" description={`Свържете се с ${site.name} – ${site.address.street}, ${site.address.city}. Тел. ${site.phones.join(", ")}.`}>
+  <PageHeader eyebrow="Контакти" title="Свържете се с нас" lead="Изпратете запитване и ще ви върнем оферта с ясна цена за техника и монтаж. Предпочитате разговор? Обадете ни се." />
+
+  <section class="container-page mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+    <div id="zapitvane" class="scroll-mt-28 rounded-[2rem] border border-ink-100 p-6 sm:p-10">
+      <h2 class="text-2xl font-bold tracking-tight text-ink-950">Запитване за оферта</h2>
+      <p class="mt-2 mb-8 text-ink-600">Полетата със <span class="text-brand-600">*</span> са задължителни.</p>
+      <QuoteForm />
+    </div>
+
+    <aside class="space-y-6">
+      <div class="rounded-[2rem] bg-ink-950 p-8 text-ink-300">
+        <h2 class="text-lg font-semibold text-white">Офис Видин</h2>
+        <ul class="mt-5 space-y-4">
+          <li class="flex gap-3">
+            <Icon name="pin" class="mt-0.5 size-5 shrink-0 text-white" />
+            <span>{site.address.street}<br />{site.address.postalCode} гр. {site.address.city}</span>
+          </li>
+          {site.phones.map((p) => (
+            <li class="flex gap-3">
+              <Icon name="phone" class="mt-0.5 size-5 shrink-0 text-white" />
+              <a href={telHref(p)} class="font-semibold text-white hover:underline">{p}</a>
+            </li>
+          ))}
+          {site.email && (
+            <li class="flex gap-3">
+              <Icon name="mail" class="mt-0.5 size-5 shrink-0 text-white" />
+              <a href={`mailto:${site.email}`} class="text-white hover:underline">{site.email}</a>
+            </li>
+          )}
+          {site.hours.map((h) => (
+            <li class="flex gap-3">
+              <Icon name="clock" class="mt-0.5 size-5 shrink-0 text-white" />
+              <span>{h.days}: <span class="text-white">{h.time}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="overflow-hidden rounded-[2rem] border border-ink-100">
+        <iframe title={`Карта – ${site.address.street}, ${site.address.city}`} src={mapSrc} class="h-72 w-full" loading="lazy"></iframe>
+        <a href={mapLink} target="_blank" rel="noopener" class="flex items-center justify-between px-5 py-3 text-sm font-medium text-ink-700 hover:text-brand-600">
+          Отвори голяма карта <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+
+      <div class="rounded-[2rem] border border-ink-100 p-8">
+        <h2 class="text-lg font-semibold text-ink-950">Партньори</h2>
+        <ul class="mt-4 space-y-2">
+          {site.partners.map((p) => (
+            <li><a href={p.url} target="_blank" rel="noopener" class="text-ink-700 hover:text-brand-600">{p.name} ↗</a></li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </section>
+</Base>
