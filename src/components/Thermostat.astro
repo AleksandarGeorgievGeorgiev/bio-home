@@ -1,0 +1,46 @@
+---
+/**
+ * Термостат на 22° – лявата (синя) половина води към климатиците,
+ * дясната (червена) към термопомпите.
+ */
+interface Props {
+  class?: string;
+}
+const { class: className = "" } = Astro.props;
+
+const R = 150, cx = 200, cy = 200, a0 = 135, a1 = 405, mid = (a0 + a1) / 2;
+const pt = (a: number, r: number) => [cx + r * Math.cos((a * Math.PI) / 180), cy + r * Math.sin((a * Math.PI) / 180)];
+const arc = (s: number, e: number, r: number) => {
+  const [x1, y1] = pt(s, r), [x2, y2] = pt(e, r);
+  return `M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 ${e - s > 180 ? 1 : 0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+};
+const ticks = Array.from({ length: 29 }, (_, i) => {
+  const a = a0 + (i * (a1 - a0)) / 28;
+  const [x1, y1] = pt(a, R + 18), [x2, y2] = pt(a, R + (i % 7 ? 26 : 34));
+  return { x1, y1, x2, y2, cool: i < 14, major: i % 7 === 0 };
+});
+const [nx, ny] = pt(mid, R);
+---
+
+<div class:list={["relative mx-auto aspect-square w-full max-w-[400px]", className]}>
+  <svg viewBox="0 0 400 400" class="h-full w-full" aria-hidden="true">
+    <circle cx="200" cy="200" r={R + 42} fill="rgb(255 255 255 / .06)" />
+    {
+      ticks.map((t) => (
+        <line x1={t.x1} y1={t.y1} x2={t.x2} y2={t.y2} stroke={t.cool ? "var(--color-frost-400)" : "var(--color-brand-500)"} stroke-width={t.major ? 3 : 2} />
+      ))
+    }
+    <path d={arc(a0, mid, R)} stroke="var(--color-frost-400)" stroke-width="18" fill="none" stroke-linecap="round" />
+    <path d={arc(mid, a1, R)} stroke="var(--color-brand-500)" stroke-width="18" fill="none" stroke-linecap="round" />
+    <circle cx="200" cy="200" r="118" fill="var(--color-river-950)" stroke="rgb(255 255 255 / .12)" stroke-width="2" />
+    <circle cx={nx} cy={ny} r="13" fill="#fff" stroke="var(--color-river-900)" stroke-width="5" />
+    <text x="200" y="222" text-anchor="middle" font-weight="700" font-size="72" fill="#fff">22°</text>
+    <text x="200" y="256" text-anchor="middle" font-size="16" fill="var(--color-river-200)">целогодишно</text>
+  </svg>
+  <a href="/klimatici" class="absolute bottom-1 left-[6%] rounded px-2 py-1 text-sm font-semibold text-frost-400 hover:bg-white/10 sm:text-base">
+    Лято · климатици
+  </a>
+  <a href="/termopompi" class="absolute bottom-1 right-[6%] rounded px-2 py-1 text-sm font-semibold text-brand-500 hover:bg-white/10 sm:text-base">
+    Зима · термопомпи
+  </a>
+</div>

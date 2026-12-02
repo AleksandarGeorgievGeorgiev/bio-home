@@ -1,106 +1,334 @@
 ---
 import Logo from "../assets/brand/logo.svg";
-import Icon from "./Icon.astro";
+import Icon, { type IconName } from "./Icon.astro";
+import VidinSkyline from "./VidinSkyline.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
 
-const nav = [
-  { href: "/klimatici", label: "Климатици" },
-  { href: "/termopompi", label: "Термопомпи" },
-  { href: "/uslugi", label: "Услуги" },
-  { href: "/kontakti", label: "Контакти" },
+/** tone = цвят на „живака“ в термометъра под менюто */
+const nav: { href: string; label: string; icon: IconName; tone: string; hint: string }[] = [
+  { href: "/klimatici", label: "Климатици", icon: "snowflake", tone: "var(--color-frost-400)", hint: "за лятото" },
+  { href: "/termopompi", label: "Термопомпи", icon: "flame", tone: "var(--color-brand-500)", hint: "за зимата" },
+  { href: "/uslugi", label: "Услуги", icon: "wrench", tone: "var(--color-leaf-600)", hint: "монтаж и сервиз" },
+  { href: "/kontakti", label: "Контакти", icon: "pin", tone: "var(--color-river-800)", hint: "офис във Видин" },
 ];
 const path = Astro.url.pathname;
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
 const phone = site.phones[0];
+const shortPhone = phone.replace("+359 ", "0");
 ---
 
-<header class="sticky top-0 z-40 border-b border-ink-100 bg-white/85 backdrop-blur-md">
-  <div class="container-page flex h-16 items-center justify-between gap-6 lg:h-20">
-    <a href="/" class="shrink-0" aria-label={`${site.name} – начало`}>
-      <Logo class="h-10 w-auto lg:h-12" />
+<header class="site-header sticky top-0 z-40 bg-white" data-header>
+  <div class="container-page flex items-center justify-between gap-6 transition-[height] duration-300 h-16 lg:h-20 header-row">
+    <a href="/" class="logo shrink-0" aria-label={`${site.name} – начало`}>
+      <Logo class="h-10 w-auto transition-transform duration-300 lg:h-12" />
     </a>
 
-    <nav aria-label="Основна навигация" class="hidden md:block">
-      <ul class="flex items-center gap-1">
+    <nav aria-label="Основна навигация" class="relative hidden md:block" data-nav>
+      <ul class="flex items-center gap-1 lg:gap-2">
         {
           nav.map((item) => (
             <li>
               <a
                 href={item.href}
-                class:list={[
-                  "rounded-full px-4 py-2 text-[15px] font-medium transition-colors",
-                  isActive(item.href)
-                    ? "bg-ink-50 text-ink-950"
-                    : "text-ink-600 hover:bg-ink-50 hover:text-ink-950",
-                ]}
+                data-nav-link
+                data-tone={item.tone}
+                data-icon={item.icon}
                 aria-current={isActive(item.href) ? "page" : undefined}
+                class:list={[
+                  "nav-link group flex items-center gap-2 rounded-md px-3 py-2 text-[15px] font-medium transition-colors",
+                  isActive(item.href) ? "text-ink-950" : "text-ink-700 hover:text-ink-950",
+                ]}
               >
+                <span class="nav-icon" style={`color:${item.tone}`}>
+                  <Icon name={item.icon} class="size-[18px]" />
+                </span>
                 {item.label}
               </a>
             </li>
           ))
         }
       </ul>
+      <!-- Термометър: топче + живак, който се плъзга под избрания пункт -->
+      <span class="thermo pointer-events-none absolute -bottom-1 left-0 h-[5px] rounded-full opacity-0" data-thermo aria-hidden="true">
+        <span class="thermo-bulb"></span>
+      </span>
     </nav>
 
     <div class="hidden items-center gap-3 md:flex">
-      <a href={telHref(phone)} class="hidden items-center gap-2 text-sm font-semibold text-ink-800 hover:text-brand-600 lg:flex">
-        <Icon name="phone" class="size-4" />
-        {phone}
+      <a href={telHref(phone)} class="ring-phone group hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-ink-800 hover:text-brand-600 lg:flex">
+        <span class="phone-icon inline-flex"><Icon name="phone" class="size-4" /></span>
+        {shortPhone}
       </a>
       <a
         href="/kontakti#zapitvane"
-        class="rounded-full bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-700"
+        class="cta inline-flex items-center gap-2 rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
       >
         Поискай оферта
+        <span class="cta-arrow inline-flex"><Icon name="arrow" class="size-4" /></span>
       </a>
     </div>
 
     <button
       type="button"
-      class="-mr-2 rounded-full p-2 text-ink-800 md:hidden"
+      class="menu-toggle relative -mr-2 grid size-11 place-items-center rounded-md text-ink-900 md:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       data-menu-toggle
     >
       <span class="sr-only">Меню</span>
-      <Icon name="menu" class="size-6" />
+      <span class="burger" aria-hidden="true"><i></i><i></i><i></i></span>
     </button>
   </div>
 
-  <div id="mobile-menu" class="hidden border-t border-ink-100 bg-white md:hidden" data-menu>
-    <nav aria-label="Мобилна навигация" class="container-page py-4">
+  <!-- Вълничка по долния ръб – Дунав тече под менюто -->
+  <svg class="wave-edge block h-[6px] w-full text-river-300" aria-hidden="true" preserveAspectRatio="none">
+    <defs>
+      <pattern id="wave-pattern" width="40" height="6" patternUnits="userSpaceOnUse">
+        <path d="M0 3 Q10 0 20 3 T40 3" fill="none" stroke="currentColor" stroke-width="1.5" />
+      </pattern>
+    </defs>
+    <rect class="wave-rect" x="-40" width="200%" height="6" fill="url(#wave-pattern)" />
+  </svg>
+
+  <!-- Мобилно меню на цял екран: нощен Видин -->
+  <div id="mobile-menu" class="mobile-menu fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-river-900 text-white md:hidden" data-menu hidden>
+    <nav aria-label="Мобилна навигация" class="container-page flex-1 pt-6">
       <ul class="space-y-1">
         {
-          nav.map((item) => (
-            <li>
-              <a href={item.href} class="block rounded-xl px-3 py-3 text-base font-medium text-ink-800 hover:bg-ink-50">
-                {item.label}
+          nav.map((item, i) => (
+            <li class="menu-item" style={`--i:${i}`}>
+              <a
+                href={item.href}
+                aria-current={isActive(item.href) ? "page" : undefined}
+                class="-mx-3 flex items-center gap-4 rounded-md px-3 py-3 text-2xl font-semibold hover:bg-white/5 aria-[current=page]:bg-white/10"
+              >
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10" style={`color:${item.tone === "var(--color-river-800)" ? "var(--color-river-200)" : item.tone}`}>
+                  <Icon name={item.icon} class="size-5" />
+                </span>
+                <span>
+                  {item.label}
+                  <span class="block text-sm font-normal text-river-200">{item.hint}</span>
+                </span>
               </a>
             </li>
           ))
         }
       </ul>
-      <div class="mt-4 grid gap-2">
-        <a href={telHref(phone)} class="flex items-center justify-center gap-2 rounded-full border border-ink-200 px-5 py-3 font-semibold text-ink-900">
-          <Icon name="phone" class="size-4" />
-          {phone}
+      <div class="menu-item mt-6 grid gap-3" style="--i:4">
+        <a href={telHref(phone)} class="flex items-center justify-center gap-2 rounded-md bg-white/10 px-5 py-3.5 text-lg font-semibold ring-1 ring-white/25">
+          <Icon name="phone" class="size-5" /> {shortPhone}
         </a>
-        <a href="/kontakti#zapitvane" class="rounded-full bg-brand-600 px-5 py-3 text-center font-semibold text-white">
-          Поискай оферта
-        </a>
+        <a href="/kontakti#zapitvane" class="rounded-md bg-brand-600 px-5 py-3.5 text-center text-lg font-semibold">Поискай оферта</a>
       </div>
     </nav>
+    <VidinSkyline class="mt-8 block h-32 shrink-0" />
   </div>
 </header>
 
+<style>
+  /* Свиване при скрол */
+  .site-header[data-scrolled] .header-row {
+    height: 3.75rem;
+  }
+  .site-header[data-scrolled] .logo :global(svg) {
+    transform: scale(0.86);
+    transform-origin: left center;
+  }
+  .site-header[data-scrolled] {
+    box-shadow: 0 6px 18px -12px rgb(11 29 42 / 0.35);
+  }
+
+  /* Термометър */
+  .thermo {
+    background: var(--tone, var(--color-river-800));
+    transition:
+      left 0.45s cubic-bezier(0.3, 1.4, 0.5, 1),
+      width 0.45s cubic-bezier(0.3, 1.4, 0.5, 1),
+      background-color 0.3s,
+      opacity 0.2s;
+  }
+  .thermo-bulb {
+    position: absolute;
+    left: -5px;
+    top: 50%;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: inherit;
+    transform: translateY(-50%);
+    box-shadow: 0 0 0 2px #fff;
+  }
+
+  /* Иконки, които оживяват при посочване */
+  .nav-icon {
+    display: inline-flex;
+    transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+  }
+  .nav-link[data-icon="snowflake"]:hover .nav-icon,
+  .nav-link[data-icon="snowflake"]:focus-visible .nav-icon {
+    transform: rotate(120deg) scale(1.15);
+  }
+  .nav-link[data-icon="flame"]:hover .nav-icon,
+  .nav-link[data-icon="flame"]:focus-visible .nav-icon {
+    animation: flicker 0.6s ease-in-out infinite alternate;
+  }
+  .nav-link[data-icon="wrench"]:hover .nav-icon,
+  .nav-link[data-icon="wrench"]:focus-visible .nav-icon {
+    transform: rotate(-35deg);
+  }
+  .nav-link[data-icon="pin"]:hover .nav-icon,
+  .nav-link[data-icon="pin"]:focus-visible .nav-icon {
+    animation: hop 0.5s ease-out;
+  }
+  .ring-phone:hover .phone-icon,
+  .ring-phone:focus-visible .phone-icon {
+    animation: ring 0.6s ease-in-out 2;
+  }
+  .cta-arrow {
+    transition: transform 0.25s;
+  }
+  .cta:hover .cta-arrow {
+    transform: translateX(3px);
+  }
+  @keyframes flicker {
+    0% { transform: scale(1, 1) rotate(-4deg); }
+    100% { transform: scale(1.1, 1.25) rotate(4deg); }
+  }
+  @keyframes hop {
+    40% { transform: translateY(-5px); }
+    70% { transform: translateY(0); }
+    85% { transform: translateY(-2px); }
+  }
+  @keyframes ring {
+    0%, 100% { transform: rotate(0); }
+    20% { transform: rotate(-18deg); }
+    40% { transform: rotate(16deg); }
+    60% { transform: rotate(-10deg); }
+    80% { transform: rotate(6deg); }
+  }
+
+  /* Вълничка */
+  .wave-rect {
+    animation: flow 6s linear infinite;
+  }
+  @keyframes flow {
+    to { transform: translateX(40px); }
+  }
+
+  /* Бургер → X */
+  .burger {
+    position: relative;
+    width: 22px;
+    height: 16px;
+  }
+  .burger i {
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform 0.3s, opacity 0.2s, top 0.3s;
+  }
+  .burger i:nth-child(1) { top: 0; }
+  .burger i:nth-child(2) { top: 7px; }
+  .burger i:nth-child(3) { top: 14px; }
+  [aria-expanded="true"] .burger i:nth-child(1) { top: 7px; transform: rotate(45deg); }
+  [aria-expanded="true"] .burger i:nth-child(2) { opacity: 0; }
+  [aria-expanded="true"] .burger i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
+
+  /* Мобилното меню влиза отгоре, пунктовете един след друг */
+  .mobile-menu:not([hidden]) {
+    animation: drop 0.3s ease-out;
+  }
+  .mobile-menu:not([hidden]) .menu-item {
+    animation: rise 0.4s ease-out both;
+    animation-delay: calc(var(--i) * 50ms + 80ms);
+  }
+  @keyframes drop {
+    from { clip-path: inset(0 0 100% 0); }
+    to { clip-path: inset(0 0 0 0); }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wave-rect,
+    .nav-link .nav-icon,
+    .phone-icon,
+    .mobile-menu,
+    .menu-item {
+      animation: none !important;
+      transition: none !important;
+    }
+    .thermo {
+      transition: opacity 0.2s;
+    }
+  }
+</style>
+
 <script>
+  const header = document.querySelector<HTMLElement>("[data-header]");
+
+  // Свиване на менюто при скрол
+  const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 24);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // Термометърът следва пункта под мишката/фокуса и се връща към текущата страница
+  const nav = document.querySelector<HTMLElement>("[data-nav]");
+  const thermo = document.querySelector<HTMLElement>("[data-thermo]");
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-nav-link]")];
+  const current = links.find((l) => l.getAttribute("aria-current") === "page");
+
+  function moveTo(link?: HTMLAnchorElement) {
+    if (!nav || !thermo) return;
+    if (!link) {
+      thermo.style.opacity = "0";
+      return;
+    }
+    const n = nav.getBoundingClientRect();
+    const r = link.getBoundingClientRect();
+    thermo.style.left = `${r.left - n.left + 14}px`;
+    thermo.style.width = `${r.width - 24}px`;
+    thermo.style.setProperty("--tone", link.dataset.tone ?? "");
+    thermo.style.opacity = "1";
+  }
+  links.forEach((l) => {
+    l.addEventListener("mouseenter", () => moveTo(l));
+    l.addEventListener("focus", () => moveTo(l));
+  });
+  nav?.addEventListener("mouseleave", () => moveTo(current));
+  nav?.addEventListener("focusout", (e) => {
+    if (!nav.contains(e.relatedTarget as Node)) moveTo(current);
+  });
+  // Първоначално положение без анимация
+  if (thermo && current) {
+    thermo.style.transition = "none";
+    moveTo(current);
+    requestAnimationFrame(() => (thermo.style.transition = ""));
+  }
+  window.addEventListener("resize", () => moveTo(current));
+  document.fonts?.ready.then(() => moveTo(current));
+
+  // Мобилно меню
   const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]");
   const menu = document.querySelector<HTMLElement>("[data-menu]");
-  toggle?.addEventListener("click", () => {
-    const open = toggle.getAttribute("aria-expanded") === "true";
-    toggle.setAttribute("aria-expanded", String(!open));
-    menu?.classList.toggle("hidden", open);
+  function setMenu(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute("aria-expanded", String(open));
+    if (open && header) menu.style.top = `${header.getBoundingClientRect().bottom}px`;
+    menu.hidden = !open;
+    document.documentElement.style.overflow = open ? "hidden" : "";
+  }
+  toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle?.getAttribute("aria-expanded") === "true") {
+      setMenu(false);
+      toggle.focus();
+    }
   });
+  window.matchMedia("(min-width: 768px)").addEventListener("change", (m) => m.matches && setMenu(false));
 </script>

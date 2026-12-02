@@ -14,8 +14,8 @@ const from = startingPrice(d.variants);
 const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
 ---
 
-<article class="group relative flex flex-col overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-white transition hover:-translate-y-0.5 hover:border-ink-200 hover:shadow-xl hover:shadow-ink-900/5">
-  <div class="relative flex aspect-[4/3] items-center justify-center bg-gradient-to-br from-ink-50 to-frost-50 p-6">
+<article class="group relative flex flex-col border-t-[3px] border-river-900 bg-white">
+  <div class="relative flex aspect-[4/3] items-center justify-center p-6">
     {
       d.image ? (
         <Image
@@ -23,24 +23,24 @@ const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
           alt={d.title}
           widths={[320, 480, 640]}
           sizes="(min-width: 1024px) 360px, (min-width: 640px) 45vw, 90vw"
-          class="h-full w-full object-contain mix-blend-multiply transition duration-500 group-hover:scale-[1.04]"
+          class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.03]"
         />
       ) : (
         <div class="flex flex-col items-center gap-3 text-ink-300">
           <Icon name={d.category === "termopompa" ? "flame" : "snowflake"} class="size-14" />
-          <span class="text-xs font-medium uppercase tracking-wider">Снимката предстои</span>
+          <span class="text-xs font-medium">Снимката предстои</span>
         </div>
       )
     }
     <div class="absolute left-4 top-4 flex flex-wrap gap-1.5">
-      {d.type && <span class="rounded-full bg-white/90 px-2.5 py-1 text-xs font-medium text-ink-700 shadow-sm">{d.type}</span>}
+      {d.type && <span class="rounded bg-ink-50 px-2 py-1 text-xs font-medium text-ink-700">{d.type}</span>}
       {d.installationIncluded && (
-        <span class="rounded-full bg-leaf-50 px-2.5 py-1 text-xs font-medium text-leaf-700">Монтаж в цената</span>
+        <span class="rounded bg-leaf-50 px-2 py-1 text-xs font-medium text-leaf-700">Монтаж в цената</span>
       )}
     </div>
   </div>
-  <div class="flex flex-1 flex-col p-5">
-    {brand && <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink-500">{brand.data.name}</p>}
+  <div class="flex flex-1 flex-col pt-2 pb-4">
+    {brand && <p class="text-sm font-medium text-ink-500">{brand.data.name}</p>}
     <h3 class="mt-1 text-lg font-semibold text-ink-950">
       <a href={`/produkti/${product.id}`} class="after:absolute after:inset-0">{d.title}</a>
     </h3>
@@ -51,7 +51,7 @@ const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
         {from !== null && <span class="block text-xs text-ink-500">от</span>}
         <span class="text-xl font-bold text-ink-950">{formatPrice(from)}</span>
       </p>
-      <span class="flex size-10 items-center justify-center rounded-full bg-ink-50 text-ink-700 transition group-hover:bg-brand-600 group-hover:text-white">
+      <span class="flex size-10 items-center justify-center rounded-md text-river-900 transition group-hover:bg-brand-600 group-hover:text-white">
         <Icon name="arrow" class="size-4" />
       </span>
     </div>

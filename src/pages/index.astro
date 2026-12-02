@@ -1,168 +1,83 @@
 ---
-import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
-import ProductCard from "../components/ProductCard.astro";
-import CtaBand from "../components/CtaBand.astro";
-import heroImage from "../assets/products/gree-amber.png";
+import VidinSkyline from "../components/VidinSkyline.astro";
+import Thermostat from "../components/Thermostat.astro";
+import RoomSizePicker from "../components/RoomSizePicker.astro";
+import ServiceArea from "../components/ServiceArea.astro";
+import CatalogGrid from "../components/CatalogGrid.astro";
+import ContactBand from "../components/ContactBand.astro";
 import site from "../data/site.json";
-import { getProducts, getBrands, getBrandMap } from "../lib/catalog";
-import { telHref } from "../lib/format";
+import { getCollection } from "astro:content";
+import { getProducts } from "../lib/catalog";
+import { telHref, formatPrice } from "../lib/format";
 
-const featured = await getProducts((p) => p.data.featured);
-const brands = await getBrands();
-const brandMap = await getBrandMap();
-
-const categories = [
-  { href: "/klimatici", icon: "snowflake", title: "Климатици", text: "Стенни и конзолни инверторни климатици за дома и офиса.", tone: "bg-frost-50 text-frost-600" },
-  { href: "/termopompi", icon: "flame", title: "Термопомпи", text: "Ефективно отопление и битова гореща вода за цялата къща.", tone: "bg-brand-50 text-brand-600" },
-  { href: "/uslugi", icon: "wrench", title: "Монтаж и сервиз", text: "Доставка, професионален монтаж, профилактика и ремонт.", tone: "bg-leaf-50 text-leaf-700" },
-] as const;
-
-const benefits = [
-  { icon: "truck", title: "Безплатна доставка", text: "До адрес във Видин и областта." },
-  { icon: "wrench", title: "Монтаж в цената", text: "Стандартен монтаж за Gree и Crystal." },
-  { icon: "shield", title: "До 5 години гаранция", text: "И сервиз след изтичането ѝ." },
-  { icon: "leaf", title: "Енергиен клас A++", text: "По-ниски сметки за ток." },
-] as const;
-
-const steps = [
-  { title: "Консултация", text: "Обсъждаме нуждите ви по телефона или в офиса." },
-  { title: "Оглед и оферта", text: "Предлагаме подходящ модел и ясна крайна цена." },
-  { title: "Доставка и монтаж", text: "Нашите техници монтират и пускат системата." },
-  { title: "Профилактика", text: "Грижим се климатикът да работи години наред." },
-];
+const featured = (await getProducts((p) => p.data.featured)).slice(0, 3);
+const maintenance = (await getCollection("services")).find((s) => s.id === "profilaktika");
+const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === "number")?.price;
 ---
 
 <Base>
-  <!-- Hero -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-frost-50 via-white to-white">
-    <svg class="pointer-events-none absolute inset-x-0 top-10 h-[420px] w-full text-frost-200" viewBox="0 0 1440 420" preserveAspectRatio="none" fill="none" aria-hidden="true">
-      <path d="M-20 300C240 160 420 380 720 250S1200 60 1460 120" stroke="currentColor" stroke-width="2" />
-      <path d="M-20 340C260 200 440 420 740 290S1220 100 1460 160" stroke="currentColor" stroke-width="1.5" opacity=".7" />
-      <path d="M-20 260C220 120 400 340 700 210S1180 20 1460 80" stroke="currentColor" stroke-width="1" opacity=".5" />
-    </svg>
-    <div class="container-page relative grid items-center gap-12 py-14 lg:grid-cols-[1.1fr_1fr] lg:py-24">
+  <!-- Нощен Видин: заглавие и термостат над крепостта и реката -->
+  <section class="relative overflow-hidden bg-river-900 text-white">
+    <div class="container-page relative grid items-center gap-8 pt-12 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
       <div>
-        <p class="inline-flex items-center gap-2 rounded-full border border-ink-100 bg-white px-3 py-1.5 text-sm font-medium text-ink-700 shadow-sm">
-          <span class="size-2 rounded-full bg-leaf-600"></span>
-          Климатици и термопомпи във Видин
-        </p>
-        <h1 class="mt-6 text-4xl font-bold tracking-tight text-ink-950 text-balance sm:text-5xl lg:text-6xl">
-          Перфектният климат у дома – <span class="text-brand-600">цяла година</span>
+        <h1 class="max-w-[16ch] text-4xl font-bold leading-[1.05] tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          Климатици и термопомпи от Видин, за Видин
         </h1>
-        <p class="mt-6 max-w-xl text-lg leading-relaxed text-ink-600 text-pretty">
-          Подбираме, доставяме, монтираме и поддържаме климатици и термопомпи от водещи марки като Gree, Crystal, Williams и Atlantic.
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-river-200">
+          Доставяме, монтираме и поддържаме климатици Gree, Crystal и Williams и термопомпи Atlantic във Видин и областта.
+          Офисът ни е на {site.address.street.replace(/, ет\..*$/, "")}.
         </p>
         <div class="mt-8 flex flex-col gap-3 sm:flex-row">
-          <a href="/klimatici" class="inline-flex items-center justify-center gap-2 rounded-full bg-ink-950 px-6 py-3.5 font-semibold text-white hover:bg-ink-800">
-            Разгледай климатиците <Icon name="arrow" class="size-4" />
+          <a href={telHref(site.phones[0])} class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-600 px-6 py-3.5 font-semibold hover:bg-brand-700">
+            <Icon name="phone" class="size-4" /> Обадете се: {site.phones[0].replace("+359 ", "0")}
           </a>
-          <a href="/kontakti#zapitvane" class="inline-flex items-center justify-center rounded-full border border-ink-200 bg-white px-6 py-3.5 font-semibold text-ink-900 hover:border-ink-300">
-            Поискай оферта
+          <a href="/kontakti#zapitvane" class="inline-flex items-center justify-center rounded-md bg-white/10 px-6 py-3.5 font-semibold ring-1 ring-white/25 hover:bg-white/15">
+            Изпратете запитване
           </a>
-        </div>
-        <a href={telHref(site.phones[0])} class="mt-6 inline-flex items-center gap-2 text-sm text-ink-600 hover:text-brand-600">
-          <Icon name="phone" class="size-4" /> Обадете ни се: <span class="font-semibold text-ink-900">{site.phones[0]}</span>
-        </a>
-      </div>
-
-      <div class="relative">
-        <div class="relative aspect-square overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-white to-frost-100 shadow-2xl shadow-frost-600/10 ring-1 ring-ink-100">
-          <Image src={heroImage} alt="Климатик Gree Amber" widths={[480, 720, 960]} sizes="(min-width: 1024px) 560px, 90vw" loading="eager" fetchpriority="high" class="h-full w-full object-contain p-10 mix-blend-multiply" />
-        </div>
-        <div class="absolute -left-4 bottom-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-ink-900/10 ring-1 ring-ink-100 sm:-left-8">
-          <span class="flex size-10 items-center justify-center rounded-xl bg-leaf-50 text-leaf-700"><Icon name="leaf" /></span>
-          <span><span class="block text-xs text-ink-500">Енергиен клас</span><span class="font-bold text-ink-950">A++ охлаждане</span></span>
-        </div>
-        <div class="absolute -right-2 top-10 flex items-center gap-3 rounded-2xl bg-white px-4 py-3 shadow-xl shadow-ink-900/10 ring-1 ring-ink-100 sm:-right-6">
-          <span class="flex size-10 items-center justify-center rounded-xl bg-brand-50 text-brand-600"><Icon name="shield" /></span>
-          <span><span class="block text-xs text-ink-500">Gree гаранция</span><span class="font-bold text-ink-950">5 години</span></span>
         </div>
       </div>
+      <Thermostat class="max-w-[250px] sm:max-w-[320px] lg:max-w-[380px]" />
     </div>
+    <VidinSkyline class="-mt-6 block h-36 sm:-mt-10 sm:h-52 lg:h-60" />
   </section>
 
-  <!-- Предимства -->
-  <section class="container-page">
-    <ul class="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-ink-100 sm:grid-cols-2 lg:grid-cols-4">
-      {
-        benefits.map((b) => (
-          <li class="flex items-start gap-4 bg-white p-6">
-            <Icon name={b.icon} class="size-6 shrink-0 text-brand-600" />
-            <span>
-              <span class="block font-semibold text-ink-950">{b.title}</span>
-              <span class="mt-1 block text-sm text-ink-600">{b.text}</span>
-            </span>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  <RoomSizePicker />
 
-  <!-- Категории -->
-  <section class="container-page mt-24">
-    <h2 class="text-3xl font-bold tracking-tight text-ink-950">Какво предлагаме</h2>
-    <div class="mt-8 grid gap-5 md:grid-cols-3">
-      {
-        categories.map((c) => (
-          <a href={c.href} class="group rounded-[var(--radius-card)] border border-ink-100 p-7 transition hover:border-ink-200 hover:shadow-xl hover:shadow-ink-900/5">
-            <span class:list={["flex size-12 items-center justify-center rounded-2xl", c.tone]}>
-              <Icon name={c.icon} class="size-6" />
-            </span>
-            <h3 class="mt-6 text-xl font-semibold text-ink-950">{c.title}</h3>
-            <p class="mt-2 text-ink-600">{c.text}</p>
-            <span class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-900 group-hover:text-brand-600">
-              Виж повече <Icon name="arrow" class="size-4 transition group-hover:translate-x-1" />
-            </span>
-          </a>
-        ))
-      }
-    </div>
-  </section>
+  <ServiceArea />
 
-  <!-- Популярни -->
-  <section class="container-page mt-24">
-    <div class="flex flex-wrap items-end justify-between gap-4">
+  <section class="container-page" aria-labelledby="featured-title">
+    <div class="flex flex-wrap items-end justify-between gap-4 border-t border-ink-100 pt-12">
       <div>
-        <h2 class="text-3xl font-bold tracking-tight text-ink-950">Популярен избор</h2>
-        <p class="mt-2 text-ink-600">Най-търсените модели от нашите клиенти.</p>
+        <h2 id="featured-title" class="text-2xl font-bold tracking-tight text-ink-950">Най-търсени при нас</h2>
+        <p class="mt-1 text-ink-600">Модели, които монтираме най-често.</p>
       </div>
-      <a href="/klimatici" class="inline-flex items-center gap-2 font-semibold text-ink-900 hover:text-brand-600">
-        Всички продукти <Icon name="arrow" class="size-4" />
+      <a href="/klimatici" class="inline-flex items-center gap-2 font-semibold text-river-900 hover:text-brand-600">
+        Всички климатици <Icon name="arrow" class="size-4" />
       </a>
     </div>
-    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {featured.slice(0, 6).map((p) => <ProductCard product={p} brand={brandMap.get(p.data.brand.id)} />)}
+    <div class="mt-8">
+      <CatalogGrid products={featured} />
     </div>
   </section>
 
-  <!-- Процес -->
-  <section class="mt-24 bg-ink-50 py-20">
-    <div class="container-page">
-      <h2 class="text-3xl font-bold tracking-tight text-ink-950">Как работим</h2>
-      <p class="mt-2 max-w-2xl text-ink-600">От първия разговор до годишната профилактика – с един партньор.</p>
-      <ol class="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-        {
-          steps.map((s, i) => (
-            <li class="rounded-[var(--radius-card)] bg-white p-6 ring-1 ring-ink-100">
-              <span class="text-sm font-bold text-brand-600">0{i + 1}</span>
-              <h3 class="mt-3 text-lg font-semibold text-ink-950">{s.title}</h3>
-              <p class="mt-2 text-sm text-ink-600">{s.text}</p>
-            </li>
-          ))
-        }
-      </ol>
+  <section class="container-page mt-16" aria-label="Услуги">
+    <div class="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-ink-100 md:grid-cols-3">
+    <a href="/uslugi#dostavka" class="bg-white p-6 hover:bg-ink-50">
+      <h3 class="font-semibold text-ink-950">Безплатна доставка</h3>
+      <p class="mt-1 text-sm text-ink-600">До адрес във Видин и областта.</p>
+    </a>
+    <a href="/uslugi#montazh" class="bg-white p-6 hover:bg-ink-50">
+      <h3 class="font-semibold text-ink-950">Монтаж в цената</h3>
+      <p class="mt-1 text-sm text-ink-600">Стандартен монтаж при Gree и Crystal.</p>
+    </a>
+    <a href="/uslugi#profilaktika" class="bg-white p-6 hover:bg-ink-50">
+      <h3 class="font-semibold text-ink-950">Годишна профилактика</h3>
+      <p class="mt-1 text-sm text-ink-600">{fromMaintenance ? `От ${formatPrice(fromMaintenance)} – почистване и проверка.` : "Почистване и проверка."}</p>
+    </a>
     </div>
   </section>
 
-  <!-- Марки -->
-  <section class="container-page mt-20">
-    <p class="text-center text-sm font-semibold uppercase tracking-[0.14em] text-ink-500">Марки, с които работим</p>
-    <ul class="mt-6 flex flex-wrap items-center justify-center gap-x-14 gap-y-4">
-      {brands.map((b) => <li class="text-2xl font-bold tracking-tight text-ink-300">{b.data.name}</li>)}
-    </ul>
-  </section>
-
-  <CtaBand />
+  <ContactBand />
 </Base>

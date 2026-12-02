@@ -1,0 +1,60 @@
+---
+/**
+ * Нощен силует на Видин: крепостта Баба Вида, Дунав и Дунав мост 2.
+ * Рисува се при build; на тесни екрани се изрязва около средата.
+ */
+interface Props {
+  class?: string;
+  /** Само реката – за тесните ленти на вътрешните страници. */
+  river?: boolean;
+}
+const { class: className = "h-40 sm:h-56", river = false } = Astro.props;
+
+let seed = 7;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const waves = Array.from({ length: 48 }, () => {
+  const x = rnd() * 1200, y = 196 + rnd() * 40, w = 20 + rnd() * 40;
+  return { d: `M${x.toFixed(0)} ${y.toFixed(0)} q${w / 4} -5 ${w / 2} 0 t${w / 2} 0`, o: (0.3 + rnd() * 0.4).toFixed(2) };
+});
+const crenels = (x: number, y: number, w: number) =>
+  Array.from({ length: Math.floor(w / 14) }, (_, i) => ({ x: x + i * 14, y: y - 10 }));
+const towers = [
+  { x: 330, y: 104, w: 66, h: 76 },
+  { x: 396, y: 124, w: 140, h: 56 },
+  { x: 452, y: 72, w: 46, h: 108 },
+  { x: 536, y: 92, w: 58, h: 88 },
+  { x: 594, y: 132, w: 84, h: 48 },
+];
+const pylon = 880;
+const cables = Array.from({ length: 7 }, (_, i) => i + 1);
+---
+
+<svg
+  class={className}
+  viewBox={river ? "0 168 1200 72" : "0 0 1200 240"}
+  preserveAspectRatio="xMidYMax slice"
+  role="img"
+  aria-label="Видин нощем: крепостта Баба Вида и Дунав мост 2"
+  width="100%"
+>
+  {!river && (<>
+  <circle cx="150" cy="96" r="20" fill="var(--color-lamp)" opacity=".85" />
+  <path d="M0 172 Q300 152 600 166 T1200 160 V240 H0Z" fill="var(--color-river-700)" />
+  <g fill="var(--color-river-950)">
+    {towers.map((t) => <rect x={t.x} y={t.y} width={t.w} height={t.h} />)}
+    {towers.flatMap((t) => crenels(t.x, t.y, t.w)).map((c) => <rect x={c.x} y={c.y} width="8" height="10" />)}
+  </g>
+  <rect x="465" y="94" width="10" height="16" fill="var(--color-lamp)" />
+  <rect x="352" y="126" width="8" height="12" fill="var(--color-lamp)" opacity=".7" />
+  <g stroke="var(--color-river-200)" stroke-width="1.5">
+    {cables.map((i) => <line x1={pylon} y1="72" x2={pylon - i * 26} y2="168" />)}
+    {cables.map((i) => <line x1={pylon} y1="72" x2={pylon + i * 26} y2="168" />)}
+  </g>
+  <rect x={pylon - 5} y="72" width="10" height="110" fill="#e6eef3" />
+  <rect x="690" y="166" width="510" height="7" fill="#e6eef3" />
+  </>)}
+  <rect y="180" width="1200" height="60" fill="var(--color-river-800)" />
+  <g fill="none" stroke="var(--color-river-300)" stroke-width="2">
+    {waves.map((w) => <path d={w.d} opacity={w.o} />)}
+  </g>
+</svg>
