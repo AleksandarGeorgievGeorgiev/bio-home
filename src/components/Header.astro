@@ -1,5 +1,5 @@
 ---
-import Logo from "../assets/brand/logo.svg";
+import BrandLogo from "./BrandLogo.astro";
 import Icon, { type IconName } from "./Icon.astro";
 import VidinSkyline from "./VidinSkyline.astro";
 import site from "../data/site.json";
@@ -21,7 +21,7 @@ const shortPhone = phone.replace("+359 ", "0");
 <header class="site-header sticky top-0 z-40 bg-white" data-header>
   <div class="container-page flex items-center justify-between gap-6 transition-[height] duration-300 h-16 lg:h-20 header-row">
     <a href="/" class="logo shrink-0" aria-label={`${site.name} – начало`}>
-      <Logo class="h-10 w-auto transition-transform duration-300 lg:h-12" />
+      <BrandLogo class="h-11 w-auto transition-transform duration-300 lg:h-14" />
     </a>
 
     <nav aria-label="Основна навигация" class="relative hidden md:block" data-nav>

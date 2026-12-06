@@ -38,7 +38,7 @@ const cables = Array.from({ length: 7 }, (_, i) => i + 1);
   width="100%"
 >
   {!river && (<>
-  <circle cx="150" cy="96" r="20" fill="var(--color-lamp)" opacity=".85" />
+  <circle cx="1110" cy="70" r="18" fill="var(--color-lamp)" opacity=".85" />
   <path d="M0 172 Q300 152 600 166 T1200 160 V240 H0Z" fill="var(--color-river-700)" />
   <g fill="var(--color-river-950)">
     {towers.map((t) => <rect x={t.x} y={t.y} width={t.w} height={t.h} />)}

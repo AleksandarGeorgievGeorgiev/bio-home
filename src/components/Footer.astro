@@ -1,5 +1,5 @@
 ---
-import Logo from "../assets/brand/logo.svg";
+import BrandLogo from "./BrandLogo.astro";
 import Icon from "./Icon.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
@@ -10,9 +10,7 @@ const year = new Date().getFullYear();
 <footer class="bg-river-950 text-river-200">
   <div class="container-page grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
     <div class="lg:col-span-1">
-      <div class="inline-block rounded-md bg-white px-3 py-2">
-        <Logo class="h-10 w-auto" />
-      </div>
+      <BrandLogo white class="h-11 w-auto" />
       <p class="mt-5 max-w-xs text-sm leading-relaxed">{site.description}</p>
     </div>
 
