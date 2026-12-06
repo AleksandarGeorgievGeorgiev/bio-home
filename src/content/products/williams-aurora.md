@@ -1,7 +1,7 @@
 ---
 title: "Williams Aurora"
 brand: williams
-category: klimatik
+category: klimatici
 type: "Стенен"
 summary: "Енергийно ефективен инверторен климатик. Монтажът се заплаща допълнително."
 image: ../../assets/products/williams-aurora.png

@@ -13,6 +13,27 @@ const brands = defineCollection({
   }),
 });
 
+/** Категории продукти (Климатици, Термопомпи, …). Името на файла е адресът: /klimatici */
+const categories = defineCollection({
+  loader: glob({ pattern: "*.json", base: "./src/content/categories" }),
+  schema: z.object({
+    /** Адрес на латиница (само за CMS – истинският адрес е името на файла) */
+    url: z.string().optional(),
+    name: z.string(),
+    singular: z.string(),
+    lead: z.string().optional(),
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    icon: z.enum(["snowflake", "flame", "fan", "wind", "sun", "droplet", "leaf", "wrench", "sparkles", "shield"]).default("snowflake"),
+    tone: z.enum(["cool", "warm", "green", "river"]).default("river"),
+    menuHint: z.string().optional(),
+    /** Кой бутон „Интересувам се от“ да се избере във формата */
+    interest: z.string().optional(),
+    showInMenu: z.boolean().default(false),
+    order: z.number().default(100),
+  }),
+});
+
 /**
  * Продукт = серия (напр. „Gree Amber“) с един или повече варианти по мощност.
  * Цените са в евро; празна цена означава „По запитване“.
@@ -23,7 +44,7 @@ const products = defineCollection({
     z.object({
       title: z.string(),
       brand: reference("brands"),
-      category: z.enum(["klimatik", "termopompa"]),
+      category: reference("categories"),
       type: z.string().optional(),
       summary: z.string(),
       image: image().optional(),
@@ -69,4 +90,35 @@ const services = defineCollection({
   }),
 });
 
-export const collections = { brands, products, services };
+/**
+ * Нашите обекти – дневник на монтажите. Без точни адреси: само населено място/квартал и месец.
+ * Черновите се виждат само при локална разработка.
+ */
+const projects = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/projects" }),
+  schema: ({ image }) =>
+    z.object({
+      town: z.string(),
+      neighbourhood: z.string().optional(),
+      date: z.coerce.date(),
+      category: reference("categories"),
+      products: z.array(reference("products")).default([]),
+      capacity: z.string().optional(),
+      summary: z.string(),
+      photos: z.array(image()).min(1),
+      draft: z.boolean().default(false),
+    }),
+});
+
+/** Въпроси и отговори – страница /vaprosi и FAQPage за Google. */
+const faq = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/faq" }),
+  schema: z.object({
+    question: z.string(),
+    order: z.number().default(100),
+    /** Показвай и на началната страница */
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { brands, categories, products, services, faq, projects };

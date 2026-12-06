@@ -1,7 +1,7 @@
 ---
 title: "Gree Amber"
 brand: gree
-category: klimatik
+category: klimatici
 type: "Стенен"
 summary: "Премиум инверторен климатик с елегантен дизайн и 5 години гаранция."
 image: ../../assets/products/gree-amber.png

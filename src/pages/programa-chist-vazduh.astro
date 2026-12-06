@@ -1,0 +1,75 @@
+---
+/**
+ * ЧЕРНОВА: страницата е с noindex и извън sitemap, докато клиентът не потвърди
+ * условията на програмата. Публикуване: махнете пътя от src/data/drafts.json
+ * и добавете линк в Footer.astro.
+ */
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ContactBand from "../components/ContactBand.astro";
+import Icon from "../components/Icon.astro";
+import site from "../data/site.json";
+import { telHref } from "../lib/format";
+
+const steps = [
+  { title: "Консултация", text: "Обсъждаме жилището ви и дали климатик или термопомпа е по-подходящото решение." },
+  { title: "Избор на уред", text: "Предлагаме модели, които отговарят на изискванията на програмата, с ясна цена." },
+  { title: "Документи", text: "Помагаме с информацията за уреда и монтажа, която се изисква по програмата." },
+  { title: "Монтаж", text: "Доставяме и монтираме уреда във Видин и областта." },
+];
+---
+
+<Base
+  title="Програма за чист въздух Видин – смяна на печка"
+  description="Сменяте печката на дърва или въглища по програмата „За по-чист въздух в община Видин“? Помагаме с избора на климатик или термопомпа, документите и монтажа."
+  breadcrumbs={[{ name: "Програма „За по-чист въздух“", href: "/programa-chist-vazduh" }]}
+>
+  <PageHeader
+    eyebrow="Програма за чист въздух"
+    title="Сменете печката с климатик или термопомпа"
+    lead="Община Видин заменя отоплението на дърва и въглища с по-чисти уреди. Ние ще ви помогнем да изберете, документирате и монтирате новия уред."
+  />
+
+  <section class="container-page mt-12 grid gap-10 lg:grid-cols-[1.2fr_1fr]">
+    <div class="prose-bg">
+      <h2 class="text-2xl font-bold tracking-tight text-ink-950">Какво представлява програмата</h2>
+      <p>
+        Проектът „За по-чист въздух в община Видин“ цели да намали замърсяването от отоплението с твърдо гориво. По информация от
+        <a href="https://www.bta.bg/bg/videos/22302" target="_blank" rel="noopener" class="font-medium text-river-900 underline underline-offset-4">БТА</a>
+        и
+        <a href="https://kohesio.ec.europa.eu/en/projects/Q7448109" target="_blank" rel="noopener" class="font-medium text-river-900 underline underline-offset-4">Kohesio</a>,
+        около 4 000 домакинства могат да заменят печките си на дърва и въглища с климатици, термопомпи въздух-вода или уреди на пелети.
+      </p>
+      <p>
+        Точните условия, срокове и документи се обявяват от Община Видин – проверете актуалната информация в общината, преди да кандидатствате.
+      </p>
+      <h2 class="mt-8 text-2xl font-bold tracking-tight text-ink-950">Кой уред да изберете</h2>
+      <ul>
+        <li><strong>Климатик</strong> – за отопление и охлаждане на отделни стаи. <a href="/klimatici" class="font-medium text-river-900 underline underline-offset-4">Вижте климатиците</a>.</li>
+        <li><strong>Термопомпа въздух-вода</strong> – за отопление на цялата къща през радиатори или подово отопление и топла вода. <a href="/termopompi" class="font-medium text-river-900 underline underline-offset-4">Вижте термопомпите</a>.</li>
+      </ul>
+    </div>
+
+    <aside class="rounded-[var(--radius-card)] bg-river-900 p-8 text-river-200">
+      <h2 class="text-lg font-semibold text-white">Как помагаме</h2>
+      <ol class="mt-5 space-y-4">
+        {
+          steps.map((s, i) => (
+            <li class="flex gap-4">
+              <span class="grid size-8 shrink-0 place-items-center rounded-full bg-white/10 font-bold text-white">{i + 1}</span>
+              <span>
+                <span class="block font-semibold text-white">{s.title}</span>
+                {s.text}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <a href={telHref(site.phones[0])} class="mt-8 flex items-center justify-center gap-2 rounded-md bg-brand-600 px-5 py-3.5 font-semibold text-white hover:bg-brand-700">
+        <Icon name="phone" class="size-4" /> {site.phones[0].replace("+359 ", "0")}
+      </a>
+    </aside>
+  </section>
+
+  <ContactBand />
+</Base>

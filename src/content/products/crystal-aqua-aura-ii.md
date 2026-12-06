@@ -1,7 +1,7 @@
 ---
 title: "Crystal Aqua Aura II"
 brand: crystal
-category: termopompa
+category: termopompi
 type: "Сплит термопомпа въздух-вода"
 summary: "Сплит термопомпа с вграден 3-пътен вентил за БГВ и WiFi модул."
 features:

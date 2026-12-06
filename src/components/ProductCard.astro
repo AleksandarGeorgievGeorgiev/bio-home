@@ -1,14 +1,15 @@
 ---
 import { Image } from "astro:assets";
 import Icon from "./Icon.astro";
-import type { Product, Brand } from "../lib/catalog";
+import type { Product, Brand, Category } from "../lib/catalog";
 import { formatPrice, startingPrice } from "../lib/format";
 
 interface Props {
   product: Product;
   brand?: Brand;
+  category?: Category;
 }
-const { product, brand } = Astro.props;
+const { product, brand, category } = Astro.props;
 const d = product.data;
 const from = startingPrice(d.variants);
 const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
@@ -27,7 +28,7 @@ const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
         />
       ) : (
         <div class="flex flex-col items-center gap-3 text-ink-300">
-          <Icon name={d.category === "termopompa" ? "flame" : "snowflake"} class="size-14" />
+          <Icon name={category?.data.icon ?? "snowflake"} class="size-14" />
           <span class="text-xs font-medium">Снимката предстои</span>
         </div>
       )

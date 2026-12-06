@@ -4,15 +4,29 @@ import Icon, { type IconName } from "./Icon.astro";
 import VidinSkyline from "./VidinSkyline.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
+import { cleanPath } from "../lib/seo";
+import { getCategories, categoryHref, toneColor } from "../lib/catalog";
 
 /** tone = цвят на „живака“ в термометъра под менюто */
-const nav: { href: string; label: string; icon: IconName; tone: string; hint: string }[] = [
-  { href: "/klimatici", label: "Климатици", icon: "snowflake", tone: "var(--color-frost-400)", hint: "за лятото" },
-  { href: "/termopompi", label: "Термопомпи", icon: "flame", tone: "var(--color-brand-500)", hint: "за зимата" },
-  { href: "/uslugi", label: "Услуги", icon: "wrench", tone: "var(--color-leaf-600)", hint: "монтаж и сервиз" },
-  { href: "/kontakti", label: "Контакти", icon: "pin", tone: "var(--color-river-800)", hint: "офис във Видин" },
+type NavItem = { href: string; label: string; icon: IconName; tone: string; hint: string; desktop: boolean };
+// Категориите с „Показвай в менюто“ (от CMS); на широк екран се побират до 3
+const MAX_DESKTOP_CATEGORIES = 3;
+const categoryItems: NavItem[] = (await getCategories())
+  .filter((c) => c.data.showInMenu)
+  .map((c, i) => ({
+    href: categoryHref(c),
+    label: c.data.name,
+    icon: c.data.icon,
+    tone: toneColor[c.data.tone],
+    hint: c.data.menuHint ?? "",
+    desktop: i < MAX_DESKTOP_CATEGORIES,
+  }));
+const nav: NavItem[] = [
+  ...categoryItems,
+  { href: "/uslugi", label: "Услуги", icon: "wrench", tone: toneColor.green, hint: "монтаж и сервиз", desktop: true },
+  { href: "/kontakti", label: "Контакти", icon: "pin", tone: toneColor.river, hint: "офис във Видин", desktop: true },
 ];
-const path = Astro.url.pathname;
+const path = cleanPath(Astro.url.pathname);
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
 const phone = site.phones[0];
 const shortPhone = phone.replace("+359 ", "0");
@@ -21,13 +35,13 @@ const shortPhone = phone.replace("+359 ", "0");
 <header class="site-header sticky top-0 z-40 bg-white" data-header>
   <div class="container-page flex items-center justify-between gap-6 transition-[height] duration-300 h-16 lg:h-20 header-row">
     <a href="/" class="logo shrink-0" aria-label={`${site.name} – начало`}>
-      <BrandLogo class="h-11 w-auto transition-transform duration-300 lg:h-14" />
+      <BrandLogo class="h-10 w-auto transition-transform duration-300 sm:h-12 xl:h-14" />
     </a>
 
-    <nav aria-label="Основна навигация" class="relative hidden md:block" data-nav>
-      <ul class="flex items-center gap-1 lg:gap-2">
+    <nav aria-label="Основна навигация" class="relative hidden lg:block" data-nav>
+      <ul class="flex items-center lg:gap-1 xl:gap-2">
         {
-          nav.map((item) => (
+          nav.filter((item) => item.desktop).map((item) => (
             <li>
               <a
                 href={item.href}
@@ -36,11 +50,11 @@ const shortPhone = phone.replace("+359 ", "0");
                 data-icon={item.icon}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 class:list={[
-                  "nav-link group flex items-center gap-2 rounded-md px-3 py-2 text-[15px] font-medium transition-colors",
+                  "nav-link group flex items-center gap-2 rounded-md px-2 py-2 text-[15px] font-medium transition-colors lg:px-3",
                   isActive(item.href) ? "text-ink-950" : "text-ink-700 hover:text-ink-950",
                 ]}
               >
-                <span class="nav-icon" style={`color:${item.tone}`}>
+                <span class="nav-icon hidden xl:inline-flex" style={`color:${item.tone}`}>
                   <Icon name={item.icon} class="size-[18px]" />
                 </span>
                 {item.label}
@@ -55,14 +69,14 @@ const shortPhone = phone.replace("+359 ", "0");
       </span>
     </nav>
 
-    <div class="hidden items-center gap-3 md:flex">
-      <a href={telHref(phone)} class="ring-phone group hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-ink-800 hover:text-brand-600 lg:flex">
+    <div class="hidden items-center gap-3 lg:flex">
+      <a href={telHref(phone)} class="ring-phone group hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-ink-800 hover:text-brand-600 2xl:flex">
         <span class="phone-icon inline-flex"><Icon name="phone" class="size-4" /></span>
         {shortPhone}
       </a>
       <a
         href="/kontakti#zapitvane"
-        class="cta inline-flex items-center gap-2 rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+        class="cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
       >
         Поискай оферта
         <span class="cta-arrow inline-flex"><Icon name="arrow" class="size-4" /></span>
@@ -71,7 +85,7 @@ const shortPhone = phone.replace("+359 ", "0");
 
     <button
       type="button"
-      class="menu-toggle relative -mr-2 grid size-11 place-items-center rounded-md text-ink-900 md:hidden"
+      class="menu-toggle relative -mr-2 grid size-11 place-items-center rounded-md text-ink-900 lg:hidden"
       aria-controls="mobile-menu"
       aria-expanded="false"
       data-menu-toggle
@@ -92,7 +106,7 @@ const shortPhone = phone.replace("+359 ", "0");
   </svg>
 
   <!-- Мобилно меню на цял екран: нощен Видин -->
-  <div id="mobile-menu" class="mobile-menu fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-river-900 text-white md:hidden" data-menu hidden>
+  <div id="mobile-menu" class="mobile-menu fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-river-900 text-white lg:hidden" data-menu hidden>
     <nav aria-label="Мобилна навигация" class="container-page flex-1 pt-6">
       <ul class="space-y-1">
         {
@@ -103,12 +117,12 @@ const shortPhone = phone.replace("+359 ", "0");
                 aria-current={isActive(item.href) ? "page" : undefined}
                 class="-mx-3 flex items-center gap-4 rounded-md px-3 py-3 text-2xl font-semibold hover:bg-white/5 aria-[current=page]:bg-white/10"
               >
-                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10" style={`color:${item.tone === "var(--color-river-800)" ? "var(--color-river-200)" : item.tone}`}>
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10" style={`color:${item.tone === toneColor.river ? "var(--color-river-200)" : item.tone}`}>
                   <Icon name={item.icon} class="size-5" />
                 </span>
                 <span>
                   {item.label}
-                  <span class="block text-sm font-normal text-river-200">{item.hint}</span>
+                  {item.hint && <span class="block text-sm font-normal text-river-200">{item.hint}</span>}
                 </span>
               </a>
             </li>
@@ -162,12 +176,23 @@ const shortPhone = phone.replace("+359 ", "0");
 
   /* Иконки, които оживяват при посочване */
   .nav-icon {
-    display: inline-flex;
     transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
   .nav-link[data-icon="snowflake"]:hover .nav-icon,
   .nav-link[data-icon="snowflake"]:focus-visible .nav-icon {
     transform: rotate(120deg) scale(1.15);
+  }
+  .nav-link[data-icon="fan"]:hover .nav-icon,
+  .nav-link[data-icon="fan"]:focus-visible .nav-icon {
+    transform: rotate(180deg);
+  }
+  .nav-link[data-icon="wind"]:hover .nav-icon,
+  .nav-link[data-icon="wind"]:focus-visible .nav-icon {
+    animation: breeze 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes breeze {
+    from { transform: translateX(-2px); }
+    to { transform: translateX(3px); }
   }
   .nav-link[data-icon="flame"]:hover .nav-icon,
   .nav-link[data-icon="flame"]:focus-visible .nav-icon {
@@ -330,5 +355,5 @@ const shortPhone = phone.replace("+359 ", "0");
       toggle.focus();
     }
   });
-  window.matchMedia("(min-width: 768px)").addEventListener("change", (m) => m.matches && setMenu(false));
+  window.matchMedia("(min-width: 1024px)").addEventListener("change", (m) => m.matches && setMenu(false));
 </script>

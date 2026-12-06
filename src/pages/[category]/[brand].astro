@@ -1,0 +1,43 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import BrandFilter from "../../components/BrandFilter.astro";
+import CatalogGrid from "../../components/CatalogGrid.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { getProducts, getBrands, getCategories, categoryHref } from "../../lib/catalog";
+
+export const getStaticPaths = (async () => {
+  const [categories, allBrands, products] = await Promise.all([getCategories(), getBrands(), getProducts()]);
+  return categories.flatMap((category) => {
+    const items = products.filter((p) => p.data.category.id === category.id);
+    const brandIds = new Set(items.map((p) => p.data.brand.id));
+    const brands = allBrands.filter((b) => brandIds.has(b.id));
+    // Страница по марка има смисъл само при повече от една марка в категорията
+    if (brands.length < 2) return [];
+    return brands.map((brand) => ({
+      params: { category: category.id, brand: brand.id },
+      props: { category, brand, brands, products: items.filter((p) => p.data.brand.id === brand.id) },
+    }));
+  });
+}) satisfies GetStaticPaths;
+
+const { category, brand, brands, products } = Astro.props;
+const c = category.data;
+const href = categoryHref(category);
+const title = `${c.name} ${brand.data.name}`;
+---
+
+<Base
+  title={`${title} във Видин – цени${products.some((p) => p.data.installationIncluded) ? " с монтаж" : ""}`}
+  description={`${title} във Видин с цени в евро, доставка и професионален монтаж. ${brand.data.tagline ?? ""}`.trim()}
+  breadcrumbs={[{ name: c.name, href }, { name: brand.data.name, href: `${href}/${brand.id}` }]}
+>
+  <PageHeader eyebrow="Каталог" title={title} lead={brand.data.tagline}>
+    <BrandFilter base={href} brands={brands} active={brand.id} />
+  </PageHeader>
+  <section class="container-page mt-10">
+    <CatalogGrid products={products} />
+  </section>
+  <ContactBand />
+</Base>

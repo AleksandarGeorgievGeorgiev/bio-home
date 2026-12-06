@@ -12,10 +12,10 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${lng - d}%
 const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/${lat}/${lng}`;
 ---
 
-<Base title="Контакти и запитване" description={`Свържете се с ${site.name} – ${site.address.street}, ${site.address.city}. Тел. ${site.phones.join(", ")}.`}>
+<Base title="Контакти и запитване – Видин" breadcrumbs={[{ name: "Контакти", href: "/kontakti" }]} description={`Свържете се с ${site.name} – ${site.address.street}, ${site.address.city}. Тел. ${site.phones.join(", ")}.`}>
   <PageHeader eyebrow="Контакти" title="Свържете се с нас" lead="Изпратете запитване и ще ви върнем оферта с ясна цена за техника и монтаж. Предпочитате разговор? Обадете ни се." />
 
-  <section class="container-page mt-10 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+  <section class="container-page mt-10 mb-20 grid gap-10 lg:mb-28 lg:grid-cols-[1.4fr_1fr]">
     <div id="zapitvane" class="scroll-mt-28 border-t-[3px] border-river-900 pt-8">
       <h2 class="text-2xl font-bold tracking-tight text-ink-950">Запитване за оферта</h2>
       <p class="mt-2 mb-8 text-ink-600">Полетата със <span class="text-brand-600">*</span> са задължителни.</p>

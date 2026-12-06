@@ -1,0 +1,139 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import ContactBand from "../components/ContactBand.astro";
+import { getProjects } from "../lib/projects";
+import { getProducts, getCategoryMap, getBrandMap } from "../lib/catalog";
+
+const projects = await getProjects();
+const [categoryMap, brandMap, allProducts] = await Promise.all([getCategoryMap(), getBrandMap(), getProducts()]);
+const productMap = new Map(allProducts.map((p) => [p.id, p]));
+
+const cards = projects.map((project) => {
+  const products = project.data.products.map((r) => productMap.get(r.id)).filter((p) => !!p);
+  const brands = [...new Set(products.map((p) => p.data.brand.id))];
+  return { project, category: categoryMap.get(project.data.category.id), products, brands };
+});
+
+// Филтрите показват само стойности, които наистина се срещат
+const categories = [...new Set(cards.map((c) => c.project.data.category.id))].map((id) => categoryMap.get(id)!).filter(Boolean);
+const towns = [...new Set(cards.map((c) => c.project.data.town))].sort((a, b) => a.localeCompare(b, "bg"));
+const brands = [...new Set(cards.flatMap((c) => c.brands))].map((id) => brandMap.get(id)!).filter(Boolean);
+const showFilters = cards.length > 1 && (categories.length > 1 || towns.length > 1 || brands.length > 1);
+
+const chip =
+  "inline-flex min-h-10 items-center rounded-full border border-ink-200 bg-white px-4 text-sm font-medium text-ink-800 transition hover:border-ink-300 aria-pressed:border-river-900 aria-pressed:bg-river-900 aria-pressed:text-white";
+---
+
+<Base
+  title="Нашите обекти – монтажи на климатици и термопомпи във Видин"
+  description="Монтирани климатици и термопомпи във Видин и областта – снимки, модели и мощност от реални обекти на Био Хоум Инжинеринг."
+  breadcrumbs={[{ name: "Нашите обекти", href: "/obekti" }]}
+  noindex={cards.every((c) => c.project.data.draft)}
+>
+  <PageHeader
+    eyebrow="Нашите обекти"
+    title="Монтажи, които сме направили"
+    lead="Реални обекти във Видин и областта – какво сме монтирали, къде и кога."
+  />
+
+  <section class="container-page mt-10">
+    {
+      showFilters && (
+        <div class="mb-8 space-y-4" data-filters>
+          {categories.length > 1 && (
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Категория">
+              <span class="mr-1 text-sm font-medium text-ink-600">Категория:</span>
+              <button type="button" class={chip} data-filter="category" data-value="" aria-pressed="true">Всички</button>
+              {categories.map((c) => (
+                <button type="button" class={chip} data-filter="category" data-value={c.id} aria-pressed="false">{c.data.name}</button>
+              ))}
+            </div>
+          )}
+          {brands.length > 1 && (
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Марка">
+              <span class="mr-1 text-sm font-medium text-ink-600">Марка:</span>
+              <button type="button" class={chip} data-filter="brand" data-value="" aria-pressed="true">Всички</button>
+              {brands.map((b) => (
+                <button type="button" class={chip} data-filter="brand" data-value={b.id} aria-pressed="false">{b.data.name}</button>
+              ))}
+            </div>
+          )}
+          <div class="flex flex-wrap items-center gap-3">
+            {towns.length > 1 && (
+              <label class="flex items-center gap-2 text-sm font-medium text-ink-600">
+                Населено място:
+                <span class="relative">
+                  <select class="min-h-10 cursor-pointer appearance-none rounded-md border border-ink-200 bg-white py-2 pr-9 pl-3 text-ink-900" data-filter-town>
+                    <option value="">Всички</option>
+                    {towns.map((t) => <option value={t}>{t}</option>)}
+                  </select>
+                  <svg class="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-ink-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+                </span>
+              </label>
+            )}
+            <p class="text-sm text-ink-500" aria-live="polite" data-filter-count></p>
+          </div>
+        </div>
+      )
+    }
+
+    {
+      cards.length > 0 ? (
+        <>
+          <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
+            {cards.map((c) => <ProjectCard {...c} />)}
+          </div>
+          <p class="mt-8 hidden rounded-[var(--radius-card)] bg-ink-50 p-8 text-center text-ink-600" data-filter-empty>
+            Няма обекти с тези филтри.
+          </p>
+        </>
+      ) : (
+        <p class="rounded-[var(--radius-card)] bg-ink-50 p-8 text-center text-ink-600">
+          Скоро тук ще покажем обекти, които сме изградили във Видин и областта.
+        </p>
+      )
+    }
+  </section>
+
+  <ContactBand />
+</Base>
+
+<script>
+  const root = document.querySelector<HTMLElement>("[data-filters]");
+  if (root) {
+    const state = { category: "", brand: "", town: "" };
+    const cards = [...document.querySelectorAll<HTMLElement>("[data-project]")];
+    const count = root.querySelector<HTMLElement>("[data-filter-count]");
+    const empty = document.querySelector<HTMLElement>("[data-filter-empty]");
+
+    const apply = () => {
+      let shown = 0;
+      for (const card of cards) {
+        const ok =
+          (!state.category || card.dataset.category === state.category) &&
+          (!state.town || card.dataset.town === state.town) &&
+          (!state.brand || (card.dataset.brands ?? "").split(" ").includes(state.brand));
+        card.hidden = !ok;
+        if (ok) shown++;
+      }
+      if (count) count.textContent = `${shown} ${shown === 1 ? "обект" : "обекта"}`;
+      empty?.classList.toggle("hidden", shown > 0);
+    };
+
+    root.querySelectorAll<HTMLButtonElement>("button[data-filter]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.filter as "category" | "brand";
+        state[key] = btn.dataset.value ?? "";
+        root.querySelectorAll<HTMLButtonElement>(`button[data-filter="${key}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        apply();
+      }),
+    );
+    root.querySelector<HTMLSelectElement>("[data-filter-town]")?.addEventListener("change", (e) => {
+      state.town = (e.target as HTMLSelectElement).value;
+      apply();
+    });
+    apply();
+  }
+</script>

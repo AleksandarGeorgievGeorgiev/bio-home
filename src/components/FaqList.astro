@@ -1,0 +1,28 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+
+interface Props {
+  items: CollectionEntry<"faq">[];
+}
+const { items } = Astro.props;
+const rendered = await Promise.all(items.map(async (item) => ({ item, Content: (await render(item)).Content })));
+---
+
+<div class="divide-y divide-ink-100 border-y border-ink-100">
+  {
+    rendered.map(({ item, Content }) => (
+      <details class="group py-1" id={item.id}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-lg font-semibold text-ink-950 marker:hidden hover:text-river-900 [&::-webkit-details-marker]:hidden">
+          {item.data.question}
+          <span class="grid size-8 shrink-0 place-items-center rounded-full bg-frost-100 text-river-900 transition group-open:rotate-180">
+            <Icon name="chevron" class="size-4" />
+          </span>
+        </summary>
+        <div class="prose-bg pb-5 [&_a]:font-medium [&_a]:text-river-900 [&_a]:underline [&_a]:underline-offset-4">
+          <Content />
+        </div>
+      </details>
+    ))
+  }
+</div>

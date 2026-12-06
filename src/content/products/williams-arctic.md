@@ -1,7 +1,7 @@
 ---
 title: "Williams Arctic"
 brand: williams
-category: termopompa
+category: termopompi
 type: "Термопомпа въздух-вода"
 summary: "Термопомпа с клас A+++, хладилен агент R32 и WiFi управление."
 features:

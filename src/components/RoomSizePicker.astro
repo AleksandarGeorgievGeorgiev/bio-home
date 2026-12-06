@@ -12,7 +12,8 @@ const tiers = [
 ];
 const initial = 1;
 
-const products = await getProducts((p) => p.data.category === "klimatik");
+// Изборът по BTU важи само за климатиците
+const products = await getProducts((p) => p.data.category.id === "klimatici");
 const brands = await getBrandMap();
 const options = tiers.map((tier) =>
   products
