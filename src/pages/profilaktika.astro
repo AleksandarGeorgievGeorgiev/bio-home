@@ -1,0 +1,109 @@
+---
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FaqList from "../components/FaqList.astro";
+import ContactBand from "../components/ContactBand.astro";
+import Icon from "../components/Icon.astro";
+import site from "../data/site.json";
+import { formatPrice, telHref } from "../lib/format";
+import { getFaq } from "../lib/faq";
+
+// Цените и списъкът идват от услугата „profilaktika“ (редактира се в CMS → Услуги)
+const service = await getEntry("services", "profilaktika");
+if (!service) throw new Error("Липсва услугата profilaktika");
+const { Content } = await render(service);
+const from = service.data.prices.find((p) => typeof p.price === "number")?.price;
+const faq = await getFaq((f) => f.id.startsWith("profilaktika"));
+
+const benefits = [
+  { icon: "leaf", title: "По-ниска сметка за ток", text: "Чистите филтри и топлообменник позволяват на климатика да работи с по-малко енергия." },
+  { icon: "sparkles", title: "По-чист въздух", text: "Премахваме праха, мухъла и бактериите, които се събират във вътрешното тяло." },
+  { icon: "shield", title: "По-дълъг живот", text: "Навреме откриваме проблеми с дренажа, електрическите връзки и работните параметри." },
+] as const;
+
+const offer = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  serviceType: "Профилактика на климатици",
+  name: "Годишна профилактика на климатик",
+  provider: { "@id": `${new URL("/", Astro.site)}#business` },
+  areaServed: site.serviceTowns.map((name) => ({ "@type": "City", name })),
+  offers: service.data.prices
+    .filter((p) => typeof p.price === "number" && !p.note)
+    .map((p) => ({ "@type": "Offer", name: p.label, price: p.price, priceCurrency: "EUR" })),
+};
+---
+
+<Base
+  title="Профилактика на климатик във Видин – цени"
+  description={`Годишна профилактика на климатик във Видин и областта${from ? ` от ${formatPrice(from)}` : ""}: почистване на вътрешното тяло, филтрите и дренажа, проверка на параметрите и електрическите връзки.`}
+  breadcrumbs={[
+    { name: "Услуги", href: "/uslugi" },
+    { name: "Профилактика", href: "/profilaktika" },
+  ]}
+  schema={[offer]}
+>
+  <PageHeader
+    eyebrow="Услуги"
+    title="Профилактика на климатици във Видин"
+    lead="Почистване и проверка на климатика веднъж годишно – за по-чист въздух, по-ниска сметка за ток и по-малко ремонти."
+  />
+
+  <section class="container-page mt-12 grid gap-10 lg:grid-cols-[1fr_1.1fr]">
+    <div>
+      <h2 class="text-2xl font-bold tracking-tight text-ink-950">Цени</h2>
+      <dl class="mt-5 divide-y divide-ink-100 rounded-[var(--radius-card)] bg-frost-50 px-5">
+        {
+          service.data.prices.map((p) => (
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <dt class="text-ink-700">
+                {p.label}
+                {p.note && <span class="block text-sm text-ink-500">{p.note}</span>}
+              </dt>
+              <dd class="shrink-0 text-lg font-bold whitespace-nowrap text-ink-950">{p.note ? "+ " : ""}{formatPrice(p.price)}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+        <a href="/kontakti?interes=Профилактика#zapitvane" class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-600 px-6 py-3.5 font-semibold text-white hover:bg-brand-700">
+          Запишете профилактика <Icon name="arrow" class="size-4" />
+        </a>
+        <a href={telHref(site.phones[0])} class="inline-flex items-center justify-center gap-2 rounded-md border border-ink-200 px-6 py-3.5 font-semibold text-ink-900 hover:border-ink-300">
+          <Icon name="phone" class="size-4" /> {site.phones[0].replace("+359 ", "0")}
+        </a>
+      </div>
+    </div>
+    <div class="prose-bg">
+      <h2 class="text-2xl font-bold tracking-tight text-ink-950">Какво включва</h2>
+      <Content />
+    </div>
+  </section>
+
+  <section class="container-page mt-16" aria-labelledby="why">
+    <h2 id="why" class="text-2xl font-bold tracking-tight text-ink-950">Защо е важна</h2>
+    <div class="mt-6 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-ink-100 md:grid-cols-3">
+      {
+        benefits.map((b) => (
+          <div class="bg-white p-6">
+            <Icon name={b.icon} class="size-6 text-leaf-700" />
+            <h3 class="mt-3 font-semibold text-ink-950">{b.title}</h3>
+            <p class="mt-1 text-sm text-ink-600">{b.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  {
+    faq.length > 0 && (
+      <section class="container-page mt-16 max-w-3xl">
+        <h2 class="mb-4 text-2xl font-bold tracking-tight text-ink-950">Въпроси за профилактиката</h2>
+        <FaqList items={faq} />
+      </section>
+    )
+  }
+
+  <ContactBand />
+</Base>

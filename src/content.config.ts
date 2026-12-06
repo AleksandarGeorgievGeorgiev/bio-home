@@ -69,4 +69,15 @@ const services = defineCollection({
   }),
 });
 
-export const collections = { brands, products, services };
+/** Въпроси и отговори – страница /vaprosi и FAQPage за Google. */
+const faq = defineCollection({
+  loader: glob({ pattern: "*.md", base: "./src/content/faq" }),
+  schema: z.object({
+    question: z.string(),
+    order: z.number().default(100),
+    /** Показвай и на началната страница */
+    featured: z.boolean().default(false),
+  }),
+});
+
+export const collections = { brands, products, services, faq };

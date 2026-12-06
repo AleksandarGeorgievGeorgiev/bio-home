@@ -11,7 +11,11 @@ const brandIds = new Set(products.map((p) => p.data.brand.id));
 const brands = (await getBrands()).filter((b) => brandIds.has(b.id));
 ---
 
-<Base title="Климатици" description="Инверторни климатици Gree, Crystal и Williams с доставка и монтаж във Видин. Цени в евро.">
+<Base
+  title="Климатици във Видин – цени с монтаж"
+  description="Инверторни климатици Gree, Crystal и Williams във Видин с цени в евро. Монтаж в цената при Gree и Crystal, безплатна доставка във Видин и областта."
+  breadcrumbs={[{ name: "Климатици", href: "/klimatici" }]}
+>
   <PageHeader eyebrow="Каталог" title="Климатици" lead="Инверторни климатици за дома и офиса – с безплатна доставка и професионален монтаж.">
     <BrandFilter base="/klimatici" brands={brands} />
   </PageHeader>

@@ -125,6 +125,10 @@ const label = "text-sm font-medium text-ink-800";
   const params = new URLSearchParams(location.search);
 
   // Попълва продукта, ако идваме от продуктова страница (?produkt=gree-amber)
+  // ?interes=Профилактика – предварително избран интерес (напр. от страницата за профилактика)
+  const interestPreset = params.get("interes");
+  if (interestPreset) form?.querySelector<HTMLInputElement>(`input[name="interest"][value="${CSS.escape(interestPreset)}"]`)?.click();
+
   const preset = params.get("produkt");
   const productSelect = form?.querySelector<HTMLSelectElement>("#q-product");
   if (preset && productSelect?.querySelector(`option[value="${CSS.escape(preset)}"]`)) {

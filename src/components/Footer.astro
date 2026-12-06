@@ -3,8 +3,18 @@ import BrandLogo from "./BrandLogo.astro";
 import Icon from "./Icon.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
+import drafts from "../data/drafts.json";
 
 const year = new Date().getFullYear();
+const links = [
+  { href: "/klimatici", label: "Климатици" },
+  { href: "/termopompi", label: "Термопомпи" },
+  { href: "/uslugi", label: "Доставка и монтаж" },
+  { href: "/profilaktika", label: "Профилактика на климатици" },
+  { href: "/programa-chist-vazduh", label: "Програма „За по-чист въздух“" },
+  { href: "/vaprosi", label: "Въпроси и отговори" },
+  { href: "/kontakti#zapitvane", label: "Запитване за оферта" },
+].filter((l) => !drafts.pages.includes(l.href));
 ---
 
 <footer class="bg-river-950 text-river-200">
@@ -17,10 +27,7 @@ const year = new Date().getFullYear();
     <div>
       <h2 class="text-sm font-semibold tracking-wide text-white">Продукти и услуги</h2>
       <ul class="mt-4 space-y-2.5 text-sm">
-        <li><a class="hover:text-white" href="/klimatici">Климатици</a></li>
-        <li><a class="hover:text-white" href="/termopompi">Термопомпи</a></li>
-        <li><a class="hover:text-white" href="/uslugi">Монтаж и профилактика</a></li>
-        <li><a class="hover:text-white" href="/kontakti#zapitvane">Запитване за оферта</a></li>
+        {links.map((l) => <li><a class="hover:text-white" href={l.href}>{l.label}</a></li>)}
       </ul>
     </div>
 

@@ -7,17 +7,23 @@ import RoomSizePicker from "../components/RoomSizePicker.astro";
 import ServiceArea from "../components/ServiceArea.astro";
 import CatalogGrid from "../components/CatalogGrid.astro";
 import ContactBand from "../components/ContactBand.astro";
+import FaqList from "../components/FaqList.astro";
+import { getFaq } from "../lib/faq";
 import site from "../data/site.json";
 import { getCollection } from "astro:content";
 import { getProducts } from "../lib/catalog";
 import { telHref, formatPrice } from "../lib/format";
 
 const featured = (await getProducts((p) => p.data.featured)).slice(0, 3);
+const faq = await getFaq((f) => f.data.featured);
 const maintenance = (await getCollection("services")).find((s) => s.id === "profilaktika");
 const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === "number")?.price;
 ---
 
-<Base>
+<Base
+  fullTitle="Климатици и термопомпи във Видин – доставка и монтаж | Био Хоум"
+  description="Климатици Gree, Crystal, Williams и термопомпи Atlantic във Видин – безплатна доставка, монтаж в цената и профилактика. Вижте крайната цена по квадратура."
+>
   <!-- Нощен Видин: заглавие и термостат над крепостта и реката -->
   <section class="relative overflow-hidden bg-river-900 text-white">
     <div class="container-page relative grid items-center gap-10 pt-12 lg:grid-cols-[1.15fr_1fr] lg:pt-16">
@@ -72,12 +78,27 @@ const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === 
       <h3 class="font-semibold text-ink-950">Монтаж в цената</h3>
       <p class="mt-1 text-sm text-ink-600">Стандартен монтаж при Gree и Crystal.</p>
     </a>
-    <a href="/uslugi#profilaktika" class="bg-white p-6 hover:bg-ink-50">
+    <a href="/profilaktika" class="bg-white p-6 hover:bg-ink-50">
       <h3 class="font-semibold text-ink-950">Годишна профилактика</h3>
       <p class="mt-1 text-sm text-ink-600">{fromMaintenance ? `От ${formatPrice(fromMaintenance)} – почистване и проверка.` : "Почистване и проверка."}</p>
     </a>
     </div>
   </section>
+
+  {
+    faq.length > 0 && (
+      <section class="container-page mt-16 grid gap-8 lg:grid-cols-[1fr_2fr]" aria-labelledby="faq-title">
+        <div>
+          <h2 id="faq-title" class="text-2xl font-bold tracking-tight text-ink-950">Често питат</h2>
+          <p class="mt-2 text-ink-600">Отговори на въпросите, които чуваме най-често.</p>
+          <a href="/vaprosi" class="mt-4 inline-flex items-center gap-2 font-semibold text-river-900 hover:text-brand-600">
+            Всички въпроси <Icon name="arrow" class="size-4" />
+          </a>
+        </div>
+        <FaqList items={faq} />
+      </section>
+    )
+  }
 
   <ContactBand />
 </Base>

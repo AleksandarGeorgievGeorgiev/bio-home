@@ -10,7 +10,7 @@ const services = (await getCollection("services")).sort((a, b) => a.data.order -
 const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (await render(s)).Content })));
 ---
 
-<Base title="Услуги" description="Доставка, монтаж, годишна профилактика и сервиз на климатици и термопомпи във Видин и областта.">
+<Base title="Монтаж, доставка и сервиз на климатици във Видин" breadcrumbs={[{ name: "Услуги", href: "/uslugi" }]} description="Доставка, монтаж, годишна профилактика и сервиз на климатици и термопомпи във Видин и областта.">
   <PageHeader
     eyebrow="Услуги"
     title="Доставка, монтаж и грижа за вашата система"
@@ -47,6 +47,13 @@ const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (awa
           </div>
           <div class="prose-bg">
             <Content />
+            {s.id === "profilaktika" && (
+              <p>
+                <a href="/profilaktika" class="font-semibold text-river-900 underline underline-offset-4 hover:text-brand-600">
+                  Повече за профилактиката и кога да я направите →
+                </a>
+              </p>
+            )}
           </div>
         </section>
       ))

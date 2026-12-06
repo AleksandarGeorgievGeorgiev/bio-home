@@ -21,7 +21,11 @@ const { brand, brands, products } = Astro.props;
 const title = `Климатици ${brand.data.name}`;
 ---
 
-<Base title={title} description={`${title} с доставка и монтаж във Видин. ${brand.data.tagline ?? ""}`}>
+<Base
+  title={`${title} във Видин – цени с монтаж`}
+  description={`${title} във Видин с цени в евро, доставка и професионален монтаж. ${brand.data.tagline ?? ""}`.trim()}
+  breadcrumbs={[{ name: "Климатици", href: "/klimatici" }, { name: brand.data.name, href: `/klimatici/${brand.id}` }]}
+>
   <PageHeader eyebrow="Каталог" title={title} lead={brand.data.tagline}>
     <BrandFilter base="/klimatici" brands={brands} active={brand.id} />
   </PageHeader>

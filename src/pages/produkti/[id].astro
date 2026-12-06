@@ -1,6 +1,6 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { Image } from "astro:assets";
+import { Image, getImage } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
@@ -33,20 +33,63 @@ const hasModel = d.variants.some((v) => v.model);
 const hasNote = d.variants.some((v) => v.note);
 const quoteHref = `/kontakti?produkt=${product.id}#zapitvane`;
 
+const prices = d.variants.map((v) => v.price).filter((p): p is number => typeof p === "number");
+const to = prices.length ? Math.max(...prices) : null;
+const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
+const kind = d.category === "termopompa" ? "термопомпа" : "климатик";
+
+// SEO: заглавие и описание с град, цена, мощности и гаранция
+const titleHasKind = d.title.toLowerCase().includes(kind);
+const seoTitle = `${d.title}${titleHasKind ? "" : ` – ${kind}`}${d.installationIncluded ? " с монтаж" : ""} във Видин`;
+const seoDescription = [
+  `${d.title} във Видин`,
+  from !== null ? `от ${formatPrice(from)}` : "цена по запитване",
+  sizes.length ? sizes.join(", ") : null,
+  d.warrantyYears ? `${d.warrantyYears} г. гаранция` : null,
+  d.installationIncluded ? "стандартен монтаж в цената" : null,
+]
+  .filter(Boolean)
+  .join(" · ")
+  .concat(".");
+// Кратко описание (Google показва ~160 знака): добавяме резюмето само ако се побира
+const seoDescriptionFull = `${seoDescription} ${d.summary}`.length <= 160 ? `${seoDescription} ${d.summary}` : seoDescription;
+
+const ogImage = d.image ? (await getImage({ src: d.image, width: 1200, format: "jpg" })).src : undefined;
+
 const productLd = {
   "@context": "https://schema.org",
   "@type": "Product",
   name: d.title,
   description: d.summary,
-  brand: brand ? { "@type": "Brand", name: brand.data.name } : undefined,
+  category: category.singular,
+  ...(ogImage ? { image: new URL(ogImage, Astro.site).toString() } : {}),
+  ...(brand ? { brand: { "@type": "Brand", name: brand.data.name } } : {}),
   ...(from !== null
-    ? { offers: { "@type": "AggregateOffer", priceCurrency: "EUR", lowPrice: from, offerCount: d.variants.length } }
+    ? {
+        offers: {
+          "@type": "AggregateOffer",
+          priceCurrency: "EUR",
+          lowPrice: from,
+          highPrice: to,
+          offerCount: prices.length,
+          availability: "https://schema.org/InStock",
+          seller: { "@id": `${new URL("/", Astro.site)}#business` },
+        },
+      }
     : {}),
 };
 ---
 
-<Base title={d.title} description={d.summary}>
-  <script type="application/ld+json" set:html={JSON.stringify(productLd)} />
+<Base
+  title={seoTitle}
+  description={seoDescriptionFull}
+  image={ogImage}
+  breadcrumbs={[
+    { name: category.plural, href: category.href },
+    { name: d.title, href: `/produkti/${product.id}` },
+  ]}
+  schema={[productLd]}
+>
 
   <div class="container-page pt-8">
     <nav aria-label="Навигация" class="text-sm text-ink-500">

@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHeader from "../components/PageHeader.astro";
+import FaqList from "../components/FaqList.astro";
+import ContactBand from "../components/ContactBand.astro";
+import { getFaq, faqSchema } from "../lib/faq";
+
+const faq = await getFaq();
+---
+
+<Base
+  title="Въпроси за климатици и монтаж във Видин"
+  description="Каква мощност климатик ви трябва, какво включва монтажът, колко струва профилактиката и още отговори от Био Хоум Инжинеринг, Видин."
+  breadcrumbs={[{ name: "Въпроси и отговори", href: "/vaprosi" }]}
+  schema={[faqSchema(faq)]}
+>
+  <PageHeader
+    eyebrow="Въпроси и отговори"
+    title="Често задавани въпроси"
+    lead="Кратки отговори на въпросите, които чуваме най-често. Не намирате своя? Обадете ни се."
+  />
+  <section class="container-page mt-12 max-w-3xl">
+    <FaqList items={faq} />
+  </section>
+  <ContactBand />
+</Base>

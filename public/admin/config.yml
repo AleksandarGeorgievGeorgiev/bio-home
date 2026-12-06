@@ -105,6 +105,23 @@ collections:
       - { name: order, label: Подредба, widget: number, value_type: int, default: 100 }
       - { name: body, label: Съдържание, widget: markdown }
 
+  - name: faq
+    label: Въпроси и отговори
+    label_singular: Въпрос
+    folder: src/content/faq
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{slug}}"
+    identifier_field: question
+    summary: "{{question}}"
+    sortable_fields: [order, question]
+    fields:
+      - { name: question, label: Въпрос, widget: string }
+      - { name: order, label: Подредба, widget: number, value_type: int, default: 100 }
+      - { name: featured, label: Показвай и на началната страница, widget: boolean, default: false }
+      - { name: body, label: Отговор, widget: markdown }
+
   - name: brands
     label: Марки
     label_singular: Марка
