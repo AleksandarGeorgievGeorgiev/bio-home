@@ -1,0 +1,40 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import PageHeader from "../../components/PageHeader.astro";
+import BrandFilter from "../../components/BrandFilter.astro";
+import CatalogGrid from "../../components/CatalogGrid.astro";
+import ContactBand from "../../components/ContactBand.astro";
+import { getProducts, getBrands, getCategories, categoryHref } from "../../lib/catalog";
+
+export const getStaticPaths = (async () => {
+  const [categories, brands, products] = await Promise.all([getCategories(), getBrands(), getProducts()]);
+  return categories.map((category) => {
+    const items = products.filter((p) => p.data.category.id === category.id);
+    const brandIds = new Set(items.map((p) => p.data.brand.id));
+    return {
+      params: { category: category.id },
+      props: { category, products: items, brands: brands.filter((b) => brandIds.has(b.id)) },
+    };
+  });
+}) satisfies GetStaticPaths;
+
+const { category, products, brands } = Astro.props;
+const c = category.data;
+const href = categoryHref(category);
+---
+
+<Base
+  title={c.seoTitle ?? `${c.name} във Видин`}
+  description={c.seoDescription ?? `${c.name} с доставка и монтаж във Видин и областта. ${c.lead ?? ""}`.trim()}
+  breadcrumbs={[{ name: c.name, href }]}
+  noindex={products.length === 0}
+>
+  <PageHeader eyebrow="Каталог" title={c.name} lead={c.lead}>
+    {brands.length > 1 && <BrandFilter base={href} brands={brands} />}
+  </PageHeader>
+  <section class="container-page mt-10">
+    <CatalogGrid products={products} />
+  </section>
+  <ContactBand />
+</Base>

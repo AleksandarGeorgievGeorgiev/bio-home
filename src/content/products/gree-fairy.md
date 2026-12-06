@@ -1,7 +1,7 @@
 ---
 title: "Gree Fairy"
 brand: gree
-category: klimatik
+category: klimatici
 type: "Стенен"
 summary: "Тих и икономичен инверторен климатик за дома с 5 години гаранция."
 image: ../../assets/products/gree-fairy.jpg

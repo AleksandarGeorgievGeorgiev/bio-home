@@ -6,7 +6,7 @@ import Base from "../../layouts/Base.astro";
 import Icon from "../../components/Icon.astro";
 import CatalogGrid from "../../components/CatalogGrid.astro";
 import site from "../../data/site.json";
-import { getProducts, getBrandMap, categoryLabels } from "../../lib/catalog";
+import { getProducts, getBrandMap, getCategoryMap, categoryHref } from "../../lib/catalog";
 import { formatPrice, startingPrice, telHref } from "../../lib/format";
 
 export const getStaticPaths = (async () => {
@@ -16,7 +16,7 @@ export const getStaticPaths = (async () => {
     props: {
       product,
       related: products
-        .filter((p) => p.id !== product.id && p.data.category === product.data.category)
+        .filter((p) => p.id !== product.id && p.data.category.id === product.data.category.id)
         .slice(0, 3),
     },
   }));
@@ -25,7 +25,8 @@ export const getStaticPaths = (async () => {
 const { product, related } = Astro.props;
 const d = product.data;
 const brand = (await getBrandMap()).get(d.brand.id);
-const category = categoryLabels[d.category];
+const categoryEntry = (await getCategoryMap()).get(d.category.id)!;
+const category = { singular: categoryEntry.data.singular, plural: categoryEntry.data.name, href: categoryHref(categoryEntry), icon: categoryEntry.data.icon };
 const { Content } = await render(product);
 const from = startingPrice(d.variants);
 const hasCapacity = d.variants.some((v) => v.capacity);
@@ -36,7 +37,7 @@ const quoteHref = `/kontakti?produkt=${product.id}#zapitvane`;
 const prices = d.variants.map((v) => v.price).filter((p): p is number => typeof p === "number");
 const to = prices.length ? Math.max(...prices) : null;
 const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
-const kind = d.category === "termopompa" ? "термопомпа" : "климатик";
+const kind = category.singular.toLowerCase();
 
 // SEO: заглавие и описание с град, цена, мощности и гаранция
 const titleHasKind = d.title.toLowerCase().includes(kind);
@@ -111,7 +112,7 @@ const productLd = {
             <Image src={d.image} alt={d.title} widths={[480, 720, 960]} sizes="(min-width: 1024px) 600px, 90vw" loading="eager" class="h-full w-full object-contain mix-blend-multiply" />
           ) : (
             <div class="flex flex-col items-center gap-3 text-ink-300">
-              <Icon name={d.category === "termopompa" ? "flame" : "snowflake"} class="size-20" />
+              <Icon name={category.icon} class="size-20" />
               <span class="text-sm font-medium">Снимката предстои</span>
             </div>
           )
@@ -205,4 +206,5 @@ const productLd = {
       </section>
     )
   }
+  <div class="h-20 lg:h-28" aria-hidden="true"></div>
 </Base>

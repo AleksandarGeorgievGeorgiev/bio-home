@@ -1,7 +1,7 @@
 ---
 title: "Atlantic Alfea Excellia"
 brand: atlantic
-category: termopompa
+category: termopompi
 type: "Сплит термопомпа въздух-вода"
 summary: "Високоефективна термопомпа въздух-вода с вътрешни компоненти от Fujitsu General."
 features:

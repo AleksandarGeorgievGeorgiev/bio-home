@@ -1,7 +1,7 @@
 ---
 title: "Crystal Lava моноблок"
 brand: crystal
-category: termopompa
+category: termopompi
 type: "Моноблок термопомпа"
 summary: "Моноблок термопомпа клас A+++ с широк работен диапазон от -25 до 43 °C."
 features:

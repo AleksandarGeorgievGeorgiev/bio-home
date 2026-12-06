@@ -43,10 +43,11 @@ collections:
         display_fields: [name]
       - name: category
         label: Категория
-        widget: select
-        options:
-          - { label: Климатик, value: klimatik }
-          - { label: Термопомпа, value: termopompa }
+        widget: relation
+        collection: categories
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
       - { name: type, label: "Тип (напр. Стенен, Конзолен, Моноблок)", widget: string, required: false }
       - { name: summary, label: Кратко описание, widget: text, hint: "Показва се в картата на продукта (1–2 изречения)." }
       - { name: image, label: Снимка, widget: image, required: false, hint: "За най-добър резултат – продукт на бял фон, поне 800×800 px." }
@@ -70,6 +71,97 @@ collections:
       - { name: order, label: Подредба, widget: number, value_type: int, default: 100, hint: "По-малко число = по-напред." }
       - { name: draft, label: Скрий от сайта (чернова), widget: boolean, default: false }
       - { name: body, label: Подробно описание, widget: markdown, required: false }
+
+  - name: categories
+    label: Категории
+    label_singular: Категория
+    folder: src/content/categories
+    extension: json
+    format: json
+    create: true
+    delete: false
+    slug: "{{url}}"
+    identifier_field: name
+    summary: "{{name}} (/{{url}})"
+    sortable_fields: [order, name]
+    fields:
+      - { name: name, label: Име (множествено число), widget: string, hint: "Напр. Вентилация, Бойлери, Соларни системи" }
+      - { name: url, label: Адрес на латиница, widget: string, pattern: ["^[a-z0-9-]+$", "Само малки латински букви, цифри и тире"], hint: "Напр. ventilacia → biohomebg.com/ventilacia. Не се сменя след създаване." }
+      - { name: singular, label: Име (единствено число), widget: string, hint: "Напр. Вентилационна система – ползва се в заглавията на продуктите" }
+      - { name: lead, label: Кратко описание, widget: text, required: false }
+      - { name: seoTitle, label: Заглавие за Google, widget: string, required: false, hint: "До ~60 знака, с „Видин“. Напр. Вентилация във Видин – монтаж и цени" }
+      - { name: seoDescription, label: Описание за Google, widget: text, required: false, hint: "До ~160 знака" }
+      - name: icon
+        label: Иконка
+        widget: select
+        default: snowflake
+        options:
+          - { label: Снежинка (охлаждане), value: snowflake }
+          - { label: Пламък (отопление), value: flame }
+          - { label: Въздушен поток (вентилация), value: wind }
+          - { label: Вентилатор, value: fan }
+          - { label: Слънце (соларни системи), value: sun }
+          - { label: Капка (вода, бойлери), value: droplet }
+          - { label: Лист (енергийна ефективност), value: leaf }
+          - { label: Гаечен ключ, value: wrench }
+          - { label: Почистване, value: sparkles }
+          - { label: Щит, value: shield }
+      - name: tone
+        label: Цвят
+        widget: select
+        default: river
+        options:
+          - { label: Син (студено), value: cool }
+          - { label: Червен (топло), value: warm }
+          - { label: Зелен, value: green }
+          - { label: Тъмносин, value: river }
+      - { name: showInMenu, label: Показвай в главното меню, widget: boolean, default: false, hint: "На широк екран се побират до 3 категории; останалите са в мобилното меню и във футъра." }
+      - { name: menuHint, label: Подзаглавие в мобилното меню, widget: string, required: false, hint: "Напр. за свеж въздух" }
+      - name: interest
+        label: Бутон във формата за запитване
+        widget: select
+        required: false
+        options: ["Климатик", "Термопомпа", "Монтаж", "Профилактика", "Ремонт / сервиз", "Друго"]
+      - { name: order, label: Подредба, widget: number, value_type: int, default: 100 }
+
+  - name: projects
+    label: Нашите обекти
+    label_singular: Обект
+    description: "Дневник на монтажите. Не пишете точни адреси – само населено място и квартал. Снимките само със съгласие на клиента."
+    folder: src/content/projects
+    extension: md
+    format: frontmatter
+    create: true
+    slug: "{{year}}-{{month}}-{{town}}-{{hour}}{{minute}}"
+    identifier_field: summary
+    summary: "{{town}} · {{date}} · {{summary}}"
+    sortable_fields: [date, town]
+    media_folder: /src/assets/projects
+    public_folder: ../../assets/projects
+    fields:
+      - { name: town, label: Населено място, widget: string, hint: "Напр. Видин, Кула, Брегово" }
+      - { name: neighbourhood, label: Квартал (по желание), widget: string, required: false, hint: "Напр. ж.к. Химик – без улица и номер" }
+      - { name: date, label: Месец на монтажа, widget: datetime, date_format: "YYYY-MM-DD", time_format: false, format: "YYYY-MM-DD" }
+      - name: category
+        label: Категория
+        widget: relation
+        collection: categories
+        value_field: "{{slug}}"
+        search_fields: [name]
+        display_fields: [name]
+      - name: products
+        label: Монтирани продукти
+        widget: relation
+        collection: products
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: [title]
+        multiple: true
+        required: false
+      - { name: capacity, label: Мощност (по желание), widget: string, required: false, hint: "Напр. 12 000 BTU или 11 kW" }
+      - { name: summary, label: Едно изречение за обекта, widget: text, hint: "Напр. Два климатика в апартамент на последен етаж, монтаж за един ден." }
+      - { name: photos, label: Снимки (1–4), widget: image, multiple: true, hint: "Първата снимка е основната. Без лица и номера на коли." }
+      - { name: draft, label: Скрий от сайта (чернова), widget: boolean, default: false }
 
   - name: services
     label: Услуги

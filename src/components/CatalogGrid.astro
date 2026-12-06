@@ -1,19 +1,20 @@
 ---
 import ProductCard from "./ProductCard.astro";
 import type { Product } from "../lib/catalog";
-import { getBrandMap } from "../lib/catalog";
+import { getBrandMap, getCategoryMap } from "../lib/catalog";
 
 interface Props {
   products: Product[];
 }
 const { products } = Astro.props;
 const brandMap = await getBrandMap();
+const categoryMap = await getCategoryMap();
 ---
 
 {
   products.length ? (
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {products.map((p) => <ProductCard product={p} brand={brandMap.get(p.data.brand.id)} />)}
+      {products.map((p) => <ProductCard product={p} brand={brandMap.get(p.data.brand.id)} category={categoryMap.get(p.data.category.id)} />)}
     </div>
   ) : (
     <p class="rounded-[var(--radius-card)] bg-ink-50 p-8 text-center text-ink-600">Скоро ще добавим продукти в тази категория.</p>

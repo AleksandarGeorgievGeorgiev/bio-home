@@ -4,14 +4,17 @@ import Icon from "./Icon.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
 import drafts from "../data/drafts.json";
+import { getCategories, categoryHref } from "../lib/catalog";
+import { getProjects } from "../lib/projects";
 
 const year = new Date().getFullYear();
+const categories = (await getCategories()).map((c) => ({ href: categoryHref(c), label: c.data.name }));
 const links = [
-  { href: "/klimatici", label: "Климатици" },
-  { href: "/termopompi", label: "Термопомпи" },
+  ...categories,
   { href: "/uslugi", label: "Доставка и монтаж" },
   { href: "/profilaktika", label: "Профилактика на климатици" },
   { href: "/programa-chist-vazduh", label: "Програма „За по-чист въздух“" },
+  ...((await getProjects()).length ? [{ href: "/obekti", label: "Нашите обекти" }] : []),
   { href: "/vaprosi", label: "Въпроси и отговори" },
   { href: "/kontakti#zapitvane", label: "Запитване за оферта" },
 ].filter((l) => !drafts.pages.includes(l.href));

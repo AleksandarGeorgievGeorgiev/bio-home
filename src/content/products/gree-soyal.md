@@ -1,7 +1,7 @@
 ---
 title: "Gree Soyal"
 brand: gree
-category: klimatik
+category: klimatici
 type: "Стенен"
 summary: "Стилен инверторен климатик с висока ефективност и 5 години гаранция."
 image: ../../assets/products/gree-soyal.png

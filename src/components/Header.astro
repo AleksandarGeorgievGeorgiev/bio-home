@@ -5,13 +5,26 @@ import VidinSkyline from "./VidinSkyline.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
 import { cleanPath } from "../lib/seo";
+import { getCategories, categoryHref, toneColor } from "../lib/catalog";
 
 /** tone = цвят на „живака“ в термометъра под менюто */
-const nav: { href: string; label: string; icon: IconName; tone: string; hint: string }[] = [
-  { href: "/klimatici", label: "Климатици", icon: "snowflake", tone: "var(--color-frost-400)", hint: "за лятото" },
-  { href: "/termopompi", label: "Термопомпи", icon: "flame", tone: "var(--color-brand-500)", hint: "за зимата" },
-  { href: "/uslugi", label: "Услуги", icon: "wrench", tone: "var(--color-leaf-600)", hint: "монтаж и сервиз" },
-  { href: "/kontakti", label: "Контакти", icon: "pin", tone: "var(--color-river-800)", hint: "офис във Видин" },
+type NavItem = { href: string; label: string; icon: IconName; tone: string; hint: string; desktop: boolean };
+// Категориите с „Показвай в менюто“ (от CMS); на широк екран се побират до 3
+const MAX_DESKTOP_CATEGORIES = 3;
+const categoryItems: NavItem[] = (await getCategories())
+  .filter((c) => c.data.showInMenu)
+  .map((c, i) => ({
+    href: categoryHref(c),
+    label: c.data.name,
+    icon: c.data.icon,
+    tone: toneColor[c.data.tone],
+    hint: c.data.menuHint ?? "",
+    desktop: i < MAX_DESKTOP_CATEGORIES,
+  }));
+const nav: NavItem[] = [
+  ...categoryItems,
+  { href: "/uslugi", label: "Услуги", icon: "wrench", tone: toneColor.green, hint: "монтаж и сервиз", desktop: true },
+  { href: "/kontakti", label: "Контакти", icon: "pin", tone: toneColor.river, hint: "офис във Видин", desktop: true },
 ];
 const path = cleanPath(Astro.url.pathname);
 const isActive = (href: string) => path === href || path.startsWith(href + "/");
@@ -28,7 +41,7 @@ const shortPhone = phone.replace("+359 ", "0");
     <nav aria-label="Основна навигация" class="relative hidden lg:block" data-nav>
       <ul class="flex items-center lg:gap-1 xl:gap-2">
         {
-          nav.map((item) => (
+          nav.filter((item) => item.desktop).map((item) => (
             <li>
               <a
                 href={item.href}
@@ -41,7 +54,7 @@ const shortPhone = phone.replace("+359 ", "0");
                   isActive(item.href) ? "text-ink-950" : "text-ink-700 hover:text-ink-950",
                 ]}
               >
-                <span class="nav-icon" style={`color:${item.tone}`}>
+                <span class="nav-icon hidden xl:inline-flex" style={`color:${item.tone}`}>
                   <Icon name={item.icon} class="size-[18px]" />
                 </span>
                 {item.label}
@@ -57,13 +70,13 @@ const shortPhone = phone.replace("+359 ", "0");
     </nav>
 
     <div class="hidden items-center gap-3 lg:flex">
-      <a href={telHref(phone)} class="ring-phone group hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-ink-800 hover:text-brand-600 xl:flex">
+      <a href={telHref(phone)} class="ring-phone group hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-ink-800 hover:text-brand-600 2xl:flex">
         <span class="phone-icon inline-flex"><Icon name="phone" class="size-4" /></span>
         {shortPhone}
       </a>
       <a
         href="/kontakti#zapitvane"
-        class="cta inline-flex items-center gap-2 rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
+        class="cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
       >
         Поискай оферта
         <span class="cta-arrow inline-flex"><Icon name="arrow" class="size-4" /></span>
@@ -104,12 +117,12 @@ const shortPhone = phone.replace("+359 ", "0");
                 aria-current={isActive(item.href) ? "page" : undefined}
                 class="-mx-3 flex items-center gap-4 rounded-md px-3 py-3 text-2xl font-semibold hover:bg-white/5 aria-[current=page]:bg-white/10"
               >
-                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10" style={`color:${item.tone === "var(--color-river-800)" ? "var(--color-river-200)" : item.tone}`}>
+                <span class="grid size-11 shrink-0 place-items-center rounded-md bg-white/10" style={`color:${item.tone === toneColor.river ? "var(--color-river-200)" : item.tone}`}>
                   <Icon name={item.icon} class="size-5" />
                 </span>
                 <span>
                   {item.label}
-                  <span class="block text-sm font-normal text-river-200">{item.hint}</span>
+                  {item.hint && <span class="block text-sm font-normal text-river-200">{item.hint}</span>}
                 </span>
               </a>
             </li>
@@ -163,12 +176,23 @@ const shortPhone = phone.replace("+359 ", "0");
 
   /* Иконки, които оживяват при посочване */
   .nav-icon {
-    display: inline-flex;
     transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
   }
   .nav-link[data-icon="snowflake"]:hover .nav-icon,
   .nav-link[data-icon="snowflake"]:focus-visible .nav-icon {
     transform: rotate(120deg) scale(1.15);
+  }
+  .nav-link[data-icon="fan"]:hover .nav-icon,
+  .nav-link[data-icon="fan"]:focus-visible .nav-icon {
+    transform: rotate(180deg);
+  }
+  .nav-link[data-icon="wind"]:hover .nav-icon,
+  .nav-link[data-icon="wind"]:focus-visible .nav-icon {
+    animation: breeze 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes breeze {
+    from { transform: translateX(-2px); }
+    to { transform: translateX(3px); }
   }
   .nav-link[data-icon="flame"]:hover .nav-icon,
   .nav-link[data-icon="flame"]:focus-visible .nav-icon {

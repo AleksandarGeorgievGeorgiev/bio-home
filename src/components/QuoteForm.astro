@@ -2,15 +2,19 @@
 import Icon, { type IconName } from "./Icon.astro";
 import site from "../data/site.json";
 import { telHref } from "../lib/format";
-import { getProducts } from "../lib/catalog";
+import { getProducts, getCategories } from "../lib/catalog";
 import { interests } from "../lib/quote";
 import { TURNSTILE_ACTION, TURNSTILE_SITE_KEY, TURNSTILE_TEST_SITE_KEY } from "../lib/turnstile";
 
 const products = await getProducts();
-const productGroups = [
-  { label: "Климатици", items: products.filter((p) => p.data.category === "klimatik") },
-  { label: "Термопомпи", items: products.filter((p) => p.data.category === "termopompa") },
-];
+// Групи в падащото меню = категориите; data-interest избира бутона „Интересувам се от“
+const productGroups = (await getCategories())
+  .map((c) => ({
+    label: c.data.name,
+    interest: (interests as readonly string[]).includes(c.data.interest ?? "") ? c.data.interest : "Друго",
+    items: products.filter((p) => p.data.category.id === c.id),
+  }))
+  .filter((g) => g.items.length);
 const interestIcons: Record<(typeof interests)[number], IconName> = {
   Климатик: "snowflake",
   Термопомпа: "flame",
@@ -72,7 +76,7 @@ const label = "text-sm font-medium text-ink-800";
         <option value="">Не съм решил/а – посъветвайте ме</option>
         {
           productGroups.map((g) => (
-            <optgroup label={g.label}>
+            <optgroup label={g.label} data-interest={g.interest}>
               {g.items.map((p) => (
                 <option value={p.id}>{p.data.title}</option>
               ))}
@@ -133,8 +137,7 @@ const label = "text-sm font-medium text-ink-800";
   const productSelect = form?.querySelector<HTMLSelectElement>("#q-product");
   if (preset && productSelect?.querySelector(`option[value="${CSS.escape(preset)}"]`)) {
     productSelect.value = preset;
-    const group = productSelect.selectedOptions[0]?.closest("optgroup")?.label;
-    const interest = group === "Термопомпи" ? "Термопомпа" : "Климатик";
+    const interest = productSelect.selectedOptions[0]?.closest("optgroup")?.dataset.interest ?? "Друго";
     form?.querySelector<HTMLInputElement>(`input[name="interest"][value="${interest}"]`)?.click();
   }
 

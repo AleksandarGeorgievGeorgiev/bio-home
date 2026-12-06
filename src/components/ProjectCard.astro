@@ -1,0 +1,67 @@
+---
+import { Image } from "astro:assets";
+import Icon from "./Icon.astro";
+import type { Project } from "../lib/projects";
+import type { Category, Product } from "../lib/catalog";
+import { formatMonth, projectPlace } from "../lib/projects";
+
+interface Props {
+  project: Project;
+  category?: Category;
+  products: Product[];
+  brands: string[];
+}
+const { project, category, products, brands } = Astro.props;
+const d = project.data;
+const place = projectPlace(project);
+---
+
+<article
+  class="flex flex-col border-t-[3px] border-river-900 bg-white"
+  data-project
+  data-category={d.category.id}
+  data-town={d.town}
+  data-brands={brands.join(" ")}
+>
+  <div class="relative">
+    <div class="flex snap-x snap-mandatory overflow-x-auto rounded-b-[var(--radius-card)] [scrollbar-width:none]" aria-label={`Снимки – ${place}`}>
+      {
+        d.photos.map((photo, i) => (
+          <Image
+            src={photo}
+            alt={`${category?.data.name ?? "Монтаж"} – ${place}${d.photos.length > 1 ? `, снимка ${i + 1}` : ""}`}
+            widths={[400, 640, 900]}
+            sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
+            class="aspect-[4/3] w-full shrink-0 snap-start object-cover"
+            loading={i === 0 ? "lazy" : "lazy"}
+          />
+        ))
+      }
+    </div>
+    {d.photos.length > 1 && (
+      <span class="pointer-events-none absolute right-3 bottom-3 rounded bg-black/55 px-2 py-1 text-xs font-medium text-white">
+        {d.photos.length} снимки →
+      </span>
+    )}
+    {d.draft && <span class="absolute top-3 left-3 rounded bg-lamp px-2 py-1 text-xs font-bold text-ink-950">ЧЕРНОВА – само локално</span>}
+  </div>
+  <div class="flex flex-1 flex-col pt-3 pb-4">
+    <p class="flex flex-wrap items-center gap-x-2 text-sm text-ink-500">
+      <span class="inline-flex items-center gap-1 font-medium text-ink-700"><Icon name="pin" class="size-4" />{place}</span>
+      <span aria-hidden="true">·</span>
+      <time datetime={d.date.toISOString().slice(0, 7)}>{formatMonth(d.date)}</time>
+    </p>
+    <p class="mt-2 leading-relaxed text-ink-900">{d.summary}</p>
+    <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
+      {category && <span class="rounded bg-frost-100 px-2 py-1 text-xs font-medium text-river-900">{category.data.name}</span>}
+      {d.capacity && <span class="rounded bg-ink-50 px-2 py-1 text-xs font-medium text-ink-700">{d.capacity}</span>}
+      {
+        products.map((p) => (
+          <a href={`/produkti/${p.id}`} class="rounded bg-ink-50 px-2 py-1 text-xs font-medium text-ink-700 hover:bg-ink-100 hover:text-ink-950">
+            {p.data.title}
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</article>

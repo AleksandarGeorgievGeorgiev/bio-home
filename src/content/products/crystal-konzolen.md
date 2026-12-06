@@ -1,7 +1,7 @@
 ---
 title: "Crystal конзолен климатик"
 brand: crystal
-category: klimatik
+category: klimatici
 type: "Конзолен"
 summary: "Подов (конзолен) инверторен климатик – идеален за мансарди и помещения без място за стенен монтаж."
 image: ../../assets/products/crystal-console.png
