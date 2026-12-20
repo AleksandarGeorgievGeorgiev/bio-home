@@ -192,9 +192,13 @@ const productLd = {
         )
       }
 
-      <div class="prose-bg mt-10 border-t border-ink-100 pt-8">
-        <Content />
-      </div>
+      {
+        product.body?.trim() && (
+          <div class="prose-bg mt-10 border-t border-ink-100 pt-8">
+            <Content />
+          </div>
+        )
+      }
     </div>
   </section>
 

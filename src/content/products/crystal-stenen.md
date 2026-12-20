@@ -3,7 +3,7 @@ title: "Crystal стенен климатик"
 brand: crystal
 category: klimatici
 type: "Стенен"
-summary: "Инверторен климатик с отлично съотношение цена/качество и 3 години гаранция."
+summary: "Стенен инверторен климатик. 3 години гаранция. Монтажът е включен в цената."
 image: ../../assets/products/crystal-wall.png
 features:
   - "Инверторна технология"
@@ -24,5 +24,3 @@ variants:
 featured: false
 order: 5
 ---
-
-Стенните климатици Crystal са надеждно и икономично решение за дома и офиса.

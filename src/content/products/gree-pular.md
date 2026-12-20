@@ -3,7 +3,7 @@ title: "Gree Pular"
 brand: gree
 category: klimatici
 type: "Стенен"
-summary: "Достъпен и надежден инверторен климатик с 5 години гаранция."
+summary: "Стенен инверторен климатик. 5 години гаранция. Монтажът е включен в цената."
 image: ../../assets/products/gree-pular.png
 features:
   - "Инверторна технология"
@@ -30,5 +30,3 @@ variants:
 featured: true
 order: 4
 ---
-
-Gree Pular е отличен избор за всеки, който търси качествен инверторен климатик на достъпна цена.
