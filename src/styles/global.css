@@ -1,8 +1,8 @@
 @import "tailwindcss";
-@import "@fontsource-variable/rubik";
+@import "@fontsource-variable/roboto";
 
 @theme {
-  --font-sans: "Rubik Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Roboto Variable", ui-sans-serif, system-ui, sans-serif;
 
   /* Видин: нощният Дунав, червено и зелено от логото, топла светлина от прозорците на Баба Вида */
   --color-ink-950: #0b1d2a;

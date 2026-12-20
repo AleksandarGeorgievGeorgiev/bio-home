@@ -232,6 +232,38 @@ collections:
   - name: settings
     label: Настройки
     files:
+      - name: prices
+        label: Ценоразпис (страница „Услуги“)
+        file: src/data/prices.json
+        format: json
+        fields:
+          - { name: sizes, label: Колони (мощности), widget: list, field: { name: size, label: Мощност, widget: string }, hint: "Обикновено три: до 14 000 BTU, 15 000 – 24 000 BTU, над 24 000 BTU" }
+          - name: table
+            label: Таблица с цени
+            label_singular: Ред
+            widget: list
+            summary: "{{fields.service}}"
+            fields:
+              - { name: service, label: Услуга, widget: string }
+              - { name: note, label: Бележка под услугата, widget: string, required: false }
+              - { name: prices, label: "Цени по колони (число без €, „вкл.“ или празно = „По запитване“)", widget: list, field: { name: price, label: Цена, widget: string, required: false } }
+          - { name: tableNote, label: Бележка под таблицата, widget: string, required: false }
+          - name: groups
+            label: Други цени
+            label_singular: Група
+            widget: list
+            summary: "{{fields.title}}"
+            fields:
+              - { name: title, label: Заглавие, widget: string }
+              - { name: short, label: Кратко описание, widget: string, required: false }
+              - name: items
+                label: Редове
+                widget: list
+                summary: "{{fields.label}} – {{fields.price}}"
+                fields:
+                  - { name: label, label: Услуга, widget: string }
+                  - { name: price, label: "Цена (число без €; празно = „По запитване“)", widget: string, required: false }
+          - { name: conditions, label: Условия (под цените), widget: list, field: { name: condition, label: Условие, widget: string } }
       - name: site
         label: Фирмени данни и контакти
         file: src/data/site.json

@@ -3,7 +3,7 @@ title: "Atlantic Alfea Excellia"
 brand: atlantic
 category: termopompi
 type: "Сплит термопомпа въздух-вода"
-summary: "Високоефективна термопомпа въздух-вода с вътрешни компоненти от Fujitsu General."
+summary: "Сплит термопомпа въздух-вода с вграден буферен съд 16 л. Вътрешни компоненти Fujitsu General."
 features:
   - "COP до 4.3 (+7 °C / +35 °C)"
   - "Контролер Navistem 400S"
@@ -25,5 +25,3 @@ variants:
 featured: true
 order: 10
 ---
-
-Atlantic Alfea Excellia е проверено решение за отопление, охлаждане и битова гореща вода в еднофамилни къщи.

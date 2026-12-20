@@ -4,61 +4,132 @@ import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import Icon from "../components/Icon.astro";
 import ContactBand from "../components/ContactBand.astro";
+import { prices, priceText, isAskPrice } from "../lib/prices";
 import { formatPrice } from "../lib/format";
 
+// Ценоразписът е в src/data/prices.json (CMS → Настройки → Ценоразпис),
+// а „какво е включено“ и останалите услуги – в колекцията „Услуги“.
 const services = (await getCollection("services")).sort((a, b) => a.data.order - b.data.order);
-const rendered = await Promise.all(services.map(async (s) => ({ s, Content: (await render(s)).Content })));
+const cardIds = ["montazh", "profilaktika"];
+const cards = await Promise.all(
+  services.filter((s) => cardIds.includes(s.id)).map(async (s) => ({ s, Content: (await render(s)).Content })),
+);
+const others = await Promise.all(
+  services.filter((s) => !cardIds.includes(s.id)).map(async (s) => ({ s, Content: (await render(s)).Content })),
+);
 ---
 
-<Base title="Монтаж, доставка и сервиз на климатици във Видин" breadcrumbs={[{ name: "Услуги", href: "/uslugi" }]} description="Доставка, монтаж, годишна профилактика и сервиз на климатици и термопомпи във Видин и областта.">
-  <PageHeader
-    eyebrow="Услуги"
-    title="Доставка, монтаж и грижа за вашата система"
-    lead="От избора на модел до годишната профилактика – поемаме всичко, за да работи климатикът или термопомпата ви безупречно."
-  >
-    <nav aria-label="Услуги" class="mt-8 flex flex-wrap gap-2">
-      {services.map((s) => <a href={`#${s.id}`} class="inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-medium text-white ring-1 ring-white/30 hover:bg-white/10">{s.data.title}</a>)}
-    </nav>
-  </PageHeader>
+<Base
+  title="Цени за монтаж и профилактика на климатици във Видин"
+  description="Цени за монтаж, профилактика, демонтаж и сервиз на климатици във Видин и областта – по мощност на климатика, с описание какво е включено."
+  breadcrumbs={[{ name: "Услуги", href: "/uslugi" }]}
+>
+  <PageHeader eyebrow="Услуги" title="Услуги и цени" lead="Намерете мощността на климатика си и вижте цената." />
 
-  <div class="container-page mt-12 space-y-12">
-    {
-      rendered.map(({ s, Content }) => (
-        <section id={s.id} class="grid scroll-mt-28 gap-8 border-t-[3px] border-river-900 pt-8 pb-4 lg:grid-cols-[1fr_1.2fr]">
-          <div>
-            <span class="flex size-12 items-center justify-center rounded-md bg-frost-100 text-river-900">
-              <Icon name={s.data.icon} class="size-6" />
-            </span>
-            <h2 class="mt-5 text-2xl font-bold tracking-tight text-ink-950">{s.data.title}</h2>
-            <p class="mt-3 text-ink-600">{s.data.summary}</p>
-            {s.data.prices.length > 0 && (
-              <dl class="mt-6 divide-y divide-ink-100 rounded-[var(--radius-card)] bg-frost-50 px-5">
-                {s.data.prices.map((p) => (
-                  <div class="flex items-baseline justify-between gap-4 py-3.5">
-                    <dt class="text-sm text-ink-700">
-                      {p.label}
-                      {p.note && <span class="block text-xs text-ink-500">{p.note}</span>}
-                    </dt>
-                    <dd class="shrink-0 font-semibold text-ink-950">{p.note ? "+ " : ""}{formatPrice(p.price)}</dd>
-                  </div>
+  <section class="container-page mt-10" aria-labelledby="price-table">
+    <h2 id="price-table" class="sr-only">Цени по мощност</h2>
+    <div class="overflow-x-auto rounded-[var(--radius-card)] border border-ink-100">
+      <table class="w-full min-w-[560px] text-left">
+        <thead class="bg-river-900 text-white">
+          <tr>
+            <th scope="col" class="px-4 py-3 font-semibold">Услуга</th>
+            {prices.sizes.map((s) => <th scope="col" class="px-4 py-3 text-right font-semibold whitespace-nowrap">{s}</th>)}
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-ink-100">
+          {
+            prices.table.map((row) => (
+              <tr class="even:bg-ink-50/60">
+                <th scope="row" class="px-4 py-3.5 font-medium text-ink-950">
+                  {row.service}
+                  {row.note && <span class="block text-xs font-normal text-ink-500">{row.note}</span>}
+                </th>
+                {prices.sizes.map((_, i) => (
+                  <td class:list={["px-4 py-3.5 text-right whitespace-nowrap", isAskPrice(row.prices[i]) ? "text-ink-500" : "font-semibold text-ink-950"]}>
+                    {priceText(row.prices[i])}
+                  </td>
                 ))}
-              </dl>
-            )}
-          </div>
-          <div class="prose-bg">
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+    {prices.tableNote && <p class="mt-3 text-sm text-ink-500">{prices.tableNote}</p>}
+  </section>
+
+  <section class="container-page mt-12 grid gap-6 md:grid-cols-2" aria-label="Какво е включено">
+    {
+      cards.map(({ s, Content }) => (
+        <div id={s.id} class="scroll-mt-28 rounded-[var(--radius-card)] bg-frost-50 p-6">
+          <h2 class="text-xl font-bold text-ink-950">{s.data.title}</h2>
+          <p class="mt-1 text-sm text-ink-600">{s.data.summary}</p>
+          <div class="prose-bg mt-4">
             <Content />
-            {s.id === "profilaktika" && (
-              <p>
-                <a href="/profilaktika" class="font-semibold text-river-900 underline underline-offset-4 hover:text-brand-600">
-                  Повече за профилактиката и кога да я направите →
-                </a>
-              </p>
-            )}
           </div>
-        </section>
+          {s.data.prices
+            .filter((p) => p.note)
+            .map((p) => (
+              <p class="mt-4 text-sm text-ink-700">
+                {p.label}: <strong>+ {formatPrice(p.price)}</strong>
+              </p>
+            ))}
+          {s.id === "profilaktika" && (
+            <a href="/profilaktika" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-river-900 hover:text-brand-600">
+              Повече за профилактиката <Icon name="arrow" class="size-4" />
+            </a>
+          )}
+        </div>
       ))
     }
-  </div>
+  </section>
+
+  <section class="container-page mt-12 grid gap-10 lg:grid-cols-3" aria-label="Други цени">
+    {
+      prices.groups.map((g) => (
+        <div>
+          <h2 class="text-xl font-bold text-ink-950">{g.title}</h2>
+          {g.short && <p class="mt-1 text-sm text-ink-600">{g.short}</p>}
+          <div class="mt-3 divide-y divide-ink-100 border-y border-ink-100 text-[15px]">
+            {g.items.map((it) => (
+              <div class="flex items-baseline justify-between gap-4 py-3">
+                <span class="text-ink-800">{it.label}</span>
+                <span class:list={["shrink-0 whitespace-nowrap", isAskPrice(it.price) ? "text-ink-500" : "font-semibold text-ink-950"]}>
+                  {priceText(it.price)}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))
+    }
+  </section>
+
+  {
+    others.length > 0 && (
+      <section class="container-page mt-14 border-t border-ink-100 pt-10" aria-labelledby="more-services">
+        <h2 id="more-services" class="text-2xl font-bold tracking-tight text-ink-950">Още услуги</h2>
+        <div class="mt-6 grid gap-8 md:grid-cols-3">
+          {others.map(({ s, Content }) => (
+            <div id={s.id} class="scroll-mt-28">
+              <h3 class="flex items-center gap-2 font-semibold text-ink-950">
+                <Icon name={s.data.icon} class="size-5 text-river-900" />
+                {s.data.title}
+              </h3>
+              <p class="mt-2 text-sm text-ink-600">{s.data.summary}</p>
+              <div class="prose-bg mt-2 text-sm">
+                <Content />
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <ul class="container-page mt-10 space-y-1 text-sm text-ink-500">
+    {prices.conditions.map((c) => <li>{c}</li>)}
+  </ul>
 
   <ContactBand />
 </Base>

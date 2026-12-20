@@ -3,7 +3,7 @@ title: "Williams Aurora"
 brand: williams
 category: klimatici
 type: "Стенен"
-summary: "Енергийно ефективен инверторен климатик. Монтажът се заплаща допълнително."
+summary: "Стенен инверторен климатик. Монтажът се заплаща отделно – вижте цените в таблицата."
 image: ../../assets/products/williams-aurora.png
 features:
   - "Инверторна технология"
@@ -36,5 +36,3 @@ variants:
 featured: false
 order: 7
 ---
-
-Williams Aurora е модерен инверторен климатик с добро съотношение между цена и енергийна ефективност.
