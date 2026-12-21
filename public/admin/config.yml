@@ -4,8 +4,10 @@ backend:
   name: github
   repo: AleksandarGeorgievGeorgiev/bio-home
   branch: dev
-  # Вход за редакторите през GitHub App (https://github.com/sveltia/sveltia-cms-auth)
-  base_url: https://sveltia-cms-auth.bulsoft24.workers.dev
+  # Вход за редакторите през Sveltia CMS Additions (https://sveltiacms.app/en/docs/additions):
+  # собствени акаунти без GitHub, роли admin/editor/viewer. Потребителите се управляват в CMS → Administration.
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.bulsoft24.workers.dev
   commit_messages:
     create: "Добавяне на {{collection}} „{{slug}}“"
     update: "Редакция на {{collection}} „{{slug}}“"
@@ -101,7 +103,7 @@ collections:
           - { label: Въздушен поток (вентилация), value: wind }
           - { label: Вентилатор, value: fan }
           - { label: Слънце (соларни системи), value: sun }
-          - { label: Капка (вода, бойлери), value: droplet }
+          - { label: "Капка (вода, бойлери)", value: droplet }
           - { label: Лист (енергийна ефективност), value: leaf }
           - { label: Гаечен ключ, value: wrench }
           - { label: Почистване, value: sparkles }
