@@ -34,7 +34,6 @@ const chip =
   noindex={cards.every((c) => c.project.data.draft)}
 >
   <PageHeader
-    eyebrow="Нашите обекти"
     title="Монтажи, които сме направили"
     lead="Снимки от обекти във Видин и областта."
   />
@@ -83,7 +82,7 @@ const chip =
     {
       cards.length > 0 ? (
         <>
-          <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
+          <div class="grid gap-x-8 gap-y-14 sm:grid-cols-2" data-project-grid>
             {cards.map((c) => <ProjectCard {...c} />)}
           </div>
           <p class="mt-8 hidden rounded-[var(--radius-card)] bg-ink-50 p-8 text-center text-ink-600" data-filter-empty>

@@ -13,10 +13,10 @@ const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/$
 ---
 
 <Base title="Контакти и запитване – Видин" breadcrumbs={[{ name: "Контакти", href: "/kontakti" }]} description={`Свържете се с ${site.name} – ${site.address.street}, ${site.address.city}. Тел. ${site.phones.join(", ")}.`}>
-  <PageHeader eyebrow="Контакти" title="Свържете се с нас" lead="Изпратете запитване или се обадете в работно време." />
+  <PageHeader title="Свържете се с нас" lead="Изпратете запитване или се обадете в работно време." />
 
   <section class="container-page mt-10 mb-20 grid gap-10 lg:mb-28 lg:grid-cols-[1.4fr_1fr]">
-    <div id="zapitvane" class="scroll-mt-28 border-t-[3px] border-river-900 pt-8">
+    <div id="zapitvane" class="scroll-mt-28">
       <h2 class="text-2xl font-bold tracking-tight text-ink-950">Запитване за оферта</h2>
       <p class="mt-2 mb-8 text-ink-600">Полетата със <span class="text-brand-600">*</span> са задължителни.</p>
       <QuoteForm />
@@ -54,15 +54,15 @@ const mapLink = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=18/$
       <div class="overflow-hidden rounded-[var(--radius-card)] border border-ink-100">
         <iframe title={`Карта – ${site.address.street}, ${site.address.city}`} src={mapSrc} class="h-72 w-full" loading="lazy"></iframe>
         <a href={mapLink} target="_blank" rel="noopener" class="flex items-center justify-between px-5 py-3 text-sm font-medium text-ink-700 hover:text-brand-600">
-          Отвори голяма карта <Icon name="arrow" class="size-4" />
+          Отворете голяма карта
         </a>
       </div>
 
-      <div class="rounded-[var(--radius-card)] border border-ink-100 p-8">
+      <div>
         <h2 class="text-lg font-semibold text-ink-950">Партньори</h2>
         <ul class="mt-4 space-y-2">
           {site.partners.map((p) => (
-            <li><a href={p.url} target="_blank" rel="noopener" class="text-ink-700 hover:text-brand-600">{p.name} ↗</a></li>
+            <li><a href={p.url} target="_blank" rel="noopener" class="text-ink-700 hover:text-brand-600">{p.name}</a></li>
           ))}
         </ul>
       </div>

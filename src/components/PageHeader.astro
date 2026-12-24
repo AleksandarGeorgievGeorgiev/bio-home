@@ -2,17 +2,15 @@
 import VidinSkyline from "./VidinSkyline.astro";
 
 interface Props {
-  eyebrow?: string;
   title: string;
   lead?: string;
 }
-const { eyebrow, title, lead } = Astro.props;
+const { title, lead } = Astro.props;
 ---
 
 <section class="relative overflow-hidden bg-river-900 text-white">
   <div class="container-page relative pt-10 pb-4 lg:pt-14">
-    {eyebrow && <p class="text-sm font-medium text-river-300">{eyebrow}</p>}
-    <h1 class="mt-2 max-w-3xl text-4xl font-bold tracking-tight text-balance lg:text-5xl">{title}</h1>
+    <h1 class="max-w-3xl text-4xl font-bold tracking-tight text-balance lg:text-5xl">{title}</h1>
     {lead && <p class="mt-4 max-w-2xl text-lg leading-relaxed text-river-200 text-pretty">{lead}</p>}
     <slot />
   </div>

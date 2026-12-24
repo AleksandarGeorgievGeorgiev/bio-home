@@ -7,7 +7,7 @@ import Icon from "../../components/Icon.astro";
 import CatalogGrid from "../../components/CatalogGrid.astro";
 import site from "../../data/site.json";
 import { getProducts, getBrandMap, getCategoryMap, categoryHref } from "../../lib/catalog";
-import { formatPrice, startingPrice, telHref } from "../../lib/format";
+import { formatCapacity, formatPrice, startingPrice, telHref } from "../../lib/format";
 
 export const getStaticPaths = (async () => {
   const products = await getProducts();
@@ -36,7 +36,7 @@ const quoteHref = `/kontakti?produkt=${product.id}#zapitvane`;
 
 const prices = d.variants.map((v) => v.price).filter((p): p is number => typeof p === "number");
 const to = prices.length ? Math.max(...prices) : null;
-const sizes = d.variants.map((v) => v.capacity).filter(Boolean);
+const sizes = d.variants.map((v) => formatCapacity(v.capacity)).filter(Boolean);
 const kind = category.singular.toLowerCase();
 
 // SEO: заглавие и описание с град, цена, мощности и гаранция
@@ -121,16 +121,8 @@ const productLd = {
     </div>
 
     <div>
-      {brand && <p class="text-sm font-semibold text-brand-600">{brand.data.name}</p>}
-      <h1 class="mt-2 text-4xl font-bold tracking-tight text-ink-950 lg:text-5xl">{d.title}</h1>
+      <h1 class="text-4xl font-bold tracking-tight text-ink-950 lg:text-5xl">{d.title}</h1>
       <p class="mt-4 text-lg leading-relaxed text-ink-600">{d.summary}</p>
-
-      <div class="mt-6 flex flex-wrap gap-2">
-        {d.type && <span class="rounded-full bg-ink-50 px-3 py-1.5 text-sm font-medium text-ink-700">{d.type}</span>}
-        {d.energyClassCooling && <span class="rounded-full bg-frost-100 px-3 py-1.5 text-sm font-medium text-frost-600">Охлаждане {d.energyClassCooling}</span>}
-        {d.energyClassHeating && <span class="rounded-full bg-brand-50 px-3 py-1.5 text-sm font-medium text-brand-700">Отопление {d.energyClassHeating}</span>}
-        {d.warrantyYears && <span class="rounded-full bg-leaf-50 px-3 py-1.5 text-sm font-medium text-leaf-700">{d.warrantyYears} г. гаранция</span>}
-      </div>
 
       <!-- Варианти и цени -->
       <div class="mt-8 overflow-hidden rounded-[var(--radius-card)] border border-ink-100">
@@ -152,7 +144,7 @@ const productLd = {
                     {hasModel && v.model && <span class="block text-xs text-ink-500">{v.model}</span>}
                     {hasNote && v.note && <span class="block text-xs text-ink-500">{v.note}</span>}
                   </td>
-                  {hasCapacity && <td class="px-4 py-3.5 text-ink-700">{v.capacity ?? "—"}</td>}
+                  {hasCapacity && <td class="px-4 py-3.5 text-ink-700">{formatCapacity(v.capacity) || "—"}</td>}
                   <td class:list={["px-4 py-3.5 text-right font-semibold", typeof v.price === "number" ? "text-ink-950" : "text-ink-500"]}>
                     {formatPrice(v.price)}
                   </td>
@@ -169,10 +161,10 @@ const productLd = {
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
         <a href={quoteHref} class="inline-flex items-center justify-center gap-2 rounded-md bg-brand-600 px-6 py-3.5 font-semibold text-white hover:bg-brand-700">
-          Поискай оферта <Icon name="arrow" class="size-4" />
+          Поискайте оферта
         </a>
         <a href={telHref(site.phones[0])} class="inline-flex items-center justify-center gap-2 rounded-md border border-ink-200 px-6 py-3.5 font-semibold text-ink-900 hover:border-ink-300">
-          <Icon name="phone" class="size-4" /> {site.phones[0]}
+          <Icon name="phone" class="size-4" /> {site.phones[0].replace("+359 ", "0")}
         </a>
       </div>
 
@@ -205,7 +197,7 @@ const productLd = {
   {
     related.length > 0 && (
       <section class="container-page mt-24">
-        <h2 class="mb-8 text-2xl font-bold tracking-tight text-ink-950">Може да ви харесат още</h2>
+        <h2 class="mb-8 text-2xl font-bold tracking-tight text-ink-950">Още {category.plural.toLowerCase()}</h2>
         <CatalogGrid products={related} />
       </section>
     )

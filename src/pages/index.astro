@@ -1,4 +1,5 @@
 ---
+import { Image } from "astro:assets";
 import Base from "../layouts/Base.astro";
 import Icon from "../components/Icon.astro";
 import VidinSkyline from "../components/VidinSkyline.astro";
@@ -13,6 +14,7 @@ import site from "../data/site.json";
 import { getCollection } from "astro:content";
 import { getProducts } from "../lib/catalog";
 import { telHref, formatPrice } from "../lib/format";
+import { getProjects, projectPlace, formatMonth } from "../lib/projects";
 
 const featured = (await getProducts((p) => p.data.featured)).slice(0, 3);
 const acs = await getProducts((p) => p.data.category.id === "klimatici");
@@ -20,6 +22,20 @@ const allIncluded = acs.length > 0 && acs.every((p) => p.data.installationInclud
 const faq = await getFaq((f) => f.data.featured);
 const maintenance = (await getCollection("services")).find((s) => s.id === "profilaktika");
 const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === "number")?.price;
+const latest = (await getProjects())[0];
+const work = [
+  { href: "/uslugi#dostavka", title: "Безплатна доставка", text: "До адрес във Видин и областта." },
+  {
+    href: "/uslugi#montazh",
+    title: allIncluded ? "Монтаж в цената" : "Монтаж",
+    text: allIncluded ? "Стандартният монтаж е включен при всички климатици." : "Включен е при моделите с надпис „с монтаж“.",
+  },
+  {
+    href: "/profilaktika",
+    title: "Годишна профилактика",
+    text: fromMaintenance ? `Почистване и проверка от ${formatPrice(fromMaintenance)}.` : "Почистване и проверка.",
+  },
+];
 ---
 
 <Base
@@ -60,8 +76,8 @@ const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === 
       <div>
         <h2 id="featured-title" class="text-2xl font-bold tracking-tight text-ink-950">Препоръчани модели</h2>
       </div>
-      <a href="/klimatici" class="inline-flex items-center gap-2 font-semibold text-river-900 hover:text-brand-600">
-        Всички климатици <Icon name="arrow" class="size-4" />
+      <a href="/klimatici" class="font-semibold text-river-900 underline decoration-river-300 underline-offset-4 hover:text-brand-600">
+        Всички климатици
       </a>
     </div>
     <div class="mt-8">
@@ -69,20 +85,36 @@ const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === 
     </div>
   </section>
 
-  <section class="container-page mt-16" aria-label="Услуги">
-    <div class="grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-ink-100 bg-ink-100 md:grid-cols-3">
-    <a href="/uslugi#dostavka" class="bg-white p-6 hover:bg-ink-50">
-      <h3 class="font-semibold text-ink-950">Безплатна доставка</h3>
-      <p class="mt-1 text-sm text-ink-600">До адрес във Видин и областта.</p>
-    </a>
-    <a href="/uslugi#montazh" class="bg-white p-6 hover:bg-ink-50">
-      <h3 class="font-semibold text-ink-950">Монтаж в цената</h3>
-      <p class="mt-1 text-sm text-ink-600">{allIncluded ? "Важи за всички климатици, които продаваме." : "При моделите с етикет „Монтаж в цената“."}</p>
-    </a>
-    <a href="/profilaktika" class="bg-white p-6 hover:bg-ink-50">
-      <h3 class="font-semibold text-ink-950">Годишна профилактика</h3>
-      <p class="mt-1 text-sm text-ink-600">{fromMaintenance ? `Почистване и проверка от ${formatPrice(fromMaintenance)}.` : "Почистване и проверка."}</p>
-    </a>
+  <!-- Снимка от последния обект + какво правим -->
+  <section class="container-page mt-20 grid items-center gap-10 lg:grid-cols-[1.35fr_1fr] lg:gap-16" aria-labelledby="work-title">
+    {
+      latest && (
+        <a href="/obekti" class="group block">
+          <Image
+            src={latest.data.photos[0]}
+            alt={latest.data.summary}
+            widths={[480, 760, 1100]}
+            sizes="(min-width: 1024px) 700px, 92vw"
+            class="aspect-[3/2] w-full rounded-[var(--radius-card)] object-cover"
+          />
+          <span class="mt-3 block text-ink-700">{latest.data.summary}</span>
+          <span class="mt-1 block text-sm text-ink-500">{projectPlace(latest)}, {formatMonth(latest.data.date)}</span>
+        </a>
+      )
+    }
+    <div>
+      <h2 id="work-title" class="text-3xl font-bold tracking-tight text-ink-950">Доставяме, монтираме и поддържаме</h2>
+      <dl class="mt-6 space-y-5">
+        {
+          work.map((w) => (
+            <div>
+              <dt><a href={w.href} class="text-lg font-semibold text-river-900 underline decoration-river-300 underline-offset-4 hover:text-brand-600">{w.title}</a></dt>
+              <dd class="mt-1 text-ink-700">{w.text}</dd>
+            </div>
+          ))
+        }
+      </dl>
+      {latest && <a href="/obekti" class="mt-8 inline-flex rounded-md bg-river-900 px-6 py-3.5 font-semibold text-white hover:bg-river-800">Вижте обектите ни</a>}
     </div>
   </section>
 
@@ -91,8 +123,8 @@ const fromMaintenance = maintenance?.data.prices.find((p) => typeof p.price === 
       <section class="container-page mt-16 grid gap-8 lg:grid-cols-[1fr_2fr]" aria-labelledby="faq-title">
         <div>
           <h2 id="faq-title" class="text-2xl font-bold tracking-tight text-ink-950">Често задавани въпроси</h2>
-          <a href="/vaprosi" class="mt-4 inline-flex items-center gap-2 font-semibold text-river-900 hover:text-brand-600">
-            Всички въпроси <Icon name="arrow" class="size-4" />
+          <a href="/vaprosi" class="mt-4 inline-block font-semibold text-river-900 underline decoration-river-300 underline-offset-4 hover:text-brand-600">
+            Всички въпроси
           </a>
         </div>
         <FaqList items={faq} />

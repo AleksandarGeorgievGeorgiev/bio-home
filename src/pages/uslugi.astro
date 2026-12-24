@@ -2,7 +2,6 @@
 import { getCollection, render } from "astro:content";
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
-import Icon from "../components/Icon.astro";
 import ContactBand from "../components/ContactBand.astro";
 import { prices, priceText, isAskPrice } from "../lib/prices";
 import { formatPrice } from "../lib/format";
@@ -24,7 +23,7 @@ const others = await Promise.all(
   description="Цени за монтаж, профилактика, демонтаж и сервиз на климатици във Видин и областта според мощността на климатика."
   breadcrumbs={[{ name: "Услуги", href: "/uslugi" }]}
 >
-  <PageHeader eyebrow="Услуги" title="Услуги и цени" lead="Намерете мощността на климатика си и вижте цената." />
+  <PageHeader title="Услуги и цени" lead="Намерете мощността на климатика си и вижте цената." />
 
   <section class="container-page mt-10" aria-labelledby="price-table">
     <h2 id="price-table" class="sr-only">Цени по мощност</h2>
@@ -58,10 +57,10 @@ const others = await Promise.all(
     {prices.tableNote && <p class="mt-3 text-sm text-ink-500">{prices.tableNote}</p>}
   </section>
 
-  <section class="container-page mt-12 grid gap-6 md:grid-cols-2" aria-label="Какво е включено">
+  <section class="container-page mt-12 grid gap-10 md:grid-cols-2 lg:gap-16" aria-label="Какво е включено">
     {
       cards.map(({ s, Content }) => (
-        <div id={s.id} class="scroll-mt-28 rounded-[var(--radius-card)] bg-frost-50 p-6">
+        <div id={s.id} class="scroll-mt-28">
           <h2 class="text-xl font-bold text-ink-950">{s.data.title}</h2>
           <p class="mt-1 text-sm text-ink-600">{s.data.summary}</p>
           <div class="prose-bg mt-4">
@@ -75,8 +74,8 @@ const others = await Promise.all(
               </p>
             ))}
           {s.id === "profilaktika" && (
-            <a href="/profilaktika" class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-river-900 hover:text-brand-600">
-              Повече за профилактиката <Icon name="arrow" class="size-4" />
+            <a href="/profilaktika" class="mt-4 inline-block text-sm font-semibold text-river-900 underline decoration-river-300 underline-offset-4 hover:text-brand-600">
+              Повече за профилактиката
             </a>
           )}
         </div>
@@ -112,8 +111,7 @@ const others = await Promise.all(
         <div class="mt-6 grid gap-8 md:grid-cols-3">
           {others.map(({ s, Content }) => (
             <div id={s.id} class="scroll-mt-28">
-              <h3 class="flex items-center gap-2 font-semibold text-ink-950">
-                <Icon name={s.data.icon} class="size-5 text-river-900" />
+              <h3 class="font-semibold text-ink-950">
                 {s.data.title}
               </h3>
               <p class="mt-2 text-sm text-ink-600">{s.data.summary}</p>

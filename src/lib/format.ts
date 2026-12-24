@@ -19,3 +19,8 @@ export function startingPrice(variants: { price?: number | null }[]) {
 export function telHref(phone: string) {
   return `tel:${phone.replace(/[^\d+]/g, "")}`;
 }
+
+/** "9000 BTU" и "9 000 BTU" се показват еднакво: "9 000 BTU" */
+export function formatCapacity(capacity?: string | null) {
+  return (capacity ?? "").replace(/^(\d{1,2})\s?(\d{3})(?=\s*BTU)/i, "$1 $2");
+}
