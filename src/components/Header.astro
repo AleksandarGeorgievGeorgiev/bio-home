@@ -38,7 +38,7 @@ const phone = site.phones[0];
 const shortPhone = phone.replace("+359 ", "0");
 ---
 
-<header class="site-header sticky top-0 z-40 bg-white" data-header>
+<header class="site-header sticky top-0 z-40" data-header>
   <div class="container-page flex items-center justify-between gap-6 transition-[height] duration-300 h-16 lg:h-20 header-row">
     <a href="/" class="logo shrink-0" aria-label={`${site.name} – начало`}>
       <BrandLogo class="h-10 w-auto transition-transform duration-300 sm:h-12 xl:h-14" />
@@ -88,8 +88,7 @@ const shortPhone = phone.replace("+359 ", "0");
         href="/kontakti#zapitvane"
         class="cta inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md bg-brand-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-700"
       >
-        Поискай оферта
-        <span class="cta-arrow inline-flex"><Icon name="arrow" class="size-4" /></span>
+        Поискайте оферта
       </a>
     </div>
 
@@ -116,7 +115,7 @@ const shortPhone = phone.replace("+359 ", "0");
   </svg>
 
   <!-- Мобилно меню на цял екран: нощен Видин -->
-  <div id="mobile-menu" class="mobile-menu fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-river-900 text-white lg:hidden" data-menu hidden>
+  <div id="mobile-menu" class="mobile-menu fixed inset-x-0 bottom-0 top-16 z-40 flex flex-col overflow-y-auto bg-river-900 text-white lg:hidden" data-menu>
     <nav aria-label="Мобилна навигация" class="container-page flex-1 pt-6">
       <ul class="space-y-1">
         {
@@ -143,7 +142,7 @@ const shortPhone = phone.replace("+359 ", "0");
         <a href={telHref(phone)} class="flex items-center justify-center gap-2 rounded-md bg-white/10 px-5 py-3.5 text-lg font-semibold ring-1 ring-white/25">
           <Icon name="phone" class="size-5" /> {shortPhone}
         </a>
-        <a href="/kontakti#zapitvane" class="rounded-md bg-brand-600 px-5 py-3.5 text-center text-lg font-semibold">Поискай оферта</a>
+        <a href="/kontakti#zapitvane" class="rounded-md bg-brand-600 px-5 py-3.5 text-center text-lg font-semibold">Поискайте оферта</a>
       </div>
     </nav>
     <VidinSkyline class="mt-8 block h-32 shrink-0" />
@@ -151,6 +150,26 @@ const shortPhone = phone.replace("+359 ", "0");
 </header>
 
 <style>
+  /* Матово стъкло при скрол. На ::before, защото backdrop-filter върху хедъра би счупил менюто на цял екран */
+  .site-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: #fff;
+    transition: background-color 0.25s;
+  }
+  .site-header[data-scrolled]::before {
+    background: rgb(255 255 255 / 0.93);
+    backdrop-filter: blur(18px) saturate(180%);
+  }
+  @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+    .site-header[data-scrolled]::before {
+      background: #fff;
+      backdrop-filter: none;
+    }
+  }
+
   /* Свиване при скрол */
   .site-header[data-scrolled] .header-row {
     height: 3.75rem;
@@ -222,12 +241,6 @@ const shortPhone = phone.replace("+359 ", "0");
   .ring-phone:focus-visible .phone-icon {
     animation: ring 0.6s ease-in-out 2;
   }
-  .cta-arrow {
-    transition: transform 0.25s;
-  }
-  .cta:hover .cta-arrow {
-    transform: translateX(3px);
-  }
   @keyframes flicker {
     0% { transform: scale(1, 1) rotate(-4deg); }
     100% { transform: scale(1.1, 1.25) rotate(4deg); }
@@ -275,30 +288,47 @@ const shortPhone = phone.replace("+359 ", "0");
   [aria-expanded="true"] .burger i:nth-child(2) { opacity: 0; }
   [aria-expanded="true"] .burger i:nth-child(3) { top: 7px; transform: rotate(-45deg); }
 
-  /* Мобилното меню влиза отгоре, пунктовете един след друг */
-  .mobile-menu:not([hidden]) {
-    animation: drop 0.3s ease-out;
+  /* Мобилното меню се спуска от хедъра и се прибира по същия път; може да се обърне по средата */
+  .mobile-menu {
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition:
+      clip-path 0.32s cubic-bezier(0.32, 0.72, 0, 1),
+      visibility 0s 0.32s;
   }
-  .mobile-menu:not([hidden]) .menu-item {
-    animation: rise 0.4s ease-out both;
-    animation-delay: calc(var(--i) * 50ms + 80ms);
+  .mobile-menu[data-open] {
+    visibility: visible;
+    clip-path: inset(0 0 0 0);
+    transition-delay: 0s;
   }
-  @keyframes drop {
-    from { clip-path: inset(0 0 100% 0); }
-    to { clip-path: inset(0 0 0 0); }
+  .menu-item {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.2s,
+      transform 0.32s cubic-bezier(0.32, 0.72, 0, 1);
   }
-  @keyframes rise {
-    from { opacity: 0; transform: translateY(12px); }
+  .mobile-menu[data-open] .menu-item {
+    opacity: 1;
+    transform: none;
+    transition-delay: calc(var(--i) * 25ms);
   }
 
   @media (prefers-reduced-motion: reduce) {
     .wave-rect,
     .nav-link .nav-icon,
-    .phone-icon,
-    .mobile-menu,
-    .menu-item {
+    .phone-icon {
       animation: none !important;
       transition: none !important;
+    }
+    .mobile-menu,
+    .mobile-menu[data-open] {
+      clip-path: none;
+      transition: none;
+    }
+    .menu-item {
+      transform: none;
+      transition: opacity 0.2s;
     }
     .thermo {
       transition: opacity 0.2s;
@@ -308,6 +338,9 @@ const shortPhone = phone.replace("+359 ", "0");
 
 <script>
   const header = document.querySelector<HTMLElement>("[data-header]");
+
+  // iOS показва :active само ако има слушател за докосване
+  document.addEventListener("touchstart", () => {}, { passive: true });
 
   // Свиване на менюто при скрол
   const onScroll = () => header?.toggleAttribute("data-scrolled", window.scrollY > 24);
@@ -357,7 +390,7 @@ const shortPhone = phone.replace("+359 ", "0");
     if (!toggle || !menu) return;
     toggle.setAttribute("aria-expanded", String(open));
     if (open && header) menu.style.top = `${header.getBoundingClientRect().bottom}px`;
-    menu.hidden = !open;
+    menu.toggleAttribute("data-open", open);
     document.documentElement.style.overflow = open ? "hidden" : "";
   }
   toggle?.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));

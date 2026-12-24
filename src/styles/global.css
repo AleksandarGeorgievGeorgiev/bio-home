@@ -49,6 +49,17 @@
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-brand-600;
   }
+  /* Бутоните реагират още при натискане */
+  :is(button:not([data-photo]), a[class*="rounded-md"], summary > span):active {
+    scale: 0.97;
+    transition: scale 0.1s ease-out;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, a[class*="rounded-md"]):active {
+      scale: none;
+      opacity: 0.8;
+    }
+  }
 }
 
 @utility container-page {

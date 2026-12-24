@@ -30,7 +30,7 @@ const href = categoryHref(category);
   breadcrumbs={[{ name: c.name, href }]}
   noindex={products.length === 0}
 >
-  <PageHeader eyebrow="Каталог" title={c.name} lead={c.lead}>
+  <PageHeader title={c.name} lead={c.lead}>
     {brands.length > 1 && <BrandFilter base={href} brands={brands} />}
   </PageHeader>
   <section class="container-page mt-10">

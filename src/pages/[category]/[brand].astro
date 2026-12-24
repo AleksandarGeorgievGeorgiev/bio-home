@@ -33,7 +33,7 @@ const title = `${c.name} ${brand.data.name}`;
   description={`${title} във Видин с цени в евро, доставка и монтаж. ${brand.data.tagline ?? ""}`.trim()}
   breadcrumbs={[{ name: c.name, href }, { name: brand.data.name, href: `${href}/${brand.id}` }]}
 >
-  <PageHeader eyebrow="Каталог" title={title} lead={brand.data.tagline}>
+  <PageHeader title={title} lead={brand.data.tagline}>
     <BrandFilter base={href} brands={brands} active={brand.id} />
   </PageHeader>
   <section class="container-page mt-10">

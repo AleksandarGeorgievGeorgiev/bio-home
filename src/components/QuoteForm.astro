@@ -111,11 +111,10 @@ const label = "text-sm font-medium text-ink-800";
       type="submit"
       class="inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-brand-600 px-7 py-3.5 font-semibold text-white shadow-sm transition hover:bg-brand-700 disabled:opacity-60"
     >
-      Изпрати запитване
-      <Icon name="arrow" class="size-4" />
+      Изпратете запитване
     </button>
     <p class="text-sm text-ink-500">
-      или се обадете на <a class="font-semibold text-ink-900 hover:text-brand-600" href={telHref(site.phones[0])}>{site.phones[0]}</a>
+      или се обадете на <a class="font-semibold text-ink-900 hover:text-brand-600" href={telHref(site.phones[0])}>{site.phones[0].replace("+359 ", "0")}</a>
     </p>
   </div>
 

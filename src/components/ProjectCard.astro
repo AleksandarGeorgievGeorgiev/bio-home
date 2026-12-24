@@ -23,14 +23,14 @@ const arrow =
 ---
 
 <article
-  class="flex flex-col border-t-[3px] border-river-900 bg-white"
+  class="flex flex-col"
   data-project
   data-category={d.category.id}
   data-town={d.town}
   data-brands={brands.join(" ")}
 >
   <div class="relative" data-gallery>
-    <div class="flex snap-x snap-mandatory overflow-x-auto rounded-b-[var(--radius-card)] [scrollbar-width:none]" data-track>
+    <div class="flex snap-x snap-mandatory overflow-x-auto rounded-[var(--radius-card)] [scrollbar-width:none]" data-track>
       {
         d.photos.map((photo, i) => (
           <button
@@ -38,13 +38,15 @@ const arrow =
             class="w-full shrink-0 cursor-zoom-in snap-start focus-visible:outline-offset-[-3px]"
             data-photo={full[i].src}
             data-alt={altFor(i)}
+            data-w={full[i].attributes.width}
+            data-h={full[i].attributes.height}
             aria-label={`Увеличи: ${altFor(i)}`}
           >
             <Image
               src={photo}
               alt={altFor(i)}
-              widths={[400, 640, 900]}
-              sizes="(min-width: 1024px) 380px, (min-width: 640px) 45vw, 92vw"
+              widths={[400, 640, 900, 1200]}
+              sizes="(min-width: 1280px) 600px, (min-width: 640px) 46vw, 92vw"
               class="aspect-[4/3] w-full object-cover"
               loading="lazy"
             />
@@ -75,16 +77,17 @@ const arrow =
       <time datetime={d.date.toISOString().slice(0, 7)}>{formatMonth(d.date)}</time>
     </p>
     <p class="mt-2 leading-relaxed text-ink-900">{d.summary}</p>
-    <div class="mt-auto flex flex-wrap gap-1.5 pt-4">
-      {category && <span class="rounded bg-frost-100 px-2 py-1 text-xs font-medium text-river-900">{category.data.name}</span>}
-      {d.capacity && <span class="rounded bg-ink-50 px-2 py-1 text-xs font-medium text-ink-700">{d.capacity}</span>}
-      {
-        products.map((p) => (
-          <a href={`/produkti/${p.id}`} class="rounded bg-ink-50 px-2 py-1 text-xs font-medium text-ink-700 hover:bg-ink-100 hover:text-ink-950">
-            {p.data.title}
-          </a>
-        ))
-      }
-    </div>
+    <p class="mt-2 text-sm text-ink-600">{[category?.data.name, d.capacity].filter(Boolean).join(", ")}</p>
+    {
+      products.length > 0 && (
+        <ul class="mt-2 space-y-1 text-sm">
+          {products.map((p) => (
+            <li>
+              <a href={`/produkti/${p.id}`} class="font-medium text-river-900 underline decoration-river-300 underline-offset-4 hover:text-brand-600">{p.data.title}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </article>
