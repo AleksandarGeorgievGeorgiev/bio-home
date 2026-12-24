@@ -1,14 +1,14 @@
 {
-  "url": "termopompi",
   "name": "Термопомпи",
+  "url": "termopompi",
   "singular": "Термопомпа",
   "lead": "Термопомпи въздух-вода Atlantic, Williams и Crystal. Оразмеряването е след оглед.",
   "seoTitle": "Термопомпи въздух-вода във Видин",
   "seoDescription": "Термопомпи въздух-вода Atlantic, Williams и Crystal – консултация, оразмеряване и монтаж във Видин и областта.",
   "icon": "flame",
   "tone": "warm",
+  "showInMenu": false,
   "menuHint": "за зимата",
   "interest": "Термопомпа",
-  "showInMenu": true,
   "order": 2
 }
