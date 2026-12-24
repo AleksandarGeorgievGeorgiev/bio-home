@@ -6,6 +6,7 @@ import site from "../data/site.json";
 import { telHref } from "../lib/format";
 import { cleanPath } from "../lib/seo";
 import { getCategories, categoryHref, toneColor } from "../lib/catalog";
+import { getProjects } from "../lib/projects";
 
 /** tone = цвят на „живака“ в термометъра под менюто */
 type NavItem = { href: string; label: string; icon: IconName; tone: string; hint: string; desktop: boolean };
@@ -21,9 +22,14 @@ const categoryItems: NavItem[] = (await getCategories())
     hint: c.data.menuHint ?? "",
     desktop: i < MAX_DESKTOP_CATEGORIES,
   }));
+// „Обекти“ се появява в менюто само когато има публикувани обекти
+const hasProjects = (await getProjects()).length > 0;
 const nav: NavItem[] = [
   ...categoryItems,
   { href: "/uslugi", label: "Услуги", icon: "wrench", tone: toneColor.green, hint: "монтаж и сервиз", desktop: true },
+  ...(hasProjects
+    ? [{ href: "/obekti", label: "Обекти", icon: "house" as const, tone: toneColor.warm, hint: "какво сме монтирали", desktop: true }]
+    : []),
   { href: "/kontakti", label: "Контакти", icon: "pin", tone: toneColor.river, hint: "офис във Видин", desktop: true },
 ];
 const path = cleanPath(Astro.url.pathname);
@@ -39,7 +45,7 @@ const shortPhone = phone.replace("+359 ", "0");
     </a>
 
     <nav aria-label="Основна навигация" class="relative hidden lg:block" data-nav>
-      <ul class="flex items-center lg:gap-1 xl:gap-2">
+      <ul class="flex items-center gap-1">
         {
           nav.filter((item) => item.desktop).map((item) => (
             <li>
@@ -50,7 +56,7 @@ const shortPhone = phone.replace("+359 ", "0");
                 data-icon={item.icon}
                 aria-current={isActive(item.href) ? "page" : undefined}
                 class:list={[
-                  "nav-link group flex items-center gap-2 rounded-md px-2 py-2 text-[15px] font-medium transition-colors lg:px-3",
+                  "nav-link group flex items-center gap-2 rounded-md px-2 py-2 text-[15px] font-medium transition-colors",
                   isActive(item.href) ? "text-ink-950" : "text-ink-700 hover:text-ink-950",
                 ]}
               >
@@ -70,9 +76,13 @@ const shortPhone = phone.replace("+359 ", "0");
     </nav>
 
     <div class="hidden items-center gap-3 lg:flex">
-      <a href={telHref(phone)} class="ring-phone group hidden items-center gap-2 whitespace-nowrap rounded-md px-2 py-2 text-sm font-semibold text-ink-800 hover:text-brand-600 2xl:flex">
-        <span class="phone-icon inline-flex"><Icon name="phone" class="size-4" /></span>
-        {shortPhone}
+      <a
+        href={telHref(phone)}
+        aria-label={`Обадете се: ${shortPhone}`}
+        title={shortPhone}
+        class="ring-phone hidden size-10 place-items-center rounded-md text-ink-800 ring-1 ring-ink-200 hover:text-brand-600 xl:grid"
+      >
+        <span class="phone-icon inline-flex"><Icon name="phone" class="size-[18px]" /></span>
       </a>
       <a
         href="/kontakti#zapitvane"
@@ -202,6 +212,8 @@ const shortPhone = phone.replace("+359 ", "0");
   .nav-link[data-icon="wrench"]:focus-visible .nav-icon {
     transform: rotate(-35deg);
   }
+  .nav-link[data-icon="house"]:hover .nav-icon,
+  .nav-link[data-icon="house"]:focus-visible .nav-icon,
   .nav-link[data-icon="pin"]:hover .nav-icon,
   .nav-link[data-icon="pin"]:focus-visible .nav-icon {
     animation: hop 0.5s ease-out;
