@@ -1,26 +1,44 @@
 ---
 /** Стрелки в картите с обекти и преглед на снимките на цял екран (един прозорец за страницата). */
 import Icon from "./Icon.astro";
-const btn = "grid size-12 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 disabled:invisible";
+const btn = "absolute grid size-12 place-items-center rounded-full bg-white/15 text-white transition hover:bg-white/30 disabled:invisible";
 ---
 
-<dialog class="photo-viewer m-0 h-dvh max-h-none w-screen max-w-none bg-transparent p-0" aria-label="Снимки от обекта" data-viewer>
-  <div class="relative flex h-full items-center justify-center p-4 sm:px-20 sm:py-14" data-backdrop>
-    <img class="max-h-full max-w-full rounded-[var(--radius-card)] object-contain" alt="" data-image />
-    <button type="button" class:list={[btn, "absolute top-3 right-3"]} data-close aria-label="Затвори"><Icon name="close" class="size-6" /></button>
-    <button type="button" class:list={[btn, "absolute bottom-3 left-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"]} data-prev aria-label="Предишна снимка"><Icon name="chevron" class="size-6 rotate-90" /></button>
-    <button type="button" class:list={[btn, "absolute right-3 bottom-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"]} data-next aria-label="Следваща снимка"><Icon name="chevron" class="size-6 -rotate-90" /></button>
+<dialog class="photo-viewer m-0 h-dvh max-h-none w-screen max-w-none overflow-hidden bg-transparent p-0" aria-label="Снимки от обекта" data-viewer>
+  <div class="absolute inset-0 bg-river-950" data-scrim></div>
+  <div class="stage absolute inset-0 cursor-grab active:cursor-grabbing" data-stage>
+    <div class="absolute inset-0" data-strip></div>
+  </div>
+  <div class="pointer-events-none absolute inset-0 *:pointer-events-auto" data-chrome>
+    <button type="button" class:list={[btn, "top-3 right-3"]} data-close aria-label="Затвори"><Icon name="close" class="size-6" /></button>
+    <button type="button" class:list={[btn, "bottom-3 left-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"]} data-prev aria-label="Предишна снимка"><Icon name="chevron" class="size-6 rotate-90" /></button>
+    <button type="button" class:list={[btn, "right-3 bottom-3 sm:top-1/2 sm:bottom-auto sm:-translate-y-1/2"]} data-next aria-label="Следваща снимка"><Icon name="chevron" class="size-6 -rotate-90" /></button>
     <p class="absolute bottom-6 left-1/2 -translate-x-1/2 text-sm font-medium text-white tabular-nums" aria-live="polite" data-counter></p>
   </div>
 </dialog>
 
 <style>
   .photo-viewer::backdrop {
-    background: rgb(11 29 42 / 0.92);
+    background: transparent;
+  }
+  /* Щипането за мащаб остава на браузъра, плъзгането е наше */
+  .stage {
+    touch-action: pinch-zoom;
+    user-select: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .photo-viewer[open] {
+      animation: fade 0.2s ease;
+    }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
   }
 </style>
 
 <script>
+  import { Spring, Velocity, project, rubberband } from "../lib/spring";
+
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 
   // Стрелки и брояч в картите
@@ -47,52 +65,225 @@ const btn = "grid size-12 place-items-center rounded-full bg-white/15 text-white
     }, { passive: true });
     prev?.addEventListener("click", () => go(index - 1));
     next?.addEventListener("click", () => go(index + 1));
-    photos.forEach((p, i) => p.addEventListener("click", () => open(photos, i, (n) => go(n, false))));
+    photos.forEach((p, i) => p.addEventListener("click", () => open(track, photos, i, (n) => go(n, false))));
   });
 
   // Преглед на цял екран
   const viewer = document.querySelector<HTMLDialogElement>("[data-viewer]")!;
-  const image = viewer.querySelector<HTMLImageElement>("[data-image]")!;
-  const vPrev = viewer.querySelector<HTMLButtonElement>("[data-prev]")!;
-  const vNext = viewer.querySelector<HTMLButtonElement>("[data-next]")!;
-  const vCounter = viewer.querySelector<HTMLElement>("[data-counter]")!;
-  let current: HTMLButtonElement[] = [];
-  let at = 0;
-  let sync: (i: number) => void = () => {};
+  const q = <T extends HTMLElement>(name: string) => viewer.querySelector<T>(`[data-${name}]`)!;
+  const scrim = q("scrim"), stage = q("stage"), strip = q("strip"), chrome = q("chrome"), counter = q("counter");
+  const prevBtn = q<HTMLButtonElement>("prev"), nextBtn = q<HTMLButtonElement>("next");
+  const GAP = 24;
 
-  function show(i: number) {
-    if (i < 0 || i >= current.length) return;
-    at = i;
-    image.src = current[i].dataset.photo!;
-    image.alt = current[i].dataset.alt ?? "";
-    vPrev.disabled = i === 0;
-    vNext.disabled = i === current.length - 1;
-    vCounter.textContent = current.length > 1 ? `${i + 1} / ${current.length}` : "";
+  let source: HTMLElement | null = null; // картата, от която е отворена снимката
+  let images: HTMLImageElement[] = [];
+  let sizes: { w: number; h: number }[] = [];
+  let at = 0;
+  let closing = false;
+  let syncCard: (i: number) => void = () => {};
+
+  const x = new Spring(0, render); // лентата със снимки
+  const y = new Spring(0, render); // издърпване надолу за затваряне
+  const p = new Spring(0, render); // 0 = в картата, 1 = на цял екран
+
+  const width = () => stage.clientWidth;
+  const step = () => width() + GAP;
+  const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+  function layout() {
+    const narrow = width() < 640;
+    const maxW = width() - (narrow ? 32 : 160);
+    const maxH = stage.clientHeight - (narrow ? 150 : 112);
+    images.forEach((img, i) => {
+      const w0 = Number(img.dataset.w), h0 = Number(img.dataset.h);
+      const k = Math.min(maxW / w0, maxH / h0, 1);
+      sizes[i] = { w: w0 * k, h: h0 * k };
+      Object.assign(img.style, {
+        width: `${sizes[i].w}px`,
+        height: `${sizes[i].h}px`,
+        left: `${(width() - sizes[i].w) / 2 + i * step()}px`,
+        top: `${(stage.clientHeight - sizes[i].h) / 2}px`,
+      });
+    });
   }
-  function open(photos: HTMLButtonElement[], i: number, onClose: (i: number) => void) {
-    current = photos;
-    sync = onClose;
-    show(i);
+
+  function render() {
+    if (!images.length) return;
+    const open = Math.min(Math.max(p.value, 0), 1);
+    const pulled = Math.min(Math.abs(y.value) / stage.clientHeight, 1);
+    strip.style.transform = `translate3d(${x.value}px,0,0)`;
+    scrim.style.opacity = String(open * 0.94 * (1 - pulled * 0.9));
+    chrome.style.opacity = String(open * (1 - Math.min(pulled * 5, 1)));
+
+    const img = images[at], size = sizes[at];
+    let tx = 0, ty = y.value, scale = 1 - pulled * 0.35, cx = 0, cy = 0;
+    if (p.value !== 1 && source) {
+      // Снимката израства от картата и се прибира в нея, с нейното изрязване
+      const t = source.getBoundingClientRect();
+      const s0 = Math.max(t.width / size.w, t.height / size.h);
+      const x0 = t.left + t.width / 2 - width() / 2 - (x.value + at * step());
+      const y0 = t.top + t.height / 2 - stage.clientHeight / 2;
+      tx = mix(x0, tx, p.value);
+      ty = mix(y0, ty, p.value);
+      scale = mix(s0, scale, p.value);
+      cx = mix((size.w - t.width / s0) / 2, 0, open);
+      cy = mix((size.h - t.height / s0) / 2, 0, open);
+    }
+    images.forEach((el, i) => {
+      if (i !== at) {
+        el.style.transform = "";
+        el.style.opacity = String(p.value > 0.98 ? 1 - Math.min(pulled * 5, 1) : 0);
+      }
+    });
+    img.style.opacity = "1";
+    img.style.transform = `translate3d(${tx}px,${ty}px,0) scale(${scale})`;
+    img.style.clipPath = `inset(${Math.max(cy, 0)}px ${Math.max(cx, 0)}px round ${8 / scale}px)`;
+  }
+
+  function show(i: number, spring = {}) {
+    at = Math.min(Math.max(i, 0), images.length - 1);
+    prevBtn.disabled = at === 0;
+    nextBtn.disabled = at === images.length - 1;
+    counter.textContent = images.length > 1 ? `${at + 1} / ${images.length}` : "";
+    syncCard(at); // картата отзад върви заедно със снимката
+    x.to(-at * step(), { response: 0.4, ...spring });
+  }
+
+  function open(track: HTMLElement, photos: HTMLButtonElement[], i: number, sync: (i: number) => void) {
+    source = track;
+    syncCard = sync;
+    images = photos.map((photo) => {
+      const img = new Image();
+      const small = photo.querySelector("img");
+      img.dataset.w = photo.dataset.w;
+      img.dataset.h = photo.dataset.h;
+      img.alt = photo.dataset.alt ?? "";
+      img.draggable = false;
+      img.className = "absolute max-w-none";
+      // Малката снимка се вижда, докато голямата се зареди
+      if (small?.currentSrc) img.style.background = `center / 100% 100% url("${small.currentSrc}")`;
+      img.src = photo.dataset.photo!;
+      return img;
+    });
+    strip.replaceChildren(...images);
+    closing = false;
     viewer.showModal();
     document.documentElement.style.overflow = "hidden";
+    layout();
+    at = i;
+    y.set(0);
+    p.set(0);
+    x.set(-i * step());
+    show(i);
+    track.style.opacity = "0";
+    p.to(1, { response: 0.4 });
   }
-  vPrev.addEventListener("click", () => show(at - 1));
-  vNext.addEventListener("click", () => show(at + 1));
-  viewer.querySelector("[data-close]")!.addEventListener("click", () => viewer.close());
-  viewer.querySelector("[data-backdrop]")!.addEventListener("click", (e) => e.target === e.currentTarget && viewer.close());
+
+  function close(velocity = 0) {
+    if (closing) return;
+    closing = true;
+    x.to(-at * step());
+    p.to(0, { response: 0.35, velocity }, () => viewer.close());
+  }
+  /** Хваната по време на затваряне: връща се обратно */
+  function reopen() {
+    closing = false;
+    p.to(1, { response: 0.35 });
+  }
+
+  viewer.addEventListener("close", () => {
+    [x, y, p].forEach((s) => s.stop());
+    document.documentElement.style.overflow = "";
+    if (source) source.style.opacity = "";
+    source = null;
+    images = [];
+    strip.replaceChildren();
+  });
+  viewer.addEventListener("cancel", (e) => {
+    e.preventDefault();
+    close();
+  });
+  prevBtn.addEventListener("click", () => show(at - 1));
+  nextBtn.addEventListener("click", () => show(at + 1));
+  q("close").addEventListener("click", () => close());
   viewer.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") show(at - 1);
     if (e.key === "ArrowRight") show(at + 1);
   });
-  viewer.addEventListener("close", () => {
-    document.documentElement.style.overflow = "";
-    sync(at); // картата остава на последно гледаната снимка
+  window.addEventListener("resize", () => {
+    if (!viewer.open) return;
+    layout();
+    x.set(-at * step());
   });
-  // Плъзгане с пръст
-  let startX = 0;
-  viewer.addEventListener("touchstart", (e) => (startX = e.touches[0].clientX), { passive: true });
-  viewer.addEventListener("touchend", (e) => {
-    const dx = e.changedTouches[0].clientX - startX;
-    if (Math.abs(dx) > 50) show(at + (dx < 0 ? 1 : -1));
-  }, { passive: true });
+
+  // Жестове: снимката следва пръста 1:1, а при пускане продължава с неговата скорост
+  let drag: { id: number; sx: number; sy: number; x0: number; y0: number; axis: "" | "x" | "y"; onPhoto: boolean; caught: boolean } | null = null;
+  let vx = new Velocity(), vy = new Velocity();
+
+  stage.addEventListener("pointerdown", (e) => {
+    if (!e.isPrimary || e.button !== 0) return;
+    const caught = closing || x.moving || y.moving;
+    if (closing) reopen();
+    x.stop();
+    y.stop();
+    stage.setPointerCapture(e.pointerId);
+    drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, x0: x.value, y0: y.value, axis: "", onPhoto: e.target instanceof HTMLImageElement, caught };
+    vx = new Velocity();
+    vy = new Velocity();
+  });
+  stage.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.axis) {
+      if (Math.hypot(dx, dy) < 10) return;
+      drag.axis = Math.abs(dx) > Math.abs(dy) ? "x" : "y";
+      // Без скок: броим от мястото, където жестът е разпознат
+      drag.sx = e.clientX;
+      drag.sy = e.clientY;
+      return;
+    }
+    if (drag.axis === "x") {
+      const min = -(images.length - 1) * step();
+      let v = drag.x0 + dx;
+      if (v > 0) v = rubberband(v, width());
+      if (v < min) v = min + rubberband(v - min, width());
+      vx.add(e.clientX);
+      x.set(v);
+    } else {
+      vy.add(e.clientY);
+      const v = drag.y0 + dy;
+      y.set(v < 0 ? rubberband(v, stage.clientHeight) : v);
+    }
+  });
+  const release = (e: PointerEvent) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const d = drag;
+    drag = null;
+    const cancelled = e.type === "pointercancel";
+    if (d.axis === "y") {
+      const v = cancelled ? 0 : vy.get();
+      if (!cancelled && y.value + project(v, 0.99) > stage.clientHeight * 0.18) {
+        close(-Math.min(Math.max(v, 0) / stage.clientHeight, 4));
+        return;
+      }
+      x.to(-at * step());
+      y.to(0, { velocity: v, damping: 0.8, response: 0.35 });
+      return;
+    }
+    if (d.axis === "x") {
+      const v = cancelled ? 0 : vx.get();
+      const landing = Math.round(-(x.value + project(v)) / step());
+      show(Math.min(Math.max(landing, at - 1), at + 1), { velocity: v, damping: Math.abs(v) > 300 ? 0.85 : 1, response: 0.4 });
+      y.to(0);
+      return;
+    }
+    // Докосване: извън снимката затваря; ако е спряло движение, само го довършва
+    if (!d.onPhoto && !d.caught && !cancelled) close();
+    else {
+      show(Math.round(-x.value / step()));
+      y.to(0);
+    }
+  };
+  stage.addEventListener("pointerup", release);
+  stage.addEventListener("pointercancel", release);
 </script>

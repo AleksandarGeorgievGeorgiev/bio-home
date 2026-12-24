@@ -1,6 +1,6 @@
 ---
 /**
- * Термостат на 22°: синята половина на скалата води към климатиците,
+ * Термостат на 22°, който се върти с пръст, мишка или стрелките: синята половина на скалата води към климатиците,
  * червената към термопомпите. Всичко е центрирано в 400×400.
  */
 import Icon from "./Icon.astro";
@@ -26,8 +26,8 @@ const ticks = Array.from({ length: 41 }, (_, i) => {
 const [kx, ky] = pt(mid, R);
 ---
 
-<div class:list={["mx-auto w-full max-w-[380px]", className]}>
-  <svg viewBox="0 0 400 400" class="block aspect-square w-full" aria-hidden="true">
+<div class:list={["mx-auto w-full max-w-[380px]", className]} data-thermostat>
+  <svg viewBox="0 0 400 400" class="block aspect-square w-full">
     <circle cx={C} cy={C} r="194" fill="var(--color-river-950)" />
     <circle cx={C} cy={C} r="193" fill="none" stroke="rgb(255 255 255 / .1)" stroke-width="2" />
     <path d={arc(a0, a1, R)} stroke="rgb(255 255 255 / .08)" stroke-width="16" fill="none" stroke-linecap="round" />
@@ -44,19 +44,137 @@ const [kx, ky] = pt(mid, R);
         />
       ))
     }
-    <circle cx={kx} cy={ky} r="14" fill="#fff" />
-    <circle cx={kx} cy={ky} r="5" fill="var(--color-river-950)" />
-    <text x={C} y={C + 22} text-anchor="middle" font-weight="700" font-size="76" fill="#fff">22°</text>
-    <text x={C} y={C + 58} text-anchor="middle" font-size="16" fill="var(--color-river-200)">целогодишно</text>
+    <path d={arc(a0, a1, R)} class="ring" stroke="transparent" stroke-width="44" fill="none" data-ring />
+    <g class="knob" data-knob>
+      <circle cx={kx} cy={ky} r="34" fill="transparent" />
+      <circle cx={kx} cy={ky} r="22" class="halo" fill="rgb(255 255 255 / .22)" />
+      <circle cx={kx} cy={ky} r="14" fill="#fff" />
+      <circle cx={kx} cy={ky} r="5" fill="var(--color-river-950)" />
+    </g>
+    <text x={C} y={C + 22} text-anchor="middle" font-weight="700" font-size="76" fill="#fff" pointer-events="none" data-degrees>22°</text>
+    <text x={C} y={C + 58} text-anchor="middle" font-size="16" fill="var(--color-river-200)" pointer-events="none" data-mode>завъртете</text>
   </svg>
   <div class="mt-4 grid grid-cols-2 gap-3">
-    <a href="/klimatici" class="group flex items-center justify-center gap-2.5 rounded-md bg-white/5 px-3 py-2.5 text-[15px] font-semibold text-frost-400 ring-1 ring-frost-400/40 transition hover:bg-frost-400/15">
+    <a href="/klimatici" data-side="cool" class="side group flex items-center justify-center gap-2.5 rounded-md bg-white/5 px-3 py-2.5 text-[15px] font-semibold text-frost-400 ring-1 ring-frost-400/40 transition hover:bg-frost-400/15">
       <Icon name="snowflake" class="size-5 shrink-0 transition-transform duration-500 group-hover:rotate-90" />
       <span class="text-left leading-tight">Климатици<span class="block text-xs font-normal text-river-200">за лятото</span></span>
     </a>
-    <a href="/termopompi" class="group flex items-center justify-center gap-2.5 rounded-md bg-white/5 px-3 py-2.5 text-[15px] font-semibold text-brand-500 ring-1 ring-brand-500/40 transition hover:bg-brand-500/15">
+    <a href="/termopompi" data-side="warm" class="side group flex items-center justify-center gap-2.5 rounded-md bg-white/5 px-3 py-2.5 text-[15px] font-semibold text-brand-500 ring-1 ring-brand-500/40 transition hover:bg-brand-500/15">
       <Icon name="flame" class="size-5 shrink-0 transition-transform group-hover:scale-110" />
       <span class="text-left leading-tight">Термопомпи<span class="block text-xs font-normal text-river-200">за зимата</span></span>
     </a>
   </div>
 </div>
+
+<style>
+  .ring {
+    cursor: pointer;
+  }
+  /* Само копчето спира скрола – около него страницата се движи нормално */
+  .knob {
+    cursor: grab;
+    touch-action: none;
+    outline: none;
+  }
+  .knob:active {
+    cursor: grabbing;
+  }
+  .halo {
+    opacity: 0;
+    transition: opacity 0.12s ease-out;
+  }
+  .knob:hover .halo,
+  .knob:active .halo,
+  .knob:focus-visible .halo {
+    opacity: 1;
+  }
+  .side[data-on] {
+    background: var(--color-river-950);
+    --tw-ring-color: currentColor;
+  }
+</style>
+
+<script>
+  import { Spring, Velocity, project, rubberband } from "../lib/spring";
+
+  const root = document.querySelector<HTMLElement>("[data-thermostat]");
+  if (root) {
+    const svg = root.querySelector("svg")!;
+    const knob = root.querySelector<SVGGElement>("[data-knob]")!;
+    const ring = root.querySelector<SVGPathElement>("[data-ring]")!;
+    const degrees = root.querySelector("[data-degrees]")!;
+    const mode = root.querySelector("[data-mode]")!;
+    const sides = root.querySelectorAll<HTMLElement>("[data-side]");
+    const MID = 22, MIN = 16, MAX = 28, LIMIT = 135; // ±135° по скалата
+    const PER = LIMIT / (MAX - MID); // ъгъл за един градус
+
+    knob.setAttribute("role", "slider");
+    knob.setAttribute("tabindex", "0");
+    knob.setAttribute("aria-label", "Температура");
+    knob.setAttribute("aria-valuemin", String(MIN));
+    knob.setAttribute("aria-valuemax", String(MAX));
+
+    const angle = new Spring(0, (a) => {
+      knob.setAttribute("transform", `rotate(${a} 200 200)`);
+      const t = Math.min(Math.max(Math.round(MID + a / PER), MIN), MAX);
+      const side = t < MID ? "cool" : t > MID ? "warm" : "";
+      degrees.textContent = `${t}°`;
+      mode.textContent = side === "cool" ? "охлаждане" : side === "warm" ? "отопление" : "завъртете";
+      knob.setAttribute("aria-valuenow", String(t));
+      knob.setAttribute("aria-valuetext", `${t} градуса${side ? `, ${mode.textContent}` : ""}`);
+      sides.forEach((el) => el.toggleAttribute("data-on", el.dataset.side === side));
+    });
+    angle.set(0);
+
+    const clamp = (a: number) => Math.min(Math.max(a, -LIMIT), LIMIT);
+    const snap = (a: number) => clamp(Math.round(a / PER) * PER);
+    /** Ъгъл на показалеца спрямо горната точка, −180…180 */
+    const pointerAngle = (e: PointerEvent) => {
+      const r = svg.getBoundingClientRect();
+      return (Math.atan2(e.clientX - r.left - r.width / 2, -(e.clientY - r.top - r.height / 2)) * 180) / Math.PI;
+    };
+
+    let last = 0, raw = 0, dragging = false;
+    let speed = new Velocity();
+    knob.addEventListener("pointerdown", (e) => {
+      if (!e.isPrimary || e.button !== 0) return;
+      knob.setPointerCapture(e.pointerId);
+      angle.stop();
+      dragging = true;
+      last = pointerAngle(e);
+      raw = angle.value;
+      speed = new Velocity();
+      speed.add(raw);
+    });
+    knob.addEventListener("pointermove", (e) => {
+      if (!dragging || !e.isPrimary) return;
+      const a = pointerAngle(e);
+      let d = a - last;
+      if (d > 180) d -= 360;
+      if (d < -180) d += 360;
+      last = a;
+      raw += d;
+      speed.add(raw);
+      const over = raw - clamp(raw);
+      angle.set(clamp(raw) + (over ? rubberband(over, 40) : 0));
+    });
+    const release = (e: PointerEvent) => {
+      if (!dragging || !e.isPrimary) return;
+      dragging = false;
+      const v = e.type === "pointercancel" ? 0 : Math.min(Math.max(speed.get(), -400), 400);
+      const carry = Math.min(Math.max(project(v, 0.99), -PER), PER); // по инерция най-много още градус
+      angle.to(snap(angle.value + carry), { velocity: v, damping: Math.abs(v) > 60 ? 0.8 : 1, response: 0.4 });
+    };
+    knob.addEventListener("pointerup", release);
+    knob.addEventListener("pointercancel", release);
+
+    ring.addEventListener("click", (e) => angle.to(snap(pointerAngle(e as PointerEvent)), { response: 0.4 }));
+    knob.addEventListener("keydown", (e) => {
+      const by = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+      const to = e.key === "Home" ? -LIMIT : e.key === "End" ? LIMIT : by ? snap(angle.target + by * PER) : null;
+      if (to === null) return;
+      e.preventDefault();
+      angle.to(to, { response: 0.3 });
+    });
+  }
+</script>
