@@ -4,7 +4,7 @@ brand: gree
 category: klimatici
 type: Стенен
 summary: Стенен инверторен климатик. 5 години гаранция. Монтажът е включен в цената.
-image: ../../assets/products/gree-soyal.png
+image: ../../assets/products/gree-s-cool.png
 features:
   - Инверторна технология
   - Енергиен клас A++ на охлаждане
