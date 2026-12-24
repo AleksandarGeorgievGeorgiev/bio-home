@@ -1,29 +1,31 @@
 ---
-title: "Gree Soyal"
+title: Gree S-Cool
 brand: gree
 category: klimatici
-type: "Стенен"
-summary: "Стенен инверторен климатик. 5 години гаранция. Монтажът е включен в цената."
+type: Стенен
+summary: Стенен инверторен климатик. 5 години гаранция. Монтажът е включен в цената.
 image: ../../assets/products/gree-soyal.png
 features:
-  - "Инверторна технология"
-  - "Енергиен клас A++ на охлаждане"
-  - "Енергиен клас A+ на отопление"
-  - "5 години гаранция"
-energyClassCooling: "A++"
-energyClassHeating: "A+"
+  - Инверторна технология
+  - Енергиен клас A++ на охлаждане
+  - Енергиен клас A+ на отопление
+  - 5 години гаранция
+energyClassCooling: A++
+energyClassHeating: A+
 warrantyYears: 5
 installationIncluded: true
 variants:
-  - name: "Soyal 9"
-    capacity: "9 000 BTU"
-    price: 1219
-  - name: "Soyal 12"
-    capacity: "12 000 BTU"
-    price: 1242
-  - name: "Soyal 18"
-    capacity: "18 000 BTU"
-    price: null
+  - name: S-COOL 12
+    capacity: 9 000 BTU
+    model: ''
+    price: 1214
+    note: ''
+  - name: S-COOL 12
+    capacity: 12 000 BTU
+    model: ''
+    price: 1286
+    note: ''
 featured: false
 order: 3
+draft: false
 ---
