@@ -73,7 +73,7 @@ const label = "text-sm font-medium text-ink-800";
     <label for="q-product" class={label}>Продукт</label>
     <div class="relative">
       <select id="q-product" name="product" class:list={[field, "cursor-pointer appearance-none pr-12"]}>
-        <option value="">Не съм решил/а – посъветвайте ме</option>
+        <option value="">Още не съм избрал/а</option>
         {
           productGroups.map((g) => (
             <optgroup label={g.label} data-interest={g.interest}>

@@ -11,6 +11,8 @@ const tiers = [
   { id: "45-60", label: "45–60 м²", btu: "24 000 BTU" },
 ];
 const initial = 1;
+// „9000 BTU“ и „9 000 BTU“ от CMS са едно и също
+const btu = (s?: string | null) => (s ?? "").replace(/\D/g, "");
 
 // Изборът по BTU важи само за климатиците
 const products = await getProducts((p) => p.data.category.id === "klimatici");
@@ -19,7 +21,7 @@ const options = tiers.map((tier) =>
   products
     .flatMap((p) =>
       p.data.variants
-        .filter((v) => v.capacity === tier.btu && typeof v.price === "number")
+        .filter((v) => btu(v.capacity) === btu(tier.btu) && typeof v.price === "number")
         .map((v) => ({ product: p, variant: v, brand: brands.get(p.data.brand.id)?.data.name ?? "" })),
     )
     // Първо моделите с включен монтаж (крайна цена), после по цена
@@ -37,7 +39,7 @@ const options = tiers.map((tier) =>
     <div class="flex flex-wrap items-end justify-between gap-4">
       <div>
         <h2 id="room-size-title" class="text-3xl font-bold tracking-tight text-ink-950">Колко голяма е стаята?</h2>
-        <p class="mt-2 text-ink-600">Изберете площта и ще видите подходящите модели с крайна цена.</p>
+        <p class="mt-2 text-ink-600">Изберете площта и ще видите подходящите модели и цените им.</p>
       </div>
       <div class="flex flex-wrap gap-2" role="group" aria-label="Площ на стаята" data-room-tabs>
         {
@@ -76,7 +78,7 @@ const options = tiers.map((tier) =>
                     </span>
                     <span class="block text-sm text-ink-600">
                       {product.data.type}
-                      {product.data.warrantyYears && ` · ${product.data.warrantyYears} г. гаранция`}
+                      {product.data.warrantyYears && `, ${product.data.warrantyYears} г. гаранция`}
                     </span>
                   </span>
                   <span class="text-right">
