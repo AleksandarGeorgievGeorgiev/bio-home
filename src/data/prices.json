@@ -6,16 +6,7 @@
   ],
   "table": [
     {
-      "service": "Монтаж (Williams)",
-      "note": "148 € за 18 000 BTU, 164 € за 24 000 BTU",
-      "prices": [
-        "133",
-        "148–164",
-        ""
-      ]
-    },
-    {
-      "service": "Монтаж (Gree, Crystal)",
+      "service": "Монтаж (Gree, Cairox)",
       "note": "Включен в цената на климатика",
       "prices": [
         "вкл.",
