@@ -30,7 +30,7 @@ collections:
     create: true
     slug: "{{slug}}"
     identifier_field: title
-    summary: "{{title}} · {{category}}"
+    summary: "{{title}} ({{category}})"
     sortable_fields: [title, order, category]
     media_folder: /src/assets/products
     public_folder: ../../assets/products
@@ -136,7 +136,7 @@ collections:
     create: true
     slug: "{{year}}-{{month}}-{{town}}-{{hour}}{{minute}}"
     identifier_field: summary
-    summary: "{{town}} · {{date}} · {{summary}}"
+    summary: "{{town}}, {{date}}: {{summary}}"
     sortable_fields: [date, town]
     media_folder: /src/assets/projects
     public_folder: ../../assets/projects

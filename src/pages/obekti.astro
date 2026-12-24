@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PageHeader from "../components/PageHeader.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import PhotoViewer from "../components/PhotoViewer.astro";
 import ContactBand from "../components/ContactBand.astro";
 import { getProjects } from "../lib/projects";
 import { getProducts, getCategoryMap, getBrandMap } from "../lib/catalog";
@@ -28,14 +29,14 @@ const chip =
 
 <Base
   title="Нашите обекти – монтажи на климатици и термопомпи във Видин"
-  description="Монтирани климатици и термопомпи във Видин и областта – снимки, модели и мощност от реални обекти на Био Хоум Инжинеринг."
+  description="Монтирани климатици и термопомпи във Видин и областта. Снимки, модели и мощност."
   breadcrumbs={[{ name: "Нашите обекти", href: "/obekti" }]}
   noindex={cards.every((c) => c.project.data.draft)}
 >
   <PageHeader
     eyebrow="Нашите обекти"
     title="Монтажи, които сме направили"
-    lead="Реални обекти във Видин и областта – какво сме монтирали, къде и кога."
+    lead="Снимки от обекти във Видин и областта."
   />
 
   <section class="container-page mt-10">
@@ -91,13 +92,14 @@ const chip =
         </>
       ) : (
         <p class="rounded-[var(--radius-card)] bg-ink-50 p-8 text-center text-ink-600">
-          Скоро тук ще покажем обекти, които сме изградили във Видин и областта.
+          Скоро тук ще покажем обекти от Видин и областта.
         </p>
       )
     }
   </section>
 
   <ContactBand />
+  {cards.length > 0 && <PhotoViewer />}
 </Base>
 
 <script>

@@ -50,7 +50,7 @@ const seoDescription = [
   d.installationIncluded ? "стандартен монтаж в цената" : null,
 ]
   .filter(Boolean)
-  .join(" · ")
+  .join(", ")
   .concat(".");
 // Кратко описание (Google показва ~160 знака): добавяме резюмето само ако се побира
 const seoDescriptionFull = `${seoDescription} ${d.summary}`.length <= 160 ? `${seoDescription} ${d.summary}` : seoDescription;
@@ -164,7 +164,7 @@ const productLd = {
       </div>
       <p class="mt-3 flex items-center gap-2 text-sm text-ink-500">
         <Icon name={d.installationIncluded ? "check" : "wrench"} class="size-4 text-leaf-600" />
-        {d.installationIncluded ? "Цената включва стандартен монтаж и доставка." : "Монтажът се заплаща допълнително – ще го включим в офертата."}
+        {d.installationIncluded ? "Цената включва стандартен монтаж и доставка." : "Монтажът се заплаща отделно."}
       </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -179,7 +179,7 @@ const productLd = {
       {
         d.features.length > 0 && (
           <div class="mt-10">
-            <h2 class="text-lg font-semibold text-ink-950">Основни предимства</h2>
+            <h2 class="text-lg font-semibold text-ink-950">Характеристики</h2>
             <ul class="mt-4 grid gap-3 sm:grid-cols-2">
               {d.features.map((f) => (
                 <li class="flex gap-3 text-ink-700">

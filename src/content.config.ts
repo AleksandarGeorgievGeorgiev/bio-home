@@ -2,14 +2,18 @@ import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
-/** Марки, с които работим (Gree, Crystal, …). */
+/** CMS записва празните полета като "" или null – приемаме ги като липсващи, за да не спират build-а. */
+const blank = <T extends z.ZodType>(schema: T) => z.preprocess((v) => (v === "" || v === null ? undefined : v), schema.optional());
+const text = () => blank(z.string());
+
+/** Марки, с които работим. */
 const brands = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/brands" }),
   schema: z.object({
     name: z.string(),
-    tagline: z.string().optional(),
-    website: z.url().optional(),
-    order: z.number().default(100),
+    tagline: text(),
+    website: text(),
+    order: blank(z.number()).transform((v) => v ?? 100),
   }),
 });
 
@@ -18,19 +22,19 @@ const categories = defineCollection({
   loader: glob({ pattern: "*.json", base: "./src/content/categories" }),
   schema: z.object({
     /** Адрес на латиница (само за CMS – истинският адрес е името на файла) */
-    url: z.string().optional(),
+    url: text(),
     name: z.string(),
     singular: z.string(),
-    lead: z.string().optional(),
-    seoTitle: z.string().optional(),
-    seoDescription: z.string().optional(),
+    lead: text(),
+    seoTitle: text(),
+    seoDescription: text(),
     icon: z.enum(["snowflake", "flame", "fan", "wind", "sun", "droplet", "leaf", "wrench", "sparkles", "shield"]).default("snowflake"),
     tone: z.enum(["cool", "warm", "green", "river"]).default("river"),
-    menuHint: z.string().optional(),
+    menuHint: text(),
     /** Кой бутон „Интересувам се от“ да се избере във формата */
-    interest: z.string().optional(),
+    interest: text(),
     showInMenu: z.boolean().default(false),
-    order: z.number().default(100),
+    order: blank(z.number()).transform((v) => v ?? 100),
   }),
 });
 
@@ -45,27 +49,27 @@ const products = defineCollection({
       title: z.string(),
       brand: reference("brands"),
       category: reference("categories"),
-      type: z.string().optional(),
+      type: text(),
       summary: z.string(),
-      image: image().optional(),
+      image: blank(image()),
       features: z.array(z.string()).default([]),
-      energyClassCooling: z.string().optional(),
-      energyClassHeating: z.string().optional(),
-      warrantyYears: z.number().optional(),
+      energyClassCooling: text(),
+      energyClassHeating: text(),
+      warrantyYears: blank(z.number()),
       installationIncluded: z.boolean().default(false),
       variants: z
         .array(
           z.object({
             name: z.string(),
-            capacity: z.string().optional(),
-            model: z.string().optional(),
-            price: z.number().nullish(),
-            note: z.string().optional(),
+            capacity: text(),
+            model: text(),
+            price: blank(z.number()),
+            note: text(),
           }),
         )
         .min(1),
       featured: z.boolean().default(false),
-      order: z.number().default(100),
+      order: blank(z.number()).transform((v) => v ?? 100),
       draft: z.boolean().default(false),
     }),
 });
@@ -81,12 +85,12 @@ const services = defineCollection({
       .array(
         z.object({
           label: z.string(),
-          price: z.number().nullish(),
-          note: z.string().optional(),
+          price: blank(z.number()),
+          note: text(),
         }),
       )
       .default([]),
-    order: z.number().default(100),
+    order: blank(z.number()).transform((v) => v ?? 100),
   }),
 });
 
@@ -99,11 +103,11 @@ const projects = defineCollection({
   schema: ({ image }) =>
     z.object({
       town: z.string(),
-      neighbourhood: z.string().optional(),
+      neighbourhood: text(),
       date: z.coerce.date(),
       category: reference("categories"),
       products: z.array(reference("products")).default([]),
-      capacity: z.string().optional(),
+      capacity: text(),
       summary: z.string(),
       photos: z.array(image()).min(1),
       draft: z.boolean().default(false),
@@ -115,7 +119,7 @@ const faq = defineCollection({
   loader: glob({ pattern: "*.md", base: "./src/content/faq" }),
   schema: z.object({
     question: z.string(),
-    order: z.number().default(100),
+    order: blank(z.number()).transform((v) => v ?? 100),
     /** Показвай и на началната страница */
     featured: z.boolean().default(false),
   }),
