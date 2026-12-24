@@ -15,12 +15,12 @@ energyClassHeating: A+
 warrantyYears: 5
 installationIncluded: true
 variants:
-  - name: Fairy 9
+  - name: Airy 9
     capacity: 9 000 BTU
     model: ''
     price: 908
     note: ''
-  - name: Fairy 12
+  - name: Airy 12
     capacity: 12 000 BTU
     model: ''
     price: 938
